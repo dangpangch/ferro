@@ -45,7 +45,7 @@
   {{- end -}}
 {{- end -}}
 
-{{- range hugo.Data.projects -}}
+{{- range (hugo.Data.projects | default slice) -}}
   {{- $description := index . (printf "description_%s" site.Language.Lang) | default .description -}}
   {{- $entries = $entries | append (dict
     "title" .name

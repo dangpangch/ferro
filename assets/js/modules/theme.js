@@ -1,5 +1,5 @@
 export function initTheme() {
-  const KEY = "dangpang-theme";
+  const KEY = "ferro-theme";
   const root = document.documentElement;
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const effective = (mode) =>

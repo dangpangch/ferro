@@ -7,16 +7,18 @@
       {{ with .Description }}<p class="mt-3 text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
     </header>
     {{ with .Content }}<div data-markdown-prose class="prose prose-neutral mt-6 max-w-[46rem] dark:prose-invert prose-a:text-link">{{ . }}</div>{{ end }}
+    {{- $projects := hugo.Data.projects | default slice }}
     {{- $groups := site.Params.projectGroups }}
     {{- if not $groups }}
       {{- $groups = slice }}
-      {{- range hugo.Data.projects }}
+      {{- range $projects }}
         {{- if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}
       {{- end }}
     {{- end }}
+    {{- $shown := 0 }}
     {{ range $groups }}
     {{ $group := . }}
-    {{ $items := where hugo.Data.projects "group" $group }}
+    {{ $items := where $projects "group" $group }}
     {{ with $items }}
     <section class="mt-10">
       <h2 class="font-heading text-2xl tracking-tight">{{ i18n (printf "project_group_%s" $group) }}</h2>
@@ -24,8 +26,12 @@
         {{ range . }}{{ partial "project-card.html" . }}{{ end }}
       </div>
     </section>
+    {{ $shown = add $shown (len .) }}
     {{ end }}
     {{ end }}
+    {{- if eq $shown 0 }}
+    <p class="mt-10 text-sm text-neutral-600 dark:text-neutral-400">{{ i18n "projects_empty" }}</p>
+    {{- end }}
     {{- with partial "site-social.html" "github" }}
     {{- with .url }}
     <p class="mt-10 text-sm"><a class="text-link" href="{{ . }}">{{ i18n "all_repositories" }} ↗</a></p>

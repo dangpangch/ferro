@@ -1,0 +1,13 @@
+name = "Ferro"
+license = "MIT"
+licenselink = "https://github.com/dangpangch/ferro/blob/main/LICENSE"
+description = "A content-first personal site theme for Hugo: blog, projects, docs, search, dark mode, and bilingual UI."
+homepage = "https://github.com/dangpangch/ferro"
+demosite = "https://dangpangch.github.io/ferro/"
+tags = ["blog", "personal", "portfolio", "docs", "multilingual", "dark mode", "search"]
+features = ["blog", "projects", "docs", "search", "multilingual", "dark mode", "responsive"]
+min_version = "0.168.0"
+
+[author]
+  name = "ChenHang"
+  homepage = "https://github.com/dangpangch"

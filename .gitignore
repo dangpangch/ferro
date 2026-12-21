@@ -2,7 +2,6 @@ node_modules/
 public/
 resources/
 .hugo_build.lock
-/static/css/
 .agents/skills/tailwind-4-docs/references/docs/
 .agents/skills/tailwind-4-docs/references/docs-index.tsx
 docs/design-references/

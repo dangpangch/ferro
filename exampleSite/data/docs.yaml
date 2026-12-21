@@ -1,0 +1,7 @@
+chapters:
+  - title: "Guide"
+    items:
+      - title: "Getting Started"
+        url: "/docs/"
+      - title: "Writing Pages"
+        url: "/docs/writing-pages/"

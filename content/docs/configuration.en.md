@@ -34,7 +34,10 @@ The profile fields under `params` appear on the home page, in the header and foo
 - `ogImage`: default share image; post covers override it
 - `jobTitle` and `knowsAbout`: role and topics in the home-page JSON-LD
 - `heroImage` and `heroImageAlt`: optional side image on the home page
+- `heroIntro` and `aboutBlurb`: optional overrides for the home intro and About blurb; they fall back to the `hero_intro` / `about_blurb` i18n strings
 - `params.description` per language: site description and default meta description
+
+All `params` are optional. When omitted, `author` and `brand` fall back to `site.Title`, `avatar`, `favicon`, and `ogImage` are not output, and the JSON-LD omits `jobTitle` and `knowsAbout`.
 
 ## Feature flags
 
@@ -104,6 +107,7 @@ params:
 - Projects with `featured: true` appear on the home page
 - `group` maps to `projectGroups` and the `project_group_<key>` strings in i18n
 - `params.projectGroups` controls the group order on the projects page
+- When the file is missing or empty, the home page hides featured projects and the projects page shows an empty-state message
 
 ## Docs navigation
 
@@ -123,12 +127,30 @@ chapters:
 
 To add a docs page, create a Markdown file under `content/docs/` (plus its `.en.md` translation) and add an entry to `data/docs.yaml`.
 
+`data/docs.yaml` is optional; without it, the docs sidebar falls back to the pages of the `docs` section.
+
 ## Pages and content
 
 - **Blog**: Markdown under `content/blog/`; front matter supports `title`, `date`, `description`, `tags`, `categories`, `author`, and `cover`
 - **Projects**: `content/projects/_index.md` provides the title and description; project items come from `data/projects.yaml`
 - **About**: Markdown in `content/about.md`; setting `source: true` in front matter adds the source browser at the bottom
 - **Docs**: pages under `content/docs/`, usually beginning with `# Title`
+- **Other sections**: sections without a dedicated template use `layouts/section.html`, which lists the section's pages with pagination
+
+## Shortcodes
+
+- `notice`: callout block; `type` accepts `note` (default), `tip`, `warning`, and `danger`; `title` is optional
+- `details`: collapsible block; `title` is optional
+
+```markdown
+{{< notice type="tip" >}}
+Markdown is supported here.
+{{< /notice >}}
+
+{{< details title="More" >}}
+Hidden content.
+{{< /details >}}
+```
 
 ## Colors and dark mode
 

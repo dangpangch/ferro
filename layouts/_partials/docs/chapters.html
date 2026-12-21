@@ -2,7 +2,8 @@
   {{- $current := .RelPermalink -}}
   {{- $lang := site.Language.Lang -}}
   {{- $titleKey := printf "title_%s" $lang -}}
-  {{- range hugo.Data.docs.chapters }}
+  {{- with hugo.Data.docs -}}
+  {{- range .chapters }}
     {{- $chapterTitle := index . $titleKey | default .title }}
     <div>
       <p class="mb-1.5 px-2 text-xs italic text-neutral-600 dark:text-neutral-400">{{ $chapterTitle }}</p>
@@ -27,4 +28,17 @@
       </ul>
     </div>
   {{- end }}
+  {{- else -}}
+  {{- with site.GetPage "section" "docs" -}}
+  <ul class="space-y-0.5 p-4 text-sm">
+    {{- range .Pages }}
+    <li>
+      <a href="{{ .RelPermalink }}"
+         {{ if eq .RelPermalink $current }}aria-current="page"{{ end }}
+         class="block rounded border border-transparent px-2 py-1.5 leading-snug text-neutral-700 hover:bg-neutral-200 hover:text-black aria-[current]:border-neutral-400/60 aria-[current]:bg-neutral-200/60 aria-[current]:text-black dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 dark:aria-[current]:border-neutral-600 dark:aria-[current]:bg-neutral-800 dark:aria-[current]:text-neutral-100">{{ .Title }}</a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end -}}
+  {{- end -}}
 </nav>

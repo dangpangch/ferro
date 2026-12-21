@@ -34,7 +34,10 @@ weight: 2
 - `ogImage`：默认分享图，文章封面会覆盖它
 - `jobTitle` 与 `knowsAbout`：首页 JSON-LD 中的职位与领域
 - `heroImage` 与 `heroImageAlt`：首页可选侧边图片
+- `heroIntro` 与 `aboutBlurb`：首页导语与「关于」简介，未设置时使用 i18n 中的 `hero_intro` / `about_blurb`
 - 各语言的 `params.description`：站点描述与默认 meta description
+
+所有 `params` 都是可选的。未设置时 `author` 与 `brand` 回退到 `site.Title`，`avatar`、`favicon`、`ogImage` 不输出，JSON-LD 也不写入 `jobTitle` 与 `knowsAbout`。
 
 ## 开发特性
 
@@ -104,6 +107,7 @@ params:
 - `featured: true` 的项目会出现在首页
 - `group` 对应 `projectGroups` 与 i18n 中的 `project_group_<key>`
 - `params.projectGroups` 控制项目页分组顺序
+- 文件缺失或为空时，首页不显示精选项目，项目页显示「暂无项目」
 
 ## 文档导航
 
@@ -123,12 +127,30 @@ chapters:
 
 新增文档页面时，在 `content/docs/` 下创建 Markdown 文件（以及对应的 `.en.md`），再把它加入 `data/docs.yaml`。
 
+`data/docs.yaml` 是可选的；缺少它时，文档侧栏回退为 `docs` 分区下的页面列表。
+
 ## 页面与内容
 
 - **博客**：`content/blog/` 下的 Markdown，front matter 包含 `title`、`date`、`description`、`tags`、`categories`、`author` 与 `cover`
 - **项目页**：`content/projects/_index.md` 提供标题与说明，项目来自 `data/projects.yaml`
 - **关于页**：`content/about.md` 中的正文；当 front matter 设置 `source: true` 时，页面底部显示源码浏览器
 - **文档**：`content/docs/` 下的页面，正文首行通常写 `# 标题`
+- **其他分区**：未单独提供模板的 section 使用通用模板 `layouts/section.html`，按页列出该分区内容并分页
+
+## 短代码
+
+- `notice`：提示块，`type` 支持 `note`（默认）、`tip`、`warning`、`danger`，`title` 可选
+- `details`：折叠块，`title` 可选
+
+```markdown
+{{< notice type="tip" >}}
+这里写正文，支持 **Markdown**。
+{{< /notice >}}
+
+{{< details title="更多" >}}
+折叠区域的内容。
+{{< /details >}}
+```
 
 ## 颜色与深色模式
 

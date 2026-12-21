@@ -1,0 +1,15 @@
+- name: ferro
+  description: "A personal site theme for Hugo."
+  language: Hugo
+  group: tools
+  color: "#FF4088"
+  url: https://github.com/dangpangch/ferro
+  featured: true
+
+- name: example-tool
+  description: "A small example project."
+  language: Go
+  group: tools
+  color: "#00ADD8"
+  url: https://example.org/example-tool
+  featured: false

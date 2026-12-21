@@ -1,6 +1,6 @@
 {
   "branch": "main",
-  "filecount": 113,
+  "filecount": 133,
   "tree": [
     {
       "name": ".gitignore",
@@ -429,6 +429,138 @@
       ]
     },
     {
+      "name": "exampleSite",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "content",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "about.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "exampleSite/content/about.md"
+            },
+            {
+              "name": "blog",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "_index.md",
+                  "kind": "file",
+                  "icon": "doc",
+                  "path": "exampleSite/content/blog/_index.md"
+                },
+                {
+                  "name": "hello-ferro.md",
+                  "kind": "file",
+                  "icon": "doc",
+                  "path": "exampleSite/content/blog/hello-ferro.md"
+                },
+                {
+                  "name": "second-post.md",
+                  "kind": "file",
+                  "icon": "doc",
+                  "path": "exampleSite/content/blog/second-post.md"
+                }
+              ]
+            },
+            {
+              "name": "docs",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "_index.md",
+                  "kind": "file",
+                  "icon": "doc",
+                  "path": "exampleSite/content/docs/_index.md"
+                },
+                {
+                  "name": "writing-pages.md",
+                  "kind": "file",
+                  "icon": "doc",
+                  "path": "exampleSite/content/docs/writing-pages.md"
+                }
+              ]
+            },
+            {
+              "name": "notes",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "_index.md",
+                  "kind": "file",
+                  "icon": "doc",
+                  "path": "exampleSite/content/notes/_index.md"
+                },
+                {
+                  "name": "first-note.md",
+                  "kind": "file",
+                  "icon": "doc",
+                  "path": "exampleSite/content/notes/first-note.md"
+                }
+              ]
+            },
+            {
+              "name": "projects",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "_index.md",
+                  "kind": "file",
+                  "icon": "doc",
+                  "path": "exampleSite/content/projects/_index.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "docs.yaml",
+              "kind": "file",
+              "icon": "code",
+              "path": "exampleSite/data/docs.yaml"
+            },
+            {
+              "name": "projects.yaml",
+              "kind": "file",
+              "icon": "code",
+              "path": "exampleSite/data/projects.yaml"
+            }
+          ]
+        },
+        {
+          "name": "go.mod",
+          "kind": "file",
+          "icon": "file",
+          "path": "exampleSite/go.mod"
+        },
+        {
+          "name": "hugo.yaml",
+          "kind": "file",
+          "icon": "code",
+          "path": "exampleSite/hugo.yaml"
+        },
+        {
+          "name": "README.md",
+          "kind": "file",
+          "icon": "doc",
+          "path": "exampleSite/README.md"
+        }
+      ]
+    },
+    {
+      "name": "go.mod",
+      "kind": "file",
+      "icon": "file",
+      "path": "go.mod"
+    },
+    {
       "name": "hugo.yaml",
       "kind": "file",
       "icon": "code",
@@ -655,6 +787,24 @@
           ]
         },
         {
+          "name": "_shortcodes",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "details.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_shortcodes/details.html"
+            },
+            {
+              "name": "notice.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_shortcodes/notice.html"
+            }
+          ]
+        },
+        {
           "name": "404.html",
           "kind": "file",
           "icon": "code",
@@ -745,6 +895,12 @@
           "path": "layouts/rss.xml"
         },
         {
+          "name": "section.html",
+          "kind": "file",
+          "icon": "code",
+          "path": "layouts/section.html"
+        },
+        {
           "name": "taxonomy.html",
           "kind": "file",
           "icon": "code",
@@ -790,6 +946,12 @@
       "path": "package.json"
     },
     {
+      "name": "README.en.md",
+      "kind": "file",
+      "icon": "doc",
+      "path": "README.en.md"
+    },
+    {
       "name": "README.md",
       "kind": "file",
       "icon": "doc",
@@ -818,6 +980,12 @@
           "path": "scripts/shoot-local.mjs"
         }
       ]
+    },
+    {
+      "name": "theme.toml",
+      "kind": "file",
+      "icon": "code",
+      "path": "theme.toml"
     },
     {
       "name": "THIRD_PARTY_NOTICES.md",

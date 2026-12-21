@@ -4,8 +4,9 @@
 {{- $heroImageFile := strings.TrimPrefix "/" $heroImage -}}
 {{- $hasHeroImage := and $heroImage (fileExists (printf "static/%s" $heroImageFile)) -}}
 {{- $author := site.Params.author | default site.Title -}}
-{{- $avatar := site.Params.avatar | default "/avatar.png" -}}
-{{- $avatarURL := (partial "url-path.html" $avatar) | relURL -}}
+{{- $avatar := site.Params.avatar -}}
+{{- $avatarURL := "" -}}
+{{- with $avatar }}{{ $avatarURL = (partial "url-path.html" .) | relURL }}{{ end -}}
 {{- $posts := first 3 (where site.RegularPages "Section" "blog") -}}
 <main id="main-content" data-home-rail class="flex-1">
   <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature" data-home-sections>
@@ -14,14 +15,16 @@
       <div class="relative z-[1] {{ if $hasHeroImage }}grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]{{ else }}mx-auto max-w-[42rem] text-center{{ end }}">
       <div>
         <div class="flex items-center gap-4{{ if not $hasHeroImage }} justify-center{{ end }}">
+          {{- with $avatarURL }}
           <img src="{{ $avatarURL }}" alt="{{ site.Params.avatarAlt | default $author }}" width="64" height="64" class="size-16 rounded-full border object-cover">
+          {{- end }}
           <div>
             <p class="font-mono text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{{ $author }}{{ with site.Params.handle }} · {{ . }}{{ end }}</p>
             {{ with site.Params.tagline }}<p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
           </div>
         </div>
         <h1 class="mt-7 font-heading text-[clamp(1.9rem,4.5vw,3.15rem)] leading-[1.15] tracking-tighter text-balance">{{ printf (i18n "hero_title") $author }}</h1>
-        <p class="mt-4 max-w-[36rem] text-lg text-neutral-600 dark:text-neutral-400{{ if not $hasHeroImage }} mx-auto{{ end }}">{{ i18n "hero_intro" }}</p>
+        <p class="mt-4 max-w-[36rem] text-lg text-neutral-600 dark:text-neutral-400{{ if not $hasHeroImage }} mx-auto{{ end }}">{{ site.Params.heroIntro | default (i18n "hero_intro") }}</p>
         <div class="mt-7 flex flex-wrap items-center gap-3{{ if not $hasHeroImage }} justify-center{{ end }}">
           {{- range site.Params.heroActions }}
           {{- $social := dict }}
@@ -147,15 +150,18 @@
       {{ end }}
     </section>
 
+    {{- $featured := where (hugo.Data.projects | default slice) "featured" true -}}
+    {{- with $featured }}
     <section class="border-t py-12">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
         <h2 class="font-heading text-2xl tracking-tight">{{ i18n "featured_projects" }}</h2>
         <a href="{{ "projects/" | relLangURL }}" class="group inline-flex items-center gap-1 text-link text-sm">{{ i18n "all_projects" }} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span></a>
       </div>
       <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {{ range where hugo.Data.projects "featured" true }}{{ partial "project-card.html" . }}{{ end }}
+        {{ range . }}{{ partial "project-card.html" . }}{{ end }}
       </div>
     </section>
+    {{- end }}
 
     <section class="border-t py-12">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
@@ -163,7 +169,7 @@
         <a href="{{ "about/" | relLangURL }}" class="group inline-flex items-center gap-1 text-link text-sm">{{ i18n "learn_more" }} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span></a>
       </div>
       <div class="mt-6 grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-10">
-        <p class="max-w-[36rem] text-sm text-neutral-600 dark:text-neutral-400">{{ i18n "about_blurb" }}</p>
+        <p class="max-w-[36rem] text-sm text-neutral-600 dark:text-neutral-400">{{ site.Params.aboutBlurb | default (i18n "about_blurb") }}</p>
         <dl class="space-y-2 text-sm sm:min-w-56">
           {{- range site.Params.socials }}
           {{- $label := partial "site-label.html" . }}

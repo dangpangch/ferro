@@ -549,7 +549,7 @@ export function initProjectEditor() {
         const command = input?.value.trim() || "";
         if (!command) return;
         const panel = form.closest("[data-project-panel]");
-        const terminalPath = panel?.dataset.terminalPath || "~/dangpang";
+        const terminalPath = panel?.dataset.terminalPath || "~";
         const output = panel?.querySelector("[data-terminal-output]");
         const scroller = panel?.querySelector(".project-terminal-scroll");
         if (!input || !panel || !output) return;

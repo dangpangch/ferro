@@ -1,0 +1,18 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- $titles := dict
+  "note" (i18n "shortcode_note")
+  "tip" (i18n "shortcode_tip")
+  "warning" (i18n "shortcode_warning")
+  "danger" (i18n "shortcode_danger")
+-}}
+{{- $styles := dict
+  "note" "border-blue-500/60 bg-blue-500/5"
+  "tip" "border-emerald-500/60 bg-emerald-500/5"
+  "warning" "border-amber-500/60 bg-amber-500/5"
+  "danger" "border-red-500/60 bg-red-500/5"
+-}}
+{{- $title := .Get "title" | default (index $titles $type | default (i18n "shortcode_note")) -}}
+<aside class="my-6 rounded-sm border-l-2 px-4 py-3 {{ index $styles $type | default (index $styles "note") }}" data-notice="{{ $type }}">
+  <p class="mb-1 font-mono text-[11px] uppercase tracking-wide text-neutral-600 dark:text-neutral-400">{{ $title }}</p>
+  <div class="space-y-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{{ .InnerDeindent | .Page.RenderString }}</div>
+</aside>

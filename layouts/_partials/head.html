@@ -1,12 +1,13 @@
 {{- $siteAuthor := site.Params.author | default site.Title -}}
 {{- $brand := site.Params.brand | default site.Title -}}
-{{- $avatar := site.Params.avatar | default "/avatar.png" -}}
+{{- $avatar := site.Params.avatar -}}
 {{- $favicon := site.Params.favicon | default $avatar -}}
-{{- $faviconURL := (partial "url-path.html" $favicon) | relURL -}}
+{{- $faviconURL := "" -}}
+{{- with $favicon }}{{ $faviconURL = (partial "url-path.html" .) | relURL }}{{ end -}}
 <meta charset="utf-8">
 <script>
   try {
-    const stored = localStorage.getItem("dangpang-theme");
+    const stored = localStorage.getItem("ferro-theme");
     const theme = stored === "light" || stored === "dark"
       ? stored
       : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -16,8 +17,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="Hugo {{ hugo.Version }}">
+{{- with $faviconURL }}
 <link rel="icon" type="image/png" href="{{ $faviconURL }}">
 <link rel="apple-touch-icon" href="{{ $faviconURL }}">
+{{- end }}
 <link rel="preload" href="{{ "fonts/IBMPlexSerif-Var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/iAWriterQuattroV.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- $isBlog := or (eq .Section "blog") (eq .Type "blog") (eq .Kind "taxonomy") (eq .Kind "term") -}}
@@ -26,7 +29,8 @@
 {{- $homeTitle := printf (i18n "home_title") $siteAuthor $brand -}}
 {{- $title := cond .IsHome $homeTitle (printf "%s — %s" $pageTitle site.Title) -}}
 {{- $description := .Description | default site.Params.description -}}
-{{- $ogImage := (partial "url-path.html" (site.Params.ogImage | default "og.png")) | absURL -}}
+{{- $ogImage := "" -}}
+{{- with site.Params.ogImage }}{{ $ogImage = (partial "url-path.html" .) | absURL }}{{ end -}}
 {{- with .Params.cover }}{{ $ogImage = (partial "url-path.html" .) | absURL }}{{ end -}}
 <title>{{ $title }}</title>
 <link rel="canonical" href="{{ .Permalink }}">
@@ -45,11 +49,13 @@
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
+{{- with $ogImage }}
 <meta property="og:image" content="{{ $ogImage }}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ .Title }}">
+<meta property="og:image:alt" content="{{ $.Title }}">
+{{- end }}
 {{- if and .IsPage (eq .Type "blog") }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
@@ -60,24 +66,32 @@
 <meta property="article:tag" content="{{ . }}">
 {{- end }}
 {{- end }}
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
+{{- with $ogImage }}
 <meta name="twitter:image" content="{{ $ogImage }}">
-<meta name="twitter:image:alt" content="{{ .Title }}">
+<meta name="twitter:image:alt" content="{{ $.Title }}">
+{{- end }}
 <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
 {{ if .IsHome }}
 <script type="application/ld+json">
 {{- $sameAs := slice -}}
 {{- range site.Params.socials -}}{{- $sameAs = $sameAs | append .url -}}{{- end -}}
-{{- $knowsAbout := site.Params.knowsAbout | default (slice "Go" "Rust" "Databases" "Hugo") -}}
-{{- $person := dict "@context" "https://schema.org" "@type" "Person" "name" $siteAuthor "alternateName" $brand "url" .Permalink "image" ((partial "url-path.html" $avatar) | absURL) "jobTitle" (site.Params.jobTitle | default "Software Engineer") "knowsAbout" $knowsAbout "sameAs" $sameAs -}}
+{{- $person := dict "@context" "https://schema.org" "@type" "Person" "name" $siteAuthor "url" .Permalink -}}
+{{- if ne $brand $siteAuthor }}{{ $person = merge $person (dict "alternateName" $brand) }}{{ end -}}
+{{- with $avatar }}{{ $person = merge $person (dict "image" ((partial "url-path.html" .) | absURL)) }}{{ end -}}
+{{- with site.Params.jobTitle }}{{ $person = merge $person (dict "jobTitle" .) }}{{ end -}}
+{{- with site.Params.knowsAbout }}{{ $person = merge $person (dict "knowsAbout" .) }}{{ end -}}
+{{- if $sameAs }}{{ $person = merge $person (dict "sameAs" $sameAs) }}{{ end -}}
 {{- $person | jsonify | safeJS -}}
 </script>
 {{ end }}
 {{ if and .IsPage (eq .Type "blog") }}
 <script type="application/ld+json">
 {{- $github := partial "site-social.html" "github" -}}
-{{- $author := dict "@type" "Person" "name" (.Params.author | default $siteAuthor) "url" ($github.url | default "") -}}
-{{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $description "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "image" $ogImage "author" $author "publisher" $author "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "url" .Permalink "inLanguage" site.Language.Locale -}}
+{{- $author := dict "@type" "Person" "name" (.Params.author | default $siteAuthor) -}}
+{{- with $github.url }}{{ $author = merge $author (dict "url" .) }}{{ end -}}
+{{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $description "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $author "publisher" $author "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "url" .Permalink "inLanguage" site.Language.Locale -}}
+{{- with $ogImage }}{{ $ld = merge $ld (dict "image" .) }}{{ end -}}
 {{- with .Params.tags }}{{ $ld = merge $ld (dict "keywords" (delimit . ", ")) }}{{ end -}}
 {{- $ld | jsonify | safeJS -}}
 </script>
