@@ -1,0 +1,23 @@
+import { initTheme } from "./modules/theme.js";
+import { initMiniHeader } from "./modules/mini-header.js";
+import { initSearchDialog } from "./modules/search-dialog.js";
+import { initSearchHighlights } from "./modules/search-highlights.js";
+import { initBlogFilter } from "./modules/blog-filter.js";
+import { initDocsTabs } from "./modules/docs-tabs.js";
+import { initProjectEditor } from "./modules/project-editor.js";
+import { initCopyCode } from "./modules/copy-code.js";
+import { initHeroShapes } from "./modules/hero-shapes.js";
+import { initHeatmap } from "./modules/heatmap.js";
+import { initPatternWaves } from "./modules/pattern-waves.js";
+
+initTheme();
+initMiniHeader();
+initSearchDialog();
+initSearchHighlights();
+initBlogFilter();
+initDocsTabs();
+initProjectEditor();
+initCopyCode();
+initHeroShapes();
+initHeatmap();
+initPatternWaves();

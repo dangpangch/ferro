@@ -1,0 +1,27 @@
+/* Design tokens */
+@theme {
+  /* Palette · warm paper and #232323 ink; the accent keeps Tailwind's original blue */
+  --color-neutral-50: #f9f7f2;
+  --color-neutral-100: #f1eee7;
+  --color-neutral-200: #dedede;
+  --color-neutral-300: #cbcbcb;
+  --color-neutral-400: #a3a19b;
+  --color-neutral-500: #7c7a74;
+  --color-neutral-600: #5b5a56;
+  --color-neutral-700: #454440;
+  --color-neutral-800: #2e2e2c;
+  --color-neutral-900: #232323;
+  --color-neutral-950: #191919;
+
+  --font-heading: "IBM Plex Serif", ui-serif, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --font-prose: "iA Writer Quattro S", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-mono: "Lilex", ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", monospace;
+  --font-editor: "Geist Mono", "Lilex", ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", monospace;
+
+  --container-feature: 65rem;
+  --container-reading: 37rem;
+  --container-showcase: 72rem;
+
+  --spacing-page-gutter: clamp(1rem, 4vw, 3.5rem);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}

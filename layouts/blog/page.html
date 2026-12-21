@@ -1,0 +1,67 @@
+{{ define "body" }}
+{{ partial "site-header.html" . }}
+<main id="main-content" class="flex-1">
+  <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-[84rem] pt-12 pb-16">
+    <div class="xl:grid xl:grid-cols-[13rem_minmax(0,46rem)_13rem] xl:justify-center xl:gap-10">
+      <div class="hidden xl:block" aria-hidden="true"></div>
+      <article class="mx-auto min-w-0 w-full max-w-[46rem]">
+        <header>
+          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date_format") }}</time>
+            <span class="mx-1.5">·</span>{{ .ReadingTime }} {{ i18n "reading_time_unit" }}
+            <span class="mx-1.5">·</span>{{ .Params.author | default site.Params.author }}
+          </p>
+          <h1 class="mt-2 font-heading text-4xl leading-[1.15] tracking-tighter text-balance">{{ .Title }}</h1>
+          {{ with .Description }}
+          <p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">{{ . }}</p>
+          {{ end }}
+          {{ with .GetTerms "tags" }}
+          <div class="mt-4 flex flex-wrap gap-2 text-xs">
+            {{ range . }}
+            <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 hover:bg-neutral-200 dark:text-neutral-400 dark:hover:bg-neutral-800">#{{ .Data.Term }}</a>
+            {{ end }}
+          </div>
+          {{ end }}
+        </header>
+
+        {{ with .Params.cover }}
+        <img src="{{ partial "url-path.html" . | relURL }}" alt="" width="1200" height="630" class="mt-8 w-full rounded-sm border object-cover">
+        {{ end }}
+
+        <div data-markdown-prose class="prose prose-neutral mt-8 max-w-none wrap-break-word dark:prose-invert prose-h2:text-xl prose-h3:text-base prose-headings:font-normal prose-h2:border-b prose-h2:pb-2 prose-pre:overflow-x-auto prose-pre:rounded-sm prose-pre:border prose-pre:p-4 prose-a:text-link">
+          {{ .Content }}
+        </div>
+
+        <footer class="mt-12 border-t pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 text-sm">
+            <a href="{{ "blog/" | relLangURL }}" class="text-link">← {{ i18n "all_posts" }}</a>
+            {{ with .GetTerms "categories" }}
+            <span class="text-xs">{{ range $i, $term := . }}{{ if $i }}, {{ end }}<a class="text-link" href="{{ $term.RelPermalink }}">{{ $term.Data.Term | default $term.LinkTitle }}</a>{{ end }}</span>
+            {{ end }}
+          </div>
+          <nav class="mt-6 flex flex-wrap justify-between gap-4 text-sm" aria-label="{{ i18n "post_nav" }}">
+            {{ with .PrevInSection }}
+            <a href="{{ .RelPermalink }}" class="max-w-[48%] text-link">← {{ .Title }}</a>
+            {{ else }}<span></span>{{ end }}
+            {{ with .NextInSection }}
+            <a href="{{ .RelPermalink }}" class="max-w-[48%] text-right text-link">{{ .Title }} →</a>
+            {{ else }}<span></span>{{ end }}
+          </nav>
+        </footer>
+      </article>
+
+      {{ if .Fragments.Headings }}
+      <aside class="sticky top-0 mt-0 hidden h-dvh min-w-0 flex-col border-l xl:flex">
+        <p class="shrink-0 border-b px-4 py-3 text-sm italic text-neutral-600 dark:text-neutral-400">{{ i18n "on_this_page" }}</p>
+        <div class="min-h-0 overflow-y-auto">
+          <nav aria-label="{{ i18n "on_this_page" }}" class="p-4">
+            {{ partial "toc-list.html" . }}
+          </nav>
+        </div>
+      </aside>
+      {{ end }}
+    </div>
+  </div>
+</main>
+{{ partial "site-footer.html" . }}
+{{ end }}

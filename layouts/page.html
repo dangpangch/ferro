@@ -1,0 +1,23 @@
+{{ define "body" }}
+{{ partial "site-header.html" . }}
+<main id="main-content" class="flex-1">
+  <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature pt-12 pb-16">
+    <div class="mx-auto max-w-[46rem]">
+      <h1 class="font-heading text-4xl tracking-tighter text-balance">{{ .Title }}</h1>
+      {{ with .Description }}<p class="mt-3 text-lg text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
+      <div data-markdown-prose class="prose prose-neutral mt-8 max-w-none dark:prose-invert prose-h2:text-xl prose-h3:text-base prose-headings:font-normal prose-h2:border-b prose-h2:pb-2 prose-a:text-link">
+        {{ .Content }}
+      </div>
+    </div>
+    {{ if .Params.source }}
+    <section id="source" class="mt-12 border-t pt-10" aria-labelledby="source-title">
+      <h2 id="source-title" class="font-heading text-2xl tracking-tight">{{ i18n "source_title" }}</h2>
+      {{ partial "site-code-editor.html" . }}
+    </section>
+    {{ end }}
+  </div>
+</main>
+{{ partial "site-footer.html" . }}
+{{ $hljs := resources.Get "vendor/highlight.min.js" | fingerprint }}
+<script src="{{ $hljs.RelPermalink }}" defer></script>
+{{ end }}

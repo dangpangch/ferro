@@ -1,0 +1,51 @@
+{{ $post := . }}
+{{ $cover := $post.Params.cover }}
+{{ $author := $post.Params.author | default site.Params.author }}
+{{ $avatar := site.Params.avatar | default "/avatar.png" }}
+{{ $avatarURL := partial "url-path.html" $avatar | relURL }}
+{{ $tags := slice }}
+{{ range $post.Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end }}
+<article class="group grid gap-x-6 gap-y-4 border-b py-8 sm:grid-cols-[8.5rem_minmax(0,1fr)] lg:grid-cols-[10rem_minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-10 lg:gap-y-0"
+         data-blog-post
+         data-blog-tags="{{ delimit $tags "|" }}"
+         data-blog-text="{{ lower (printf "%s %s %s %s" $post.Title ($post.Description | default "") (delimit ($post.Params.tags | default slice) " ") (delimit ($post.Params.categories | default slice) " ")) }}">
+  {{ if $cover }}
+  <a href="{{ $post.RelPermalink }}" class="block self-start overflow-hidden rounded-sm border" tabindex="-1" aria-hidden="true">
+    <img src="{{ partial "url-path.html" $cover | relURL }}" alt="" width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+  </a>
+  {{ else }}
+  <div class="hidden aspect-[1200/630] self-start rounded-sm border bg-neutral-200/70 sm:block dark:bg-neutral-800" aria-hidden="true"></div>
+  {{ end }}
+
+  <div class="min-w-0">
+    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+      <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date | time.Format (i18n "date_format") }}</time>
+      <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
+      <span>{{ $post.ReadingTime }} {{ i18n "reading_time_unit" }}</span>
+      {{ with $post.GetTerms "categories" }}
+      <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
+      <span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>
+      {{ end }}
+    </div>
+    <h2 class="mt-2 font-heading text-[clamp(1.35rem,2.2vw,1.8rem)] leading-tight tracking-tight">
+      <a href="{{ $post.RelPermalink }}" class="transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ $post.Title }}</a>
+    </h2>
+    <p class="mt-3 flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400">
+      <img src="{{ $avatarURL }}" alt="" width="20" height="20" class="size-5 rounded-full border object-cover">
+      <span>{{ $author }}</span>
+    </p>
+  </div>
+
+  <div class="min-w-0 sm:col-start-2 lg:col-start-3 lg:row-start-1">
+    {{ with $post.Description }}
+    <p class="line-clamp-3 text-sm leading-relaxed text-neutral-600 lg:line-clamp-4 dark:text-neutral-400">{{ . }}</p>
+    {{ end }}
+    {{ with $post.GetTerms "tags" }}
+    <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+      {{ range . }}
+      <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 transition-colors hover:bg-neutral-200 dark:text-neutral-400 dark:hover:bg-neutral-800">#{{ .Data.Term }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</article>

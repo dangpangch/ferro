@@ -1,0 +1,13 @@
+<div class="mx-auto grid w-full max-w-[84rem] grid-rows-[auto_1fr] border-x lg:grid-cols-[15rem_minmax(0,1fr)] lg:grid-rows-none xl:grid-cols-[15rem_minmax(0,1fr)_13rem]">
+  {{ partial "docs/sidebar.html" . }}
+  <main id="main-content" tabindex="-1" class="min-w-0">
+    <div class="mx-auto max-w-[46rem] px-5 pt-10 pb-16 sm:px-8 lg:pt-14">
+      <article class="min-w-0">
+        <div data-markdown-prose class="relative prose prose-neutral max-w-none min-w-0 wrap-break-word dark:prose-invert prose-h1:text-3xl prose-h2:text-xl prose-h3:text-base prose-h4:text-sm/7 prose-headings:font-normal prose-h2:border-b prose-h2:pb-2 prose-pre:overflow-x-auto prose-pre:overscroll-x-contain prose-pre:rounded-sm prose-pre:border prose-pre:p-4 prose-ul:ps-6 prose-ol:ps-6 prose-li:ps-3 prose-hr:my-8 prose-a:text-link">
+          {{ .Content }}
+        </div>
+      </article>
+    </div>
+  </main>
+  {{ partial "docs/toc.html" . }}
+</div>

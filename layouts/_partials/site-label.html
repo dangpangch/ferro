@@ -1,0 +1,5 @@
+{{- $label := .label -}}
+{{- if not $label -}}
+  {{- with .labelKey -}}{{- $label = i18n . -}}{{- end -}}
+{{- end -}}
+{{- return $label -}}

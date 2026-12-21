@@ -1,0 +1,24 @@
+{{ $post := . }}
+<article class="group flex h-full flex-col overflow-hidden rounded-sm border bg-white/30 transition-colors hover:border-neutral-400 hover:bg-white dark:bg-neutral-900/20 dark:hover:border-neutral-600 dark:hover:bg-neutral-900/60">
+  {{ with .Params.cover }}
+  <a href="{{ $post.RelPermalink }}" class="block overflow-hidden border-b" tabindex="-1" aria-hidden="true">
+    <img src="{{ partial "url-path.html" . | relURL }}" alt="" width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+  </a>
+  {{ end }}
+  <div class="flex flex-1 flex-col p-5">
+    <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date_format") }}</time>
+      {{ with .GetTerms "categories" }}<span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>{{ end }}
+    </div>
+    <h3 class="mt-2 font-heading text-2xl leading-snug tracking-tight">
+      <a href="{{ .RelPermalink }}" class="hover:text-blue-700 dark:hover:text-blue-300">{{ .Title }}</a>
+    </h3>
+    {{ with .Description }}
+    <p class="mt-2 line-clamp-3 text-sm text-neutral-600 dark:text-neutral-400">{{ . }}</p>
+    {{ end }}
+    <a href="{{ .RelPermalink }}" class="mt-auto inline-flex items-center gap-1 pt-5 text-sm text-link">
+      {{ i18n "post_read_more" }}
+      <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+    </a>
+  </div>
+</article>

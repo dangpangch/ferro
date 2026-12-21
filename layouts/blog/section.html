@@ -1,0 +1,78 @@
+{{ define "body" }}
+{{ partial "site-header.html" . }}
+{{ $posts := .Paginator.Pages }}
+<main id="main-content" data-home-rail class="flex-1">
+  <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature" data-home-sections>
+    <section class="relative border-b py-16 text-center sm:py-24" data-pattern-hero>
+      <canvas data-pattern-waves aria-hidden="true"></canvas>
+      <div class="relative z-[1]">
+        <h1 class="font-heading text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] tracking-tighter text-balance">{{ .Title }}</h1>
+        {{ with .Description }}<p class="mx-auto mt-5 max-w-[34rem] text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
+        {{ with .Content }}
+        <div data-markdown-prose class="prose prose-neutral mx-auto mt-6 max-w-[34rem] text-left dark:prose-invert prose-a:text-link">
+          {{ . }}
+        </div>
+        {{ end }}
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+          <a href="{{ "tags/" | relLangURL }}" class="text-link">{{ i18n "all_tags" }}</a>
+          <a href="{{ "blog/index.xml" | relLangURL }}" class="text-link">RSS</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b py-6" data-blog-filter
+             data-blog-status-template="{{ i18n "blog_filter_status" }}"
+             data-blog-empty-label="{{ i18n "blog_filter_empty" }}">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+        <label for="blog-search" class="sr-only">{{ i18n "blog_search_label" }}</label>
+        <div class="relative min-w-0 flex-1">
+          <input id="blog-search" type="search" data-blog-search autocomplete="off" aria-controls="blog-post-list"
+                 placeholder="{{ i18n "blog_search_placeholder" }}"
+                 class="h-10 w-full rounded-sm border bg-white/50 px-3 pl-9 pr-3 text-sm text-neutral-600 inset-shadow-[0_-2px_0] inset-shadow-black/8 placeholder:text-neutral-500 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-400 dark:inset-shadow-black/60 dark:placeholder:text-neutral-400 dark:hover:bg-neutral-800">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500 dark:text-neutral-400" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        </div>
+        <span class="hidden w-px self-stretch bg-neutral-300 sm:block dark:bg-neutral-700" aria-hidden="true"></span>
+        <div class="relative flex items-center sm:w-44" data-dropdown data-blog-tag-dropdown>
+          <button type="button" id="blog-tag-toggle" data-dropdown-toggle data-blog-tag-toggle
+                  aria-expanded="false" aria-haspopup="true" aria-controls="blog-tag-menu"
+                  aria-label="{{ i18n "blog_filter_label" }}"
+                  class="inline-flex min-h-7 w-full cursor-pointer items-center justify-between gap-1.5 rounded-sm border bg-white/50 px-2 py-0.5 text-xs tracking-tight text-neutral-900 inset-shadow-[0_-2px_0] inset-shadow-black/8 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-100 dark:inset-shadow-black/60 dark:hover:bg-neutral-800">
+            <span data-blog-tag-label>{{ i18n "all_tags" }}</span>
+            <span aria-hidden="true" class="text-neutral-500 dark:text-neutral-400">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+            </span>
+          </button>
+          <div id="blog-tag-menu" data-dropdown-menu data-blog-tag-menu hidden
+               class="absolute right-0 top-full z-40 mt-1 max-h-64 w-full overflow-y-auto rounded-sm border bg-white p-1 shadow-lg dark:bg-neutral-900"
+               role="menu" aria-label="{{ i18n "blog_filter_label" }}">
+            <button type="button" data-blog-tag-option="" role="menuitemradio" aria-checked="true"
+                    class="flex w-full items-center justify-between gap-2 rounded-sm px-2 py-1 text-left text-xs text-neutral-700 hover:bg-neutral-200 aria-checked:bg-neutral-200 aria-checked:text-black dark:text-neutral-300 dark:hover:bg-neutral-800 dark:aria-checked:bg-neutral-800 dark:aria-checked:text-neutral-100">
+              <span>{{ i18n "all_tags" }}</span>
+              <svg data-blog-tag-check xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-3 shrink-0" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </button>
+            {{ range site.Taxonomies.tags.ByCount }}
+            <button type="button" data-blog-tag-option="{{ .Page.Data.Term | lower }}" role="menuitemradio" aria-checked="false"
+                    class="flex w-full items-center justify-between gap-2 rounded-sm px-2 py-1 text-left text-xs text-neutral-700 hover:bg-neutral-200 aria-checked:bg-neutral-200 aria-checked:text-black dark:text-neutral-300 dark:hover:bg-neutral-800 dark:aria-checked:bg-neutral-800 dark:aria-checked:text-neutral-100">
+              <span>#{{ .Page.Data.Term }} ({{ .Count }})</span>
+              <svg data-blog-tag-check xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-3 shrink-0" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+            </button>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-blog-status></p>
+    </section>
+
+    <section class="pb-4">
+      <div id="blog-post-list" data-blog-list>
+        {{ range $posts }}
+        {{ partial "blog/post-row.html" . }}
+        {{ end }}
+        <p class="py-16 text-center text-sm text-neutral-600 dark:text-neutral-400" data-blog-empty{{ if $posts }} hidden{{ end }}>{{ i18n "blog_filter_empty" }}</p>
+      </div>
+      {{ partial "blog/pagination.html" .Paginator }}
+    </section>
+  </div>
+</main>
+{{ partial "site-footer.html" . }}
+{{ end }}

@@ -1,0 +1,6 @@
+{{- /* Strip a leading slash so relURL/relLangURL include the baseURL path. */ -}}
+{{- $path := . -}}
+{{- if and (strings.HasPrefix $path "/") (not (strings.HasPrefix $path "//")) -}}
+  {{- $path = strings.TrimPrefix "/" $path -}}
+{{- end -}}
+{{- return $path -}}

@@ -1,0 +1,28 @@
+<aside class="min-w-0 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-r">
+  <div class="hidden min-h-0 overflow-y-auto border-b lg:block xl:border-b-0">
+    {{ partial "docs/chapters.html" . }}
+  </div>
+
+  <div class="relative flex border-b xl:hidden" data-docs-tabs>
+    <details name="docs-tabs" class="group relative min-w-0 flex-1 lg:hidden">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 px-4 text-sm text-neutral-700 dark:text-neutral-300">
+        {{ i18n "docs_chapters" }}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 text-neutral-500 dark:text-neutral-400" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </summary>
+      <div class="absolute inset-x-0 top-full z-30 max-h-[70dvh] overflow-y-auto border-b bg-neutral-100 shadow-lg dark:bg-[color-mix(in_oklab,var(--color-neutral-900)_70%,var(--color-neutral-950))]">
+        {{ partial "docs/chapters.html" . }}
+      </div>
+    </details>
+    <details name="docs-tabs" class="group relative min-w-0 flex-1 border-l lg:border-l-0">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 px-4 text-sm text-neutral-700 dark:text-neutral-300">
+        {{ i18n "on_this_page" }}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 text-neutral-500 dark:text-neutral-400" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </summary>
+      <div class="absolute inset-x-0 top-full z-30 max-h-[70dvh] overflow-y-auto border-b bg-neutral-100 shadow-lg dark:bg-[color-mix(in_oklab,var(--color-neutral-900)_70%,var(--color-neutral-950))]">
+        <nav aria-label="{{ i18n "on_this_page" }}" class="p-4">
+          {{ partial "toc-list.html" . }}
+        </nav>
+      </div>
+    </details>
+  </div>
+</aside>

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./fonts.css";
+@import "./base.css";
+@import "./prose.css";
+@import "./code.css";
+@import "./components/mini-header.css";
+@import "./components/home.css";
+@import "./components/blog.css";
+@import "./components/project-editor.css";
+
+@plugin "@tailwindcss/typography";
+
+/* Pin class-detection sources to Hugo's markup */
+@source "../../layouts";
+@source "../../content";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

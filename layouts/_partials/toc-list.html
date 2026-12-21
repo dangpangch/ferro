@@ -1,0 +1,20 @@
+{{ $headings := .Fragments.Headings }}
+{{ with $headings }}
+  <ul class="space-y-2 text-sm">
+    {{ range . }}
+      {{ if and .ID (ge .Level 2) }}
+        <li><a href="#{{ .ID }}" class="block text-neutral-600 hover:text-black hover:underline dark:text-neutral-400 dark:hover:text-neutral-100">{{ .Title }}</a></li>
+      {{ end }}
+      {{ range .Headings }}
+        {{ if and .ID (ge .Level 2) }}
+          <li><a href="#{{ .ID }}" class="block text-neutral-600 hover:text-black hover:underline dark:text-neutral-400 dark:hover:text-neutral-100">{{ .Title }}</a></li>
+        {{ end }}
+        {{ range .Headings }}
+          {{ if and .ID (ge .Level 2) }}
+            <li><a href="#{{ .ID }}" class="block text-neutral-600 hover:text-black hover:underline dark:text-neutral-400 dark:hover:text-neutral-100">{{ .Title }}</a></li>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </ul>
+{{ end }}

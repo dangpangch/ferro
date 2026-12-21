@@ -1,0 +1,28 @@
+/* Floating mini header */
+/* Mini header ------------------------------------------------------------ */
+[data-mini-header] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.75rem);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), visibility 180ms var(--ease-out);
+}
+[data-mini-header][data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-mini-header] {
+    transition: none;
+  }
+}
+
+.mini-nav-frame {
+  background-color: #fff;
+  background-image: repeating-conic-gradient(rgb(35 35 35 / 0.16) 0% 25%, transparent 0% 50%);
+  background-size: 4px 4px;
+}
+[data-theme="dark"] .mini-nav-frame {
+  background-color: #000;
+  background-image: repeating-conic-gradient(rgb(255 255 255 / 0.22) 0% 25%, transparent 0% 50%);
+}

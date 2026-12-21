@@ -1,0 +1,144 @@
+baseURL: "https://dangpangch.github.io/ferro/"
+title: "ChenHang"
+
+defaultContentLanguage: zh
+defaultContentLanguageInSubdir: false
+
+languages:
+  zh:
+    label: "中文"
+    locale: "zh-cn"
+    weight: 1
+    params:
+      description: "ChenHang（dangpang）的个人站点：Golang、Rust、数据库、工具与 Hugo 主题。"
+    menus:
+      main:
+        - name: 博客
+          url: /blog/
+          weight: 10
+        - name: 项目
+          url: /projects/
+          weight: 20
+        - name: 文档
+          url: /docs/
+          weight: 25
+        - name: 关于
+          url: /about/
+          weight: 30
+        - name: GitHub
+          url: https://github.com/dangpangch
+          weight: 40
+  en:
+    label: "English"
+    locale: "en-us"
+    weight: 2
+    params:
+      description: "ChenHang (dangpang) — writing about Go, Rust, databases, and developer tools."
+    menus:
+      main:
+        - name: Blog
+          url: /blog/
+          weight: 10
+        - name: Projects
+          url: /projects/
+          weight: 20
+        - name: Docs
+          url: /docs/
+          weight: 25
+        - name: About
+          url: /about/
+          weight: 30
+        - name: GitHub
+          url: https://github.com/dangpangch
+          weight: 40
+
+markup:
+  goldmark:
+    parser:
+      attribute:
+        block: true
+        title: true
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    lineNos: false
+    codeFences: true
+
+pagination:
+  pagerSize: 5
+
+taxonomies:
+  tag: tags
+  category: categories
+
+outputs:
+  home:
+    - html
+    - rss
+    - robots
+    - search
+
+outputFormats:
+  search:
+    mediaType: application/json
+    baseName: search
+    isPlainText: true
+    notAlternative: true
+
+params:
+  author: "ChenHang"
+  handle: "dangpangch"
+  brand: "dangpang"
+  tagline: "Golang · Rust · Database"
+  avatar: "/avatar.png"
+  avatarAlt: "ChenHang"
+  favicon: "/avatar.png"
+  ogImage: "og.png"
+  jobTitle: "Software Engineer"
+  knowsAbout:
+    - Go
+    - Rust
+    - Databases
+    - Hugo
+
+  # 站外链接；labelKey 读取 i18n，label 可直接写文案。display 用在首页“关于”区块。
+  socials:
+    - id: github
+      label: GitHub
+      display: dangpangch
+      url: https://github.com/dangpangch
+    - id: oldBlog
+      labelKey: old_blog
+      display: dangpangch.github.io
+      url: https://dangpangch.github.io/
+
+  # 首页个人区按钮：url 直接填地址，或用 social 引用上面的 id。
+  # style: primary 为主按钮，其余默认次级按钮；label/labelKey 可覆盖引用项的文案。
+  heroActions:
+    - labelKey: read_blog
+      url: /blog/
+      style: primary
+    - social: github
+
+  # 项目页分组显示顺序，对应 i18n 的 project_group_<key>。
+  projectGroups:
+    - storage
+    - tools
+    - sites
+
+  # 开发特性开关
+  features:
+    # 页头滚出视口后显示的浮动 mini 导航（跟随浅色/深色主题）
+    miniNav: false
+
+  # 首页“关于”位置可显示 logo 或照片，填静态文件路径（如 /images/hero.jpg）。
+  # 留空则居中显示个人信息。
+  heroImage: ""
+  heroImageAlt: ""
+
+  # 首页 hero 背景形状场的负形文字；留空则使用 brand。
+  heroShapesText: "DangPang"
+
+  # 首页文章热力图展示的周数（含当前周）；53 周约等于一年。
+  heatmapWeeks: 53

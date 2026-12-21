@@ -1,0 +1,58 @@
+/* Markdown prose */
+/* Markdown prose --------------------------------------------------------- */
+[data-markdown-prose] :not(pre) > code {
+  background-color: var(--color-neutral-200);
+  border: 1px solid var(--site-border);
+  border-radius: var(--radius-sm);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: inherit;
+  font-size: 0.875em;
+  font-weight: inherit;
+  overflow-wrap: anywhere;
+  margin-inline: 0.1em;
+  padding: 0.125em 0.375em;
+  line-height: normal;
+}
+[data-theme="dark"] [data-markdown-prose] :not(pre) > code {
+  background-color: var(--color-neutral-800);
+}
+
+[data-markdown-prose] :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, figure, table, blockquote, img, video, li):not(:where(.not-prose, .not-prose *)) {
+  margin-block: 0;
+}
+[data-markdown-prose] :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, pre, figure, table, blockquote, img, video, li):not(:where(.not-prose, .not-prose *)):not(:first-child) {
+  margin-block-start: calc(var(--spacing) * 4);
+}
+[data-markdown-prose] :where(h2):not(:where(.not-prose, .not-prose *)):not(:first-child) {
+  margin-block-start: calc(var(--spacing) * 8);
+}
+[data-markdown-prose] :where(h3):not(:where(.not-prose, .not-prose *)):not(:first-child):not(:where(h2 + h3)) {
+  margin-block-start: calc(var(--spacing) * 6);
+}
+[data-markdown-prose] :where(h4):not(:where(.not-prose, .not-prose *)):not(:first-child) {
+  margin-block-start: calc(var(--spacing) * 5);
+}
+[data-markdown-prose] li:not(:where(.not-prose, .not-prose *)):not(:first-child) {
+  margin-block-start: calc(var(--spacing) * 2);
+}
+
+[data-markdown-prose] h1,
+[data-markdown-prose] h2,
+[data-markdown-prose] h3,
+[data-markdown-prose] h4 {
+  font-family: var(--font-heading);
+}
+
+article h1 {
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+article :is(h1, h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: 1rem;
+}
+/* Typography plugin adds literal backticks around inline code. */
+[data-markdown-prose] :not(pre) > code::before,
+[data-markdown-prose] :not(pre) > code::after {
+  content: none;
+}

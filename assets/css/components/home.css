@@ -1,0 +1,104 @@
+/* Home page: rail lines, hero shape field, and heatmap */
+/* Home rail lines -------------------------------------------------------- */
+@media (width >= 40rem) {
+  main[data-home-rail] {
+    --rail: calc(max(var(--spacing-page-gutter), (100% - var(--container-feature)) / 2) - 1.5rem);
+    background-image: linear-gradient(var(--site-border), var(--site-border)), linear-gradient(var(--site-border), var(--site-border));
+    background-position: left var(--rail) top, right var(--rail) top;
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
+  }
+
+  /* Let section dividers span from rail to rail, not just the inner column. */
+  main[data-home-rail] [data-home-sections] > section {
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Home hero shape field ---------------------------------------------------- */
+[data-hero-shapes] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 10%, #000 38%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 10%, #000 38%, #000 100%);
+}
+
+/* Home heatmap ------------------------------------------------------------- */
+[data-heatmap] {
+  --heatmap-cell: 10px;
+  --heatmap-gap: 3px;
+  --heatmap-empty: var(--color-neutral-200);
+}
+[data-theme="dark"] [data-heatmap] {
+  --heatmap-empty: var(--color-neutral-800);
+}
+.heatmap-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, var(--heatmap-cell));
+  grid-auto-columns: var(--heatmap-cell);
+  gap: var(--heatmap-gap);
+}
+.heatmap-cell {
+  display: block;
+  width: var(--heatmap-cell);
+  height: var(--heatmap-cell);
+  border-radius: 2px;
+  background-color: var(--heatmap-empty);
+}
+.heatmap-cell[data-level="1"] {
+  background-color: color-mix(in oklab, var(--color-blue-500) 38%, var(--heatmap-empty));
+}
+.heatmap-cell[data-level="2"] {
+  background-color: color-mix(in oklab, var(--color-blue-500) 58%, var(--heatmap-empty));
+}
+.heatmap-cell[data-level="3"] {
+  background-color: color-mix(in oklab, var(--color-blue-500) 78%, var(--heatmap-empty));
+}
+.heatmap-cell[data-level="4"] {
+  background-color: color-mix(in oklab, var(--color-blue-500) 94%, var(--heatmap-empty));
+}
+.heatmap-weekdays {
+  display: grid;
+  flex: none;
+  grid-template-rows: repeat(7, var(--heatmap-cell));
+  gap: var(--heatmap-gap);
+  padding-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--color-neutral-500);
+}
+[data-theme="dark"] .heatmap-weekdays {
+  color: var(--color-neutral-400);
+}
+.heatmap-weekdays > span {
+  display: flex;
+  align-items: center;
+}
+.heatmap-months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--heatmap-cell);
+  column-gap: var(--heatmap-gap);
+  height: 14px;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--color-neutral-500);
+  white-space: nowrap;
+}
+[data-theme="dark"] .heatmap-months {
+  color: var(--color-neutral-400);
+}
+.heatmap-legend .heatmap-cell {
+  width: clamp(8px, 0.8vw, 10px);
+  height: clamp(8px, 0.8vw, 10px);
+}

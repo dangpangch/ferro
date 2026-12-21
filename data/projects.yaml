@@ -1,0 +1,80 @@
+- name: bitcask-go
+  description: "基于论文 Bitcask 实现的 Go 日志结构化键值存储引擎。"
+  description_en: "A log-structured key/value storage engine in Go, implemented from the Bitcask paper."
+  language: Go
+  group: storage
+  color: "#00ADD8"
+  url: https://github.com/dangpangch/bitcask-go
+  featured: true
+
+- name: taskl
+  description: "轻量的 Go 异步任务处理框架。"
+  description_en: "A lightweight asynchronous task processing framework in Go."
+  language: Go
+  group: storage
+  color: "#00ADD8"
+  url: https://github.com/dangpangch/taskl
+  featured: true
+
+- name: gosimplelog
+  description: "简单的 Go 日志库。"
+  description_en: "A small, dependency-free logging library for Go."
+  language: Go
+  group: storage
+  color: "#00ADD8"
+  url: https://github.com/dangpangch/gosimplelog
+  featured: true
+
+- name: ferro
+  description: "一个 Hugo 主题，带在线演示。"
+  description_en: "A Hugo theme, with a live demo."
+  language: Hugo
+  group: tools
+  color: "#FF4088"
+  url: https://github.com/dangpangch/ferro
+  featured: true
+
+- name: dsh-acp
+  description: "在 Zed 的 Agent Panel 中运行 DeepSeek Harness 代理的插件。"
+  description_en: "A Zed plugin that runs DeepSeek Harness agents in the Agent Panel."
+  language: JavaScript
+  group: tools
+  color: "#F7DF1E"
+  url: https://github.com/dangpangch/dsh-acp
+  featured: true
+
+- name: zed-hugo
+  description: "为 Hugo 项目提供支持的 Zed 扩展。"
+  description_en: "A Zed extension for Hugo projects."
+  language: Tree-sitter
+  group: tools
+  color: "#9C7BE6"
+  url: https://github.com/dangpangch/zed-hugo
+  featured: true
+
+- name: gosimplecobra
+  description: "基于 cobra 的简单命令行脚手架。"
+  description_en: "A small CLI scaffold built on cobra."
+  language: Go
+  group: storage
+  color: "#00ADD8"
+  url: https://github.com/dangpangch/gosimplecobra
+  featured: false
+
+- name: go-mall-kitex
+  description: "使用 CloudWeGo Hertz 和 Kitex 搭建的 Go 商城服务。"
+  description_en: "A Go mall service built with CloudWeGo Hertz and Kitex."
+  language: Go
+  group: storage
+  color: "#00ADD8"
+  url: https://github.com/dangpangch/go-mall-kitex
+  featured: false
+
+- name: dangpangch.github.io
+  description: "托管在 GitHub Pages 的个人博客。"
+  description_en: "A personal blog hosted on GitHub Pages."
+  language: Hugo
+  group: sites
+  color: "#FF4088"
+  url: https://dangpangch.github.io/
+  featured: false

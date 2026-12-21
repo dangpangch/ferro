@@ -1,0 +1,38 @@
+/* Blog index: keep the hidden attribute effective on grid rows */
+[data-blog-post][hidden],
+[data-blog-empty][hidden] {
+  display: none;
+}
+
+/* Blog hero Pattern Waves background -------------------------------------- */
+[data-pattern-waves] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+  -webkit-mask-image: radial-gradient(ellipse 82% 90% at 50% 50%, #000 0%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 90% at 50% 50%, #000 0%, #000 52%, transparent 100%);
+}
+[data-pattern-waves][data-ready="true"] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pattern-waves] {
+    transition: none;
+  }
+}
+
+[data-blog-search]::-webkit-search-decoration,
+[data-blog-search]::-webkit-search-cancel-button {
+  display: none;
+  -webkit-appearance: none;
+}
+
+[data-blog-tag-option][aria-checked="false"] [data-blog-tag-check] {
+  visibility: hidden;
+}

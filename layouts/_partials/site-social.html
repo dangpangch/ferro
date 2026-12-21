@@ -1,0 +1,6 @@
+{{- $id := . -}}
+{{- $social := dict -}}
+{{- range site.Params.socials -}}
+  {{- if eq .id $id -}}{{- $social = . -}}{{- end -}}
+{{- end -}}
+{{- return $social -}}

@@ -1,0 +1,97 @@
+/* Base elements, links, and global chrome */
+@layer base {
+  :root {
+    color-scheme: light;
+    --site-border: var(--color-neutral-300);
+  }
+
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --site-border: var(--color-neutral-800);
+
+    /* Dark-mode accent: rust red instead of blue */
+    --color-blue-100: #fbe6df;
+    --color-blue-200: #f1b8a7;
+    --color-blue-300: #dd8a72;
+    --color-blue-400: #d9775c;
+    --color-blue-500: #cf6b50;
+    --color-blue-700: #dd8a72;
+    --color-blue-800: #57231a;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--site-border);
+  }
+
+  body {
+    background-color: var(--color-neutral-100);
+    color: var(--color-neutral-900);
+    font-family: var(--font-prose);
+  }
+
+  [data-theme="dark"] body {
+    background-color: color-mix(in oklab, var(--color-neutral-900) 70%, var(--color-neutral-950));
+    color: var(--color-neutral-100);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue-600);
+    outline-offset: 2px;
+  }
+
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--color-blue-400);
+  }
+
+  ::selection {
+    background: var(--color-blue-200);
+    color: var(--color-blue-950);
+  }
+
+  [data-theme="dark"] ::selection {
+    background: var(--color-blue-800);
+    color: var(--color-blue-100);
+  }
+}
+
+/* Links ------------------------------------------------------------------ */
+@utility text-link {
+  @apply text-blue-700 underline underline-offset-4 decoration-from-font hover:text-blue-800 dark:text-blue-300 dark:hover:text-blue-200;
+}
+
+/* External link arrow shift on hover */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(a, button):hover .external-link-icon {
+    translate: 0.1em -0.1em;
+  }
+}
+
+/* Chrome ------------------------------------------------------------------ */
+.external-link-icon {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  flex-shrink: 0;
+  vertical-align: -0.05em;
+  opacity: 0.5;
+  transition: transform 150ms var(--ease-out);
+}
+
+[data-dropdown-menu][hidden] {
+  display: none;
+}
+
+dialog::backdrop {
+  background: color-mix(in oklab, var(--color-neutral-950) 40%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

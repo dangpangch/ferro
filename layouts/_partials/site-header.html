@@ -1,0 +1,57 @@
+{{- $page := . -}}
+{{- $brand := site.Params.brand | default site.Title -}}
+{{- $homeAria := printf (i18n "home_aria") (site.Params.author | default site.Title) -}}
+{{- $basePath := (urls.Parse site.BaseURL).Path -}}
+{{- $homeURL := site.Home.RelPermalink -}}
+<header class="border-b py-2 sm:py-4" data-site-header>
+  <div class="relative mx-auto flex w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature flex-wrap items-center justify-between gap-x-4 gap-y-3">
+    <a href="{{ "" | relLangURL }}" class="inline-flex min-h-6 items-center" aria-label="{{ $homeAria }}">
+      <span class="font-heading text-xl tracking-tighter">{{ $brand }}<span class="text-neutral-500 dark:text-neutral-400">/</span></span>
+    </a>
+
+    {{ $current := .RelPermalink }}
+    <div class="hidden items-center gap-2 sm:flex">
+      <nav aria-label="{{ i18n "main_nav" }}" class="flex flex-wrap gap-1 text-sm">
+        {{ range site.Menus.main }}
+          {{ $external := strings.HasPrefix .URL "http" }}
+          {{ $menuURL := .URL }}
+          {{ if not $external }}{{ $menuURL = (strings.TrimPrefix "/" (strings.TrimPrefix $basePath .URL)) | relLangURL }}{{ end }}
+          {{ $active := and (not $external) (or (eq $current $menuURL) (and (ne $menuURL $homeURL) (strings.HasPrefix $current $menuURL))) }}
+          <a href="{{ $menuURL }}"
+             {{ if $active }}aria-current="page"{{ end }}
+             class="inline-flex items-center gap-1 rounded px-1.5 py-1 hover:bg-neutral-200 hover:text-blue-500 aria-[current]:bg-neutral-200 aria-[current]:text-black dark:hover:bg-neutral-800 dark:hover:text-blue-300 dark:aria-[current]:bg-neutral-800 dark:aria-[current]:text-neutral-100">
+            {{ .Name }}{{ if $external }}{{ partial "external-icon.html" . }}{{ end }}
+          </a>
+        {{ end }}
+      </nav>
+      {{ partial "search-button.html" (dict "variant" "header") }}
+      {{ partial "language-switcher.html" (dict "page" . "id" "lang-menu-desktop") }}
+    </div>
+
+    <details class="group relative sm:hidden">
+      <summary class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center text-neutral-700 dark:text-neutral-300" aria-label="{{ i18n "menu" }}">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+      </summary>
+      <div class="absolute right-0 top-full z-30 mt-2 w-48 rounded-sm border bg-white shadow-lg dark:bg-neutral-900">
+        <nav aria-label="{{ i18n "main_nav" }}" class="flex flex-col gap-1 p-4 text-sm">
+          {{ range site.Menus.main }}
+            {{ $external := strings.HasPrefix .URL "http" }}
+            {{ $menuURL := .URL }}
+            {{ if not $external }}{{ $menuURL = (strings.TrimPrefix "/" (strings.TrimPrefix $basePath .URL)) | relLangURL }}{{ end }}
+            {{ $active := and (not $external) (or (eq $current $menuURL) (and (ne $menuURL $homeURL) (strings.HasPrefix $current $menuURL))) }}
+            <a href="{{ $menuURL }}"
+               {{ if $active }}aria-current="page"{{ end }}
+               class="inline-flex items-center gap-1 rounded px-1.5 py-1 hover:bg-neutral-200 hover:text-blue-500 aria-[current]:bg-neutral-200 aria-[current]:text-black dark:hover:bg-neutral-800 dark:hover:text-blue-300 dark:aria-[current]:bg-neutral-800 dark:aria-[current]:text-neutral-100">
+              {{ .Name }}{{ if $external }}{{ partial "external-icon.html" . }}{{ end }}
+            </a>
+          {{ end }}
+          {{ partial "search-button.html" (dict "variant" "menu") }}
+        </nav>
+        <div class="border-t p-4 pt-3">{{ partial "language-switcher.html" (dict "page" . "id" "lang-menu-mobile") }}</div>
+      </div>
+    </details>
+  </div>
+</header>
+{{- with site.Params.features -}}
+  {{- if .miniNav -}}{{ partial "mini-nav.html" $page }}{{ end -}}
+{{- end -}}

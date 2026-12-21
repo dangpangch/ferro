@@ -1,0 +1,30 @@
+<nav aria-label="{{ i18n "docs_chapters" }}" class="space-y-6 p-4">
+  {{- $current := .RelPermalink -}}
+  {{- $lang := site.Language.Lang -}}
+  {{- $titleKey := printf "title_%s" $lang -}}
+  {{- range hugo.Data.docs.chapters }}
+    {{- $chapterTitle := index . $titleKey | default .title }}
+    <div>
+      <p class="mb-1.5 px-2 text-xs italic text-neutral-600 dark:text-neutral-400">{{ $chapterTitle }}</p>
+      <ul class="space-y-0.5 text-sm">
+        {{- range .items }}
+          {{- $itemTitle := index . $titleKey | default .title }}
+          {{- $external := default false .external -}}
+          {{- $url := .url -}}
+          {{- if not $external -}}{{- $url = (partial "url-path.html" .url) | relLangURL -}}{{- end -}}
+          {{- $active := eq $current $url }}
+          {{- if and (not $active) (ne .url "/docs/") }}
+            {{- $active = hasPrefix $current $url }}
+          {{- end }}
+          <li>
+            <a href="{{ $url }}"
+               {{ if $active }}aria-current="page"{{ end }}
+               class="block rounded border border-transparent px-2 py-1.5 leading-snug text-neutral-700 hover:bg-neutral-200 hover:text-black aria-[current]:border-neutral-400/60 aria-[current]:bg-neutral-200/60 aria-[current]:text-black dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 dark:aria-[current]:border-neutral-600 dark:aria-[current]:bg-neutral-800 dark:aria-[current]:text-neutral-100">
+              <span class="inline-flex items-center gap-1">{{ $itemTitle }}{{ if .external }}{{ partial "external-icon.html" . }}{{ end }}</span>
+            </a>
+          </li>
+        {{- end }}
+      </ul>
+    </div>
+  {{- end }}
+</nav>

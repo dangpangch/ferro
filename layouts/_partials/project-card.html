@@ -1,0 +1,18 @@
+{{ $project := . }}
+{{ $description := index $project (printf "description_%s" site.Language.Lang) | default $project.description }}
+<a href="{{ $project.url }}" class="group flex h-full flex-col rounded-sm border bg-white/30 p-5 transition-colors hover:border-neutral-400 hover:bg-white dark:bg-neutral-900/20 dark:hover:border-neutral-600 dark:hover:bg-neutral-900/60">
+  <div class="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+    <span class="inline-flex items-center gap-1.5">
+      <span class="size-1.5 rounded-full" style="background-color: {{ $project.color | default "#a3a3a3" }}"></span>
+      {{ $project.language }}
+    </span>
+    <span>{{ i18n (printf "project_group_%s" $project.group) }}</span>
+  </div>
+  <h3 class="mt-3 font-heading text-2xl leading-tight tracking-tight">{{ $project.name }}</h3>
+  <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{{ $description }}</p>
+  {{ $label := cond (strings.Contains $project.url "github.com") "GitHub" (i18n "website") }}
+  <span class="mt-auto inline-flex items-center gap-1 pt-5 text-sm text-link">
+    {{ $label }}
+    <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">↗</span>
+  </span>
+</a>

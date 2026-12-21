@@ -1,0 +1,63 @@
+{{- $labels := dict
+  "blog" (i18n "search_section_blog")
+  "docs" (i18n "search_section_docs")
+  "projects" (i18n "search_section_projects")
+  "page" (i18n "search_section_page")
+-}}
+{{- $entries := slice -}}
+
+{{- range site.RegularPages -}}
+  {{- $section := .Section -}}
+  {{- if not (in (slice "blog" "docs") $section) -}}
+    {{- $section = "page" -}}
+  {{- end -}}
+  {{- $date := "" -}}
+  {{- if not .Date.IsZero -}}
+    {{- $date = .Date.Format "2006-01-02" -}}
+  {{- end -}}
+  {{- $entries = $entries | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "section" $section
+    "sectionLabel" (index $labels $section)
+    "description" (.Description | default (.Summary | plainify))
+    "content" (.Plain | strings.TrimSpace | truncate 4000)
+    "tags" (union (.Params.tags | default slice) (.Params.categories | default slice))
+    "date" $date
+    "external" false
+  ) -}}
+{{- end -}}
+
+{{- range site.Sections -}}
+  {{- $section := .Section -}}
+  {{- if in (slice "blog" "docs" "projects") $section -}}
+    {{- $entries = $entries | append (dict
+      "title" .Title
+      "url" .RelPermalink
+      "section" $section
+      "sectionLabel" (index $labels $section)
+      "description" (.Description | default (.Summary | plainify))
+      "content" (.Plain | strings.TrimSpace | truncate 4000)
+      "tags" (union (.Params.tags | default slice) (.Params.categories | default slice))
+      "date" ""
+      "external" false
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range hugo.Data.projects -}}
+  {{- $description := index . (printf "description_%s" site.Language.Lang) | default .description -}}
+  {{- $entries = $entries | append (dict
+    "title" .name
+    "url" .url
+    "section" "projects"
+    "sectionLabel" (index $labels "projects")
+    "description" $description
+    "content" ""
+    "tags" (slice .language (i18n (printf "project_group_%s" .group)))
+    "date" ""
+    "external" true
+  ) -}}
+{{- end -}}
+
+{{- $entries | jsonify -}}

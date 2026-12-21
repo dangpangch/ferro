@@ -1,0 +1,33 @@
+{{- $indexURL := "" -}}
+{{- with site.Home.OutputFormats.Get "search" -}}{{- $indexURL = .RelPermalink -}}{{- end -}}
+<dialog data-search-dialog
+        data-search-index="{{ $indexURL }}"
+        data-search-intro="{{ i18n "search_intro" }}"
+        data-search-empty="{{ i18n "search_empty" }}"
+        data-search-loading="{{ i18n "search_loading" }}"
+        data-search-error="{{ i18n "search_error" }}"
+        data-search-results-label="{{ i18n "search_results" }}"
+        aria-labelledby="site-search-title"
+        class="mini-nav-frame fixed inset-x-0 top-[min(12dvh,6rem)] mx-auto w-[min(35rem,calc(100%-2rem))] max-w-none rounded-lg p-1.5 shadow-2xl ring-1 ring-black/30 backdrop:bg-black/40 dark:ring-white/10 dark:backdrop:bg-black/70">
+  <div class="flex max-h-[min(70dvh,28rem)] flex-col overflow-hidden rounded-md bg-neutral-50 text-neutral-900 ring-1 ring-black/10 dark:bg-neutral-900 dark:text-neutral-100 dark:ring-white/10">
+    <h2 id="site-search-title" class="sr-only">{{ i18n "search" }}</h2>
+    <div class="flex shrink-0 items-center gap-3 border-b border-black/10 px-4 dark:border-white/10">
+      <input type="search"
+             data-search-input
+             role="combobox"
+             aria-expanded="false"
+             aria-autocomplete="list"
+             aria-controls="site-search-results"
+             autocomplete="off"
+             spellcheck="false"
+             placeholder="{{ i18n "search_placeholder" }}"
+             aria-label="{{ i18n "search" }}"
+             class="min-w-0 flex-1 bg-transparent py-3 font-mono text-sm text-neutral-900 caret-blue-500 outline-none placeholder:text-neutral-500 dark:text-white dark:placeholder:text-white/30">
+      <button type="button" data-search-close class="shrink-0 font-mono text-[10px] uppercase tracking-wide text-neutral-500 hover:text-neutral-900 dark:text-white/50 dark:hover:text-white" aria-label="{{ i18n "search_close" }}">Esc</button>
+    </div>
+    <div class="min-h-0 overflow-y-auto">
+      <p data-search-status role="status" class="flex items-center gap-2 px-4 py-3 font-mono text-[11px] leading-relaxed tracking-wide text-neutral-600 before:size-1.5 before:shrink-0 before:rounded-full before:bg-blue-500 before:content-[''] dark:text-white/50">{{ i18n "search_intro" }}</p>
+      <div id="site-search-results" data-search-results role="listbox" aria-label="{{ i18n "search" }}" class="divide-y divide-black/10 dark:divide-white/10" hidden></div>
+    </div>
+  </div>
+</dialog>

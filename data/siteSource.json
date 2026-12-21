@@ -1,0 +1,829 @@
+{
+  "branch": "main",
+  "filecount": 113,
+  "tree": [
+    {
+      "name": ".gitignore",
+      "kind": "file",
+      "icon": "file",
+      "path": ".gitignore"
+    },
+    {
+      "name": "archetypes",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "blog.md",
+          "kind": "file",
+          "icon": "doc",
+          "path": "archetypes/blog.md"
+        },
+        {
+          "name": "default.md",
+          "kind": "file",
+          "icon": "doc",
+          "path": "archetypes/default.md"
+        }
+      ]
+    },
+    {
+      "name": "assets",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "css",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "base.css",
+              "kind": "file",
+              "icon": "code",
+              "path": "assets/css/base.css"
+            },
+            {
+              "name": "code.css",
+              "kind": "file",
+              "icon": "code",
+              "path": "assets/css/code.css"
+            },
+            {
+              "name": "components",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "blog.css",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/css/components/blog.css"
+                },
+                {
+                  "name": "home.css",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/css/components/home.css"
+                },
+                {
+                  "name": "mini-header.css",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/css/components/mini-header.css"
+                },
+                {
+                  "name": "project-editor.css",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/css/components/project-editor.css"
+                }
+              ]
+            },
+            {
+              "name": "fonts.css",
+              "kind": "file",
+              "icon": "code",
+              "path": "assets/css/fonts.css"
+            },
+            {
+              "name": "main.css",
+              "kind": "file",
+              "icon": "code",
+              "path": "assets/css/main.css"
+            },
+            {
+              "name": "prose.css",
+              "kind": "file",
+              "icon": "code",
+              "path": "assets/css/prose.css"
+            },
+            {
+              "name": "theme.css",
+              "kind": "file",
+              "icon": "code",
+              "path": "assets/css/theme.css"
+            }
+          ]
+        },
+        {
+          "name": "js",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "modules",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "blog-filter.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/blog-filter.js"
+                },
+                {
+                  "name": "copy-code.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/copy-code.js"
+                },
+                {
+                  "name": "docs-tabs.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/docs-tabs.js"
+                },
+                {
+                  "name": "heatmap.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/heatmap.js"
+                },
+                {
+                  "name": "hero-shapes.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/hero-shapes.js"
+                },
+                {
+                  "name": "mini-header.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/mini-header.js"
+                },
+                {
+                  "name": "pattern-waves.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/pattern-waves.js"
+                },
+                {
+                  "name": "project-editor.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/project-editor.js"
+                },
+                {
+                  "name": "search-dialog.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/search-dialog.js"
+                },
+                {
+                  "name": "search-highlights.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/search-highlights.js"
+                },
+                {
+                  "name": "search-utils.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/search-utils.js"
+                },
+                {
+                  "name": "theme.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/theme.js"
+                }
+              ]
+            },
+            {
+              "name": "site.js",
+              "kind": "file",
+              "icon": "code",
+              "path": "assets/js/site.js"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "content",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "about.en.md",
+          "kind": "file",
+          "icon": "doc",
+          "path": "content/about.en.md"
+        },
+        {
+          "name": "about.md",
+          "kind": "file",
+          "icon": "doc",
+          "path": "content/about.md"
+        },
+        {
+          "name": "blog",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "_index.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/_index.en.md"
+            },
+            {
+              "name": "_index.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/_index.md"
+            },
+            {
+              "name": "go-gc.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/go-gc.en.md"
+            },
+            {
+              "name": "go-gc.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/go-gc.md"
+            },
+            {
+              "name": "golang-context.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/golang-context.en.md"
+            },
+            {
+              "name": "golang-context.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/golang-context.md"
+            },
+            {
+              "name": "goroutine.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/goroutine.en.md"
+            },
+            {
+              "name": "goroutine.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/goroutine.md"
+            },
+            {
+              "name": "recommand-resource.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/recommand-resource.en.md"
+            },
+            {
+              "name": "recommand-resource.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/blog/recommand-resource.md"
+            }
+          ]
+        },
+        {
+          "name": "categories",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "_index.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/categories/_index.en.md"
+            },
+            {
+              "name": "_index.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/categories/_index.md"
+            }
+          ]
+        },
+        {
+          "name": "docs",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "_index.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/_index.en.md"
+            },
+            {
+              "name": "_index.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/_index.md"
+            },
+            {
+              "name": "about.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/about.en.md"
+            },
+            {
+              "name": "about.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/about.md"
+            },
+            {
+              "name": "configuration.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/configuration.en.md"
+            },
+            {
+              "name": "configuration.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/configuration.md"
+            },
+            {
+              "name": "dark-theme.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/dark-theme.en.md"
+            },
+            {
+              "name": "dark-theme.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/dark-theme.md"
+            },
+            {
+              "name": "i18n.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/i18n.en.md"
+            },
+            {
+              "name": "i18n.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/i18n.md"
+            },
+            {
+              "name": "showcase.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/showcase.en.md"
+            },
+            {
+              "name": "showcase.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/showcase.md"
+            }
+          ]
+        },
+        {
+          "name": "projects",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "_index.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/projects/_index.en.md"
+            },
+            {
+              "name": "_index.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/projects/_index.md"
+            }
+          ]
+        },
+        {
+          "name": "tags",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "_index.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/tags/_index.en.md"
+            },
+            {
+              "name": "_index.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/tags/_index.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "data",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "docs.yaml",
+          "kind": "file",
+          "icon": "code",
+          "path": "data/docs.yaml"
+        },
+        {
+          "name": "projects.yaml",
+          "kind": "file",
+          "icon": "code",
+          "path": "data/projects.yaml"
+        }
+      ]
+    },
+    {
+      "name": "hugo.yaml",
+      "kind": "file",
+      "icon": "code",
+      "path": "hugo.yaml"
+    },
+    {
+      "name": "i18n",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "en.yaml",
+          "kind": "file",
+          "icon": "code",
+          "path": "i18n/en.yaml"
+        },
+        {
+          "name": "zh.yaml",
+          "kind": "file",
+          "icon": "code",
+          "path": "i18n/zh.yaml"
+        }
+      ]
+    },
+    {
+      "name": "layouts",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "_markup",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "render-heading.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_markup/render-heading.html"
+            },
+            {
+              "name": "render-image.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_markup/render-image.html"
+            },
+            {
+              "name": "render-link.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_markup/render-link.html"
+            }
+          ]
+        },
+        {
+          "name": "_partials",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "blog",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "pagination.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/blog/pagination.html"
+                },
+                {
+                  "name": "post-card.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/blog/post-card.html"
+                },
+                {
+                  "name": "post-list.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/blog/post-list.html"
+                },
+                {
+                  "name": "post-row.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/blog/post-row.html"
+                },
+                {
+                  "name": "taxonomy-page.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/blog/taxonomy-page.html"
+                }
+              ]
+            },
+            {
+              "name": "docs",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "chapters.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/docs/chapters.html"
+                },
+                {
+                  "name": "layout.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/docs/layout.html"
+                },
+                {
+                  "name": "sidebar.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/docs/sidebar.html"
+                },
+                {
+                  "name": "toc.html",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "layouts/_partials/docs/toc.html"
+                }
+              ]
+            },
+            {
+              "name": "external-icon.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/external-icon.html"
+            },
+            {
+              "name": "head.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/head.html"
+            },
+            {
+              "name": "language-switcher.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/language-switcher.html"
+            },
+            {
+              "name": "mini-nav.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/mini-nav.html"
+            },
+            {
+              "name": "project-card.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/project-card.html"
+            },
+            {
+              "name": "search-button.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/search-button.html"
+            },
+            {
+              "name": "search-dialog.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/search-dialog.html"
+            },
+            {
+              "name": "site-code-editor.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/site-code-editor.html"
+            },
+            {
+              "name": "site-code-icons.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/site-code-icons.html"
+            },
+            {
+              "name": "site-code-tree.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/site-code-tree.html"
+            },
+            {
+              "name": "site-footer.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/site-footer.html"
+            },
+            {
+              "name": "site-header.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/site-header.html"
+            },
+            {
+              "name": "site-label.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/site-label.html"
+            },
+            {
+              "name": "site-social.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/site-social.html"
+            },
+            {
+              "name": "theme-switcher.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/theme-switcher.html"
+            },
+            {
+              "name": "toc-list.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/toc-list.html"
+            },
+            {
+              "name": "url-path.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/url-path.html"
+            }
+          ]
+        },
+        {
+          "name": "404.html",
+          "kind": "file",
+          "icon": "code",
+          "path": "layouts/404.html"
+        },
+        {
+          "name": "baseof.html",
+          "kind": "file",
+          "icon": "code",
+          "path": "layouts/baseof.html"
+        },
+        {
+          "name": "blog",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "page.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/blog/page.html"
+            },
+            {
+              "name": "section.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/blog/section.html"
+            }
+          ]
+        },
+        {
+          "name": "docs",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "list.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/docs/list.html"
+            },
+            {
+              "name": "single.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/docs/single.html"
+            }
+          ]
+        },
+        {
+          "name": "home.html",
+          "kind": "file",
+          "icon": "code",
+          "path": "layouts/home.html"
+        },
+        {
+          "name": "home.search.json",
+          "kind": "file",
+          "icon": "code",
+          "path": "layouts/home.search.json"
+        },
+        {
+          "name": "page.html",
+          "kind": "file",
+          "icon": "code",
+          "path": "layouts/page.html"
+        },
+        {
+          "name": "projects",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "section.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/projects/section.html"
+            }
+          ]
+        },
+        {
+          "name": "robots.txt",
+          "kind": "file",
+          "icon": "doc",
+          "path": "layouts/robots.txt"
+        },
+        {
+          "name": "rss.xml",
+          "kind": "file",
+          "icon": "file",
+          "path": "layouts/rss.xml"
+        },
+        {
+          "name": "taxonomy.html",
+          "kind": "file",
+          "icon": "code",
+          "path": "layouts/taxonomy.html"
+        },
+        {
+          "name": "term.html",
+          "kind": "file",
+          "icon": "code",
+          "path": "layouts/term.html"
+        }
+      ],
+      "open": true
+    },
+    {
+      "name": "LICENSE",
+      "kind": "file",
+      "icon": "doc",
+      "path": "LICENSE"
+    },
+    {
+      "name": "licenses",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "Lucide-ISC.txt",
+          "kind": "file",
+          "icon": "doc",
+          "path": "licenses/Lucide-ISC.txt"
+        },
+        {
+          "name": "Tailwind-MIT.txt",
+          "kind": "file",
+          "icon": "doc",
+          "path": "licenses/Tailwind-MIT.txt"
+        }
+      ]
+    },
+    {
+      "name": "package.json",
+      "kind": "file",
+      "icon": "code",
+      "path": "package.json"
+    },
+    {
+      "name": "README.md",
+      "kind": "file",
+      "icon": "doc",
+      "path": "README.md"
+    },
+    {
+      "name": "scripts",
+      "kind": "dir",
+      "children": [
+        {
+          "name": "build-site-source.mjs",
+          "kind": "file",
+          "icon": "code",
+          "path": "scripts/build-site-source.mjs"
+        },
+        {
+          "name": "make-covers.mjs",
+          "kind": "file",
+          "icon": "code",
+          "path": "scripts/make-covers.mjs"
+        },
+        {
+          "name": "shoot-local.mjs",
+          "kind": "file",
+          "icon": "code",
+          "path": "scripts/shoot-local.mjs"
+        }
+      ]
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "kind": "file",
+      "icon": "doc",
+      "path": "THIRD_PARTY_NOTICES.md"
+    }
+  ]
+}
