@@ -7,14 +7,17 @@
     "dev": "node scripts/build-site-source.mjs && concurrently -k -n css,hugo \"npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --watch\" \"hugo server --port 1317 --baseURL http://localhost:1317/\"",
     "dev:css": "npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --watch",
     "build": "node scripts/build-site-source.mjs && npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --minify && hugo --minify",
-    "build:example": "npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --minify && hugo --source exampleSite --minify"
+    "build:example": "npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --minify && hugo --source exampleSite --minify",
+    "build:cjk-fonts": "node scripts/build-cjk-fonts.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "@tailwindcss/typography": "^0.5.20",
+    "7zip-bin": "^5.2.0",
     "concurrently": "^10.0.5",
     "lightningcss-linux-x64-gnu": "^1.33.0",
     "playwright": "^1.63.0",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.3"
   }
 }

@@ -1,6 +1,6 @@
 {
   "branch": "main",
-  "filecount": 133,
+  "filecount": 135,
   "tree": [
     {
       "name": ".gitignore",
@@ -39,6 +39,12 @@
               "kind": "file",
               "icon": "code",
               "path": "assets/css/base.css"
+            },
+            {
+              "name": "cjk-fonts.css",
+              "kind": "file",
+              "icon": "code",
+              "path": "assets/css/cjk-fonts.css"
             },
             {
               "name": "code.css",
@@ -961,6 +967,12 @@
       "name": "scripts",
       "kind": "dir",
       "children": [
+        {
+          "name": "build-cjk-fonts.mjs",
+          "kind": "file",
+          "icon": "code",
+          "path": "scripts/build-cjk-fonts.mjs"
+        },
         {
           "name": "build-site-source.mjs",
           "kind": "file",

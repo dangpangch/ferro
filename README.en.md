@@ -273,6 +273,7 @@ When copying it to your own site, remember to replace or remove the local `repla
 - Rebuild after changing styles: `npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css`
 - Tailwind scans this repository's `layouts/`, `content/`, and `exampleSite/content/`. If you use new Tailwind classes in your own templates or content, add the matching `@source` path to `assets/css/main.css` and rebuild
 - The JS entry is `assets/js/site.js`; `layouts/baseof.html` bundles `assets/js/modules/` with Hugo's `js.Build`, so no separate build is needed
+- English text uses Zira Serif, Zira Sans, and Zira Mono from `static/fonts/zira/`; Chinese text uses a Sarasa Gothic SC subset (`assets/css/cjk-fonts.css` and `static/fonts/sarasagothic/SarasaGothicSC-*.woff2`). If new Chinese content introduces missing characters, run `npm run build:cjk-fonts` to rebuild the subset (downloads the full font from GitHub and needs network access)
 - Licenses for fonts, icons, and highlight.js are in `THIRD_PARTY_NOTICES.md` and the license files
 
 ## Local development

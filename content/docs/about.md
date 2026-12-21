@@ -22,7 +22,7 @@ weight: 4
 - **Tailwind CSS v4**：CSS-first 配置，颜色 token 直接用 `@theme` 定义
 - **原生 JavaScript**：下拉菜单、主题切换、文档搜索、源码浏览器和移动端抽屉
 - **highlight.js**：仅用于关于页源码浏览器的客户端高亮
-- **本地字体**：IBM Plex Serif、iA Writer Quattro S、Lilex、Geist Mono
+- **本地字体**：Zira Serif、Zira Sans、Zira Mono，以及 Sarasa Gothic SC 中文子集
 
 ## 文件结构
 

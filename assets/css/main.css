@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./fonts.css";
+@import "./cjk-fonts.css";
 @import "./base.css";
 @import "./prose.css";
 @import "./code.css";

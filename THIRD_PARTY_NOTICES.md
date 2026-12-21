@@ -19,15 +19,17 @@ are from Lucide Icons, pinned to `lucide-static` v1.94.0.
 The site self-hosts the following fonts under the SIL Open Font License 1.1.
 They are not covered by the project's MIT License.
 
-- **IBM Plex Serif** — Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex".
-  License text: [`static/fonts/licenses/IBMPlexSerif-OFL.txt`](static/fonts/licenses/IBMPlexSerif-OFL.txt)
-- **iA Writer Quattro S** — Copyright (c) 2018 Information Architects Inc. with
-  Reserved Font Name "iA Writer"; based on IBM Plex, Copyright (c) 2017 IBM Corp.
-  License text: [`static/fonts/licenses/iAWriterQuattro-OFL.txt`](static/fonts/licenses/iAWriterQuattro-OFL.txt)
-- **Lilex** — Copyright 2019 The Lilex Project Authors.
-  License text: [`static/fonts/licenses/Lilex-OFL.txt`](static/fonts/licenses/Lilex-OFL.txt)
-- **Geist Mono** — Copyright (c) 2023 Vercel, in collaboration with basement.studio.
-  License text: [`static/fonts/licenses/GeistMono-OFL.txt`](static/fonts/licenses/GeistMono-OFL.txt)
+- **Zira Mono, Zira Sans, Zira Serif** — Modified Versions of Iosevka,
+  Copyright (c) 2015-2026 Renzhi Li (aka. Belleve Invis). Built by the zira-font
+  project: <https://github.com/dangpangch/zira-font> (release v0.1.0).
+  License text: [`static/fonts/licenses/Zira-OFL.txt`](static/fonts/licenses/Zira-OFL.txt)
+- **Sarasa Gothic SC** — a CJK composite font based on Source Han Sans, with Latin
+  from Inter and Iosevka. Copyright (c) 2015-2025 Renzhi Li (aka. Belleve Invis);
+  portions copyright The Inter Project Authors, Adobe Systems Incorporated
+  (Reserved Font Name "Source"), and Google Inc. Source:
+  <https://github.com/be5invis/Sarasa-Gothic> (release v1.0.44). The bundled files
+  are a Simplified Chinese subset restricted to the characters used by the site.
+  License text: [`static/fonts/licenses/Sarasa-Gothic-OFL.txt`](static/fonts/licenses/Sarasa-Gothic-OFL.txt)
 
 ## highlight.js
 

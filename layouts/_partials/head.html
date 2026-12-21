@@ -21,8 +21,11 @@
 <link rel="icon" type="image/png" href="{{ $faviconURL }}">
 <link rel="apple-touch-icon" href="{{ $faviconURL }}">
 {{- end }}
-<link rel="preload" href="{{ "fonts/IBMPlexSerif-Var.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/iAWriterQuattroV.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/zira/ZiraSerif-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/zira/ZiraSans-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- if eq site.Language.Lang "zh" }}
+<link rel="preload" href="{{ "fonts/sarasagothic/SarasaGothicSC-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- end }}
 {{- $isBlog := or (eq .Section "blog") (eq .Type "blog") (eq .Kind "taxonomy") (eq .Kind "term") -}}
 {{- $pageTitle := .Title -}}
 {{- if strings.HasSuffix .RelPermalink "404.html" }}{{ $pageTitle = i18n "not_found_page_title" }}{{ end -}}

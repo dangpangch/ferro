@@ -22,7 +22,7 @@ This theme is a reading-focused personal-site template: content first, restraine
 - **Tailwind CSS v4**: CSS-first configuration, with color tokens defined in `@theme`
 - **Vanilla JavaScript**: dropdowns, theme switching, docs search, source browser, and mobile drawers
 - **highlight.js**: client-side highlighting for the About source browser only
-- **Local fonts**: IBM Plex Serif, iA Writer Quattro S, Lilex, and Geist Mono
+- **Local fonts**: Zira Serif, Zira Sans, Zira Mono, and a Sarasa Gothic SC subset for Chinese
 
 ## File layout
 

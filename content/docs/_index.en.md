@@ -13,7 +13,7 @@ This theme is a personal-site template built with Hugo and Tailwind CSS v4. It i
 - Hugo 0.168 or newer (this site is verified with Hugo 0.168.0)
 - Node.js 20 or newer
 - Tailwind CSS v4 CLI and the Typography plugin
-- The four local font families in `static/fonts/`: IBM Plex Serif, iA Writer Quattro S, Lilex, and Geist Mono
+- Local fonts in `static/fonts/`: Zira Serif, Zira Sans, Zira Mono, and a Sarasa Gothic SC subset for Chinese
 
 ## Copy the theme files
 

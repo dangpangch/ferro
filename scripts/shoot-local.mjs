@@ -9,7 +9,7 @@ for (const p of pages) {
     await page.goto('http://localhost:1317' + p, { waitUntil: 'networkidle' });
     if (process.env.CJK_FONTS) {
       await page.addStyleTag({ url: 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@400;600&display=swap' });
-      await page.addStyleTag({ content: 'body,[data-markdown-prose]{font-family:"iA Writer Quattro S","Noto Sans SC",sans-serif!important}[data-markdown-prose] h1,[data-markdown-prose] h2,[data-markdown-prose] h3,h1,h2,h3,.font-heading{font-family:"IBM Plex Serif","Noto Serif SC",serif!important}.font-mono{font-family:"Lilex","Noto Sans SC",monospace!important}' });
+      await page.addStyleTag({ content: 'body,[data-markdown-prose]{font-family:"Zira Sans","Sarasa Gothic SC","Noto Sans SC",sans-serif!important}[data-markdown-prose] h1,[data-markdown-prose] h2,[data-markdown-prose] h3,h1,h2,h3,.font-heading{font-family:"Zira Serif","Sarasa Gothic SC","Noto Serif SC",serif!important}.font-mono{font-family:"Zira Mono","Sarasa Gothic SC","Noto Sans SC",monospace!important}' });
       await page.evaluate(() => document.fonts.ready);
     }
     await page.waitForTimeout(350);

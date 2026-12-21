@@ -13,7 +13,7 @@ weight: 1
 - Hugo 0.168 或更新版本（本站使用 Hugo 0.168.0 验证）
 - Node.js 20 或更新版本
 - Tailwind CSS v4 CLI 与 Typography 插件
-- `static/fonts/` 中的四套本地字体：IBM Plex Serif、iA Writer Quattro S、Lilex 和 Geist Mono
+- `static/fonts/` 中的本地字体：Zira Serif、Zira Sans、Zira Mono，以及 Sarasa Gothic SC 中文子集
 
 ## 复制主题文件
 

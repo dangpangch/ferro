@@ -16,7 +16,7 @@ export function initHeroShapes() {
   const title = hero.querySelector("h1");
   const fontFamily = title
     ? getComputedStyle(title).fontFamily
-    : '"IBM Plex Serif", ui-serif, Georgia, serif';
+    : '"Zira Serif", "Sarasa Gothic SC", ui-serif, Georgia, serif';
 
   const colorProbe = document.createElement("span");
   colorProbe.setAttribute("aria-hidden", "true");

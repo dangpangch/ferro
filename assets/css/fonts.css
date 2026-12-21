@@ -1,40 +1,96 @@
-/* Self-hosted fonts */
+/* Self-hosted fonts: Zira Serif, Zira Sans, Zira Mono (SIL OFL 1.1) */
 @font-face {
-  font-family: "IBM Plex Serif";
-  src: url("../fonts/IBMPlexSerif-Var.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Zira Serif";
+  src: url("../fonts/zira/ZiraSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "iA Writer Quattro S";
-  src: url("../fonts/iAWriterQuattroV.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Zira Serif";
+  src: url("../fonts/zira/ZiraSerif-Bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "iA Writer Quattro S";
-  src: url("../fonts/iAWriterQuattroV-Italic.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Zira Serif";
+  src: url("../fonts/zira/ZiraSerif-Italic.woff2") format("woff2");
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Lilex";
-  src: url("../fonts/Lilex-Regular.woff2") format("woff2");
+  font-family: "Zira Serif";
+  src: url("../fonts/zira/ZiraSerif-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zira Sans";
+  src: url("../fonts/zira/ZiraSans-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Geist Mono";
-  src: url("../fonts/GeistMono-Var.woff2") format("woff2");
+  font-family: "Zira Sans";
+  src: url("../fonts/zira/ZiraSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zira Sans";
+  src: url("../fonts/zira/ZiraSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zira Sans";
+  src: url("../fonts/zira/ZiraSans-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zira Mono";
+  src: url("../fonts/zira/ZiraMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zira Mono";
+  src: url("../fonts/zira/ZiraMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zira Mono";
+  src: url("../fonts/zira/ZiraMono-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Zira Mono";
+  src: url("../fonts/zira/ZiraMono-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
