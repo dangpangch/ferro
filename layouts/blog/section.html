@@ -3,7 +3,7 @@
 {{ $posts := .Paginator.Pages }}
 <main id="main-content" data-home-rail class="flex-1">
   <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature" data-home-sections>
-    <section class="relative border-b py-16 text-center sm:py-24" data-pattern-hero>
+    <section class="relative min-h-[23rem] border-b py-16 text-center sm:min-h-[24.5rem] sm:py-24" data-pattern-hero>
       <canvas data-pattern-waves aria-hidden="true"></canvas>
       <div class="relative z-[1]">
         <h1 class="font-heading text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] tracking-tighter text-balance">{{ .Title }}</h1>
@@ -20,23 +20,23 @@
       </div>
     </section>
 
-    <section class="border-b py-6" data-blog-filter
+    <section class="border-b" data-blog-filter
              data-blog-status-template="{{ i18n "blog_filter_status" }}"
              data-blog-empty-label="{{ i18n "blog_filter_empty" }}">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+      <div class="flex flex-col gap-3 py-6 sm:flex-row sm:items-stretch sm:py-0">
         <label for="blog-search" class="sr-only">{{ i18n "blog_search_label" }}</label>
-        <div class="relative min-w-0 flex-1">
+        <div class="relative min-w-0 flex-1 sm:py-6">
           <input id="blog-search" type="search" data-blog-search autocomplete="off" aria-controls="blog-post-list"
                  placeholder="{{ i18n "blog_search_placeholder" }}"
-                 class="h-10 w-full rounded-sm border bg-white/50 px-3 pl-9 pr-3 text-sm text-neutral-600 inset-shadow-[0_-2px_0] inset-shadow-black/8 placeholder:text-neutral-500 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-400 dark:inset-shadow-black/60 dark:placeholder:text-neutral-400 dark:hover:bg-neutral-800">
+                 class="h-10 w-full rounded-sm border bg-white/50 px-3 pl-9 pr-3 text-sm text-neutral-600 transition-colors inset-shadow-[0_-2px_0] inset-shadow-black/8 placeholder:text-neutral-500 hover:bg-neutral-100 hover:inset-shadow-none focus:border-blue-500 focus:outline-none dark:bg-neutral-900 dark:text-neutral-400 dark:inset-shadow-black/60 dark:placeholder:text-neutral-400 dark:hover:bg-neutral-800 dark:focus:border-blue-400">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500 dark:text-neutral-400" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
         </div>
         <span class="hidden w-px self-stretch bg-neutral-300 sm:block dark:bg-neutral-700" aria-hidden="true"></span>
-        <div class="relative flex items-center sm:w-44" data-dropdown data-blog-tag-dropdown>
+        <div class="relative flex items-center sm:w-44 sm:py-6" data-dropdown data-blog-tag-dropdown>
           <button type="button" id="blog-tag-toggle" data-dropdown-toggle data-blog-tag-toggle
                   aria-expanded="false" aria-haspopup="true" aria-controls="blog-tag-menu"
                   aria-label="{{ i18n "blog_filter_label" }}"
-                  class="inline-flex min-h-7 w-full cursor-pointer items-center justify-between gap-1.5 rounded-sm border bg-white/50 px-2 py-0.5 text-xs tracking-tight text-neutral-900 inset-shadow-[0_-2px_0] inset-shadow-black/8 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-100 dark:inset-shadow-black/60 dark:hover:bg-neutral-800">
+                  class="inline-flex h-10 w-full cursor-pointer items-center justify-between gap-1.5 rounded-sm border bg-white/50 px-2 py-0.5 text-xs tracking-tight text-neutral-900 inset-shadow-[0_-2px_0] inset-shadow-black/8 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-100 dark:inset-shadow-black/60 dark:hover:bg-neutral-800">
             <span data-blog-tag-label>{{ i18n "all_tags" }}</span>
             <span aria-hidden="true" class="text-neutral-500 dark:text-neutral-400">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
@@ -63,14 +63,14 @@
       <p class="sr-only" role="status" aria-live="polite" data-blog-status></p>
     </section>
 
-    <section class="pb-4">
-      <div id="blog-post-list" data-blog-list>
+    <section>
+      <div id="blog-post-list" class="border-b sm:-mx-6 sm:px-6" data-blog-list>
         {{ range $posts }}
         {{ partial "blog/post-row.html" . }}
         {{ end }}
         <p class="py-16 text-center text-sm text-neutral-600 dark:text-neutral-400" data-blog-empty{{ if $posts }} hidden{{ end }}>{{ i18n "blog_filter_empty" }}</p>
       </div>
-      {{ partial "blog/pagination.html" .Paginator }}
+      {{ partial "blog/pagination.html" (dict "p" .Paginator "border" false "always" true "rail" true) }}
     </section>
   </div>
 </main>

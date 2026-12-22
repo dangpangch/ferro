@@ -4,6 +4,11 @@
   display: none;
 }
 
+/* Separator between visible posts; the last visible post has none. */
+[data-blog-post]:not([hidden]):has(~ [data-blog-post]:not([hidden])) {
+  border-bottom: 1px solid var(--site-border);
+}
+
 /* Blog hero Pattern Waves background -------------------------------------- */
 [data-pattern-waves] {
   position: absolute;

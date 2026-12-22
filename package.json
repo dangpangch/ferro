@@ -4,7 +4,7 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "node scripts/build-site-source.mjs && concurrently -k -n css,hugo \"npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --watch\" \"hugo server --port 1317 --baseURL http://localhost:1317/\"",
+    "dev": "node scripts/build-site-source.mjs && concurrently -k -n css,hugo \"npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --watch\" \"hugo server --port 1317 --baseURL http://localhost:1317/ --renderToMemory\"",
     "dev:css": "npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --watch",
     "build": "node scripts/build-site-source.mjs && npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --minify && hugo --minify",
     "build:example": "npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --minify && hugo --source exampleSite --minify",

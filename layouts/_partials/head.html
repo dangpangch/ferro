@@ -74,7 +74,11 @@
 <meta name="twitter:image" content="{{ $ogImage }}">
 <meta name="twitter:image:alt" content="{{ $.Title }}">
 {{- end }}
-<link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+{{- $css := "css/main.css" | relURL -}}
+{{- with os.Stat "static/css/main.css" -}}
+  {{- $css = printf "%s?v=%d" $css .ModTime.Unix -}}
+{{- end -}}
+<link rel="stylesheet" href="{{ $css }}">
 {{ if .IsHome }}
 <script type="application/ld+json">
 {{- $sameAs := slice -}}

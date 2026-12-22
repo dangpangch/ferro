@@ -6,16 +6,16 @@
 {{ with $avatar }}{{ $avatarURL = (partial "url-path.html" .) | relURL }}{{ end }}
 {{ $tags := slice }}
 {{ range $post.Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end }}
-<article class="group grid gap-x-6 gap-y-4 border-b py-8 sm:grid-cols-[8.5rem_minmax(0,1fr)] lg:grid-cols-[10rem_minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-10 lg:gap-y-0"
+<article class="group grid gap-x-6 gap-y-4 py-8 sm:-mx-6 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:px-6 lg:grid-cols-[10rem_minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-x-10 lg:gap-y-0"
          data-blog-post
          data-blog-tags="{{ delimit $tags "|" }}"
          data-blog-text="{{ lower (printf "%s %s %s %s" $post.Title ($post.Description | default "") (delimit ($post.Params.tags | default slice) " ") (delimit ($post.Params.categories | default slice) " ")) }}">
   {{ if $cover }}
-  <a href="{{ $post.RelPermalink }}" class="block self-start overflow-hidden rounded-sm border" tabindex="-1" aria-hidden="true">
-    <img src="{{ partial "url-path.html" $cover | relURL }}" alt="" width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+  <a href="{{ $post.RelPermalink }}" class="block self-start overflow-hidden rounded-sm border sm:-ml-6 sm:rounded-none sm:border-0 lg:-my-8 lg:-mr-4 lg:self-stretch" tabindex="-1" aria-hidden="true">
+    <img src="{{ partial "url-path.html" $cover | relURL }}" alt="" width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full object-cover object-[12%_50%] transition-transform duration-300 group-hover:scale-[1.02] lg:aspect-auto lg:h-full">
   </a>
   {{ else }}
-  <div class="hidden aspect-[1200/630] self-start rounded-sm border bg-neutral-200/70 sm:block dark:bg-neutral-800" aria-hidden="true"></div>
+  <div class="hidden aspect-[1200/630] self-start rounded-sm border bg-neutral-200/70 sm:-ml-6 sm:block sm:rounded-none sm:border-0 lg:-my-8 lg:-mr-4 lg:block lg:aspect-auto lg:self-stretch dark:bg-neutral-800" aria-hidden="true"></div>
   {{ end }}
 
   <div class="min-w-0">

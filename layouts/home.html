@@ -10,7 +10,7 @@
 {{- $posts := first 3 (where site.RegularPages "Section" "blog") -}}
 <main id="main-content" data-home-rail class="flex-1">
   <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature" data-home-sections>
-    <section class="relative py-12 sm:py-16" data-hero>
+    <section class="relative min-h-[23rem] py-12 sm:min-h-[24.5rem] sm:py-16" data-hero>
       <canvas data-hero-shapes data-hero-shapes-text="{{ site.Params.heroShapesText | default site.Params.brand | default site.Title }}" aria-hidden="true"></canvas>
       <div class="relative z-[1] {{ if $hasHeroImage }}grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]{{ else }}mx-auto max-w-[42rem] text-center{{ end }}">
       <div>
