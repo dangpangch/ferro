@@ -58,13 +58,41 @@
       </div>
     </section>
 
+    {{- $heatmapSource := "posts" -}}
+    {{- $heatmapEntries := slice -}}
+    {{- with hugo.Data.githubContributions -}}
+      {{- with .days -}}
+        {{- $heatmapSource = "github" -}}
+        {{- range . -}}
+          {{- $heatmapEntries = $heatmapEntries | append (dict "date" .date "count" .count "level" .level) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq $heatmapSource "posts" -}}
+      {{- range where site.RegularPages "Section" "blog" -}}
+        {{- $updated := .Lastmod -}}
+        {{- if $updated.IsZero -}}{{- $updated = .Date -}}{{- end -}}
+        {{- $heatmapEntries = $heatmapEntries | append (dict "date" ($updated.Format "2006-01-02") "title" .Title "url" .RelPermalink) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $heatmapTitle := i18n "heatmap_title" -}}
+    {{- $heatmapSummary := i18n "heatmap_summary" -}}
+    {{- $heatmapEmpty := i18n "heatmap_empty" -}}
+    {{- $heatmapDay := i18n "heatmap_day" -}}
+    {{- if eq $heatmapSource "github" -}}
+      {{- $heatmapTitle = i18n "heatmap_title_contributions" -}}
+      {{- $heatmapSummary = i18n "heatmap_summary_contributions" -}}
+      {{- $heatmapEmpty = i18n "heatmap_empty_contributions" -}}
+      {{- $heatmapDay = i18n "heatmap_day_contributions" -}}
+    {{- end -}}
     <section class="border-t py-12" data-heatmap
-             data-heatmap-summary="{{ i18n "heatmap_summary" }}"
-             data-heatmap-empty="{{ i18n "heatmap_empty" }}"
-             data-heatmap-day="{{ i18n "heatmap_day" }}"
+             data-heatmap-source="{{ $heatmapSource }}"
+             data-heatmap-summary="{{ $heatmapSummary }}"
+             data-heatmap-empty="{{ $heatmapEmpty }}"
+             data-heatmap-day="{{ $heatmapDay }}"
              data-heatmap-weeks="{{ site.Params.heatmapWeeks | default 53 }}">
       <div class="w-full overflow-x-auto pb-2" data-heatmap-scroll>
-        <div class="min-w-max" data-heatmap-body role="img" aria-label="{{ i18n "heatmap_title" }}">
+        <div class="min-w-max" data-heatmap-body role="img" aria-label="{{ $heatmapTitle }}">
           <div class="flex gap-2" data-heatmap-layout>
             <div class="heatmap-weekdays" data-heatmap-weekdays aria-hidden="true"></div>
             <div>
@@ -83,12 +111,6 @@
         <span class="heatmap-cell" data-level="4" aria-hidden="true"></span>
         <span>{{ i18n "heatmap_more" }}</span>
       </div>
-      {{- $heatmapEntries := slice -}}
-      {{- range where site.RegularPages "Section" "blog" -}}
-        {{- $updated := .Lastmod -}}
-        {{- if $updated.IsZero -}}{{- $updated = .Date -}}{{- end -}}
-        {{- $heatmapEntries = $heatmapEntries | append (dict "date" ($updated.Format "2006-01-02") "title" .Title "url" .RelPermalink) -}}
-      {{- end -}}
       <script type="application/json" data-heatmap-data>{{ $heatmapEntries | jsonify | safeJS }}</script>
     </section>
 
@@ -168,19 +190,61 @@
         <h2 class="font-heading text-2xl tracking-tight">{{ i18n "about" }}</h2>
         <a href="{{ "about/" | relLangURL }}" class="group inline-flex items-center gap-1 text-link text-sm">{{ i18n "learn_more" }} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span></a>
       </div>
-      <div class="mt-6 grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-10">
-        <p class="max-w-[36rem] text-sm text-neutral-600 dark:text-neutral-400">{{ site.Params.aboutBlurb | default (i18n "about_blurb") }}</p>
-        <dl class="space-y-2 text-sm sm:min-w-56">
-          {{- range site.Params.socials }}
-          {{- $label := partial "site-label.html" . }}
-          {{- $href := .url }}
-          {{- if not (strings.HasPrefix .url "http") }}{{- $href = (partial "url-path.html" .url) | relLangURL }}{{- end }}
-          <div class="flex gap-3">
-            <dt class="w-16 shrink-0 text-neutral-500 dark:text-neutral-400">{{ $label }}</dt>
-            <dd class="min-w-0"><a href="{{ $href }}" class="text-link">{{ .display | default $label }}</a></dd>
+      <div class="mt-8 grid gap-10 sm:grid-cols-[minmax(0,1.4fr)_minmax(15rem,0.8fr)]">
+        <div class="max-w-[40rem] space-y-8">
+          <div class="space-y-4 text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p>{{ site.Params.aboutBlurb | default (i18n "about_blurb") }}</p>
+            {{- with site.Params.aboutNote }}
+            <p>{{ . }}</p>
+            {{- end }}
           </div>
+          {{- with site.Params.aboutNow }}
+          <section>
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">{{ i18n "about_now" }}</h3>
+            <ul class="mt-3 space-y-2 text-sm text-neutral-600 dark:text-neutral-400">
+              {{- range . }}
+              <li class="flex gap-2">
+                <span aria-hidden="true" class="mt-[0.55em] size-1 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-600"></span>
+                <span>{{ . }}</span>
+              </li>
+              {{- end }}
+            </ul>
+          </section>
           {{- end }}
-        </dl>
+        </div>
+        <aside class="space-y-6 sm:self-start sm:border-l sm:pl-8">
+          {{- with site.Params.knowsAbout }}
+          <section>
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">{{ i18n "about_focus" }}</h3>
+            <ul class="mt-3 flex flex-wrap gap-1.5">
+              {{- range . }}
+              <li class="rounded-sm border px-1.5 py-0.5 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">{{ . }}</li>
+              {{- end }}
+            </ul>
+          </section>
+          {{- end }}
+          <section>
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-neutral-500 dark:text-neutral-400">{{ i18n "about_find" }}</h3>
+            <dl class="mt-3 space-y-2 text-sm">
+              {{- range site.Params.socials }}
+              {{- if ne .id "oldBlog" }}
+              {{- $label := partial "site-label.html" . }}
+              {{- $external := strings.HasPrefix .url "http" }}
+              {{- $href := .url }}
+              {{- if not $external }}{{- $href = (partial "url-path.html" .url) | relLangURL }}{{- end }}
+              <div class="flex gap-3">
+                <dt class="w-16 shrink-0 text-neutral-500 dark:text-neutral-400">{{ $label }}</dt>
+                <dd class="min-w-0"><a href="{{ $href }}" class="text-link">{{ .display | default $label }}</a>{{ if $external }}{{ partial "external-icon.html" . }}{{ end }}</dd>
+              </div>
+              {{- end }}
+              {{- end }}
+              <div class="flex gap-3">
+                <dt class="w-16 shrink-0 text-neutral-500 dark:text-neutral-400">RSS</dt>
+                <dd class="min-w-0"><a href="{{ "blog/index.xml" | relLangURL }}" class="text-link">RSS</a></dd>
+              </div>
+            </dl>
+          </section>
+        </aside>
       </div>
     </section>
   </div>

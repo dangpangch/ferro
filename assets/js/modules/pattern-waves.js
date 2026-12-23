@@ -14,6 +14,37 @@ export function initPatternWaves() {
   const TONE_LEVELS = 6;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const VARIANTS = {
+    blog: {
+      gapDivisor: 100,
+      gapMin: 9.5,
+      gapMax: 15,
+      fieldX: 0.0085,
+      fieldY: 0.012,
+      phase: 0,
+      warp: 1.8,
+      glintThreshold: 0.79,
+      dotScaleBase: 14,
+      hoverRadiusMin: 54,
+      hoverRadiusMax: 96,
+      hoverRadiusFactor: 0.072,
+    },
+    projects: {
+      gapDivisor: 84,
+      gapMin: 11,
+      gapMax: 17,
+      fieldX: 0.0068,
+      fieldY: 0.0098,
+      phase: 1.6,
+      warp: 1.55,
+      glintThreshold: 0.82,
+      dotScaleBase: 16,
+      hoverRadiusMin: 64,
+      hoverRadiusMax: 108,
+      hoverRadiusFactor: 0.082,
+    },
+  };
+  const variant = VARIANTS[canvas.dataset.patternVariant] || VARIANTS.blog;
 
   let width = 0;
   let height = 0;
@@ -50,11 +81,11 @@ export function initPatternWaves() {
   };
 
   const fieldAt = (px, py) => {
-    const nx = px * 0.0085;
-    const ny = py * 0.012;
-    const a = Math.sin(nx + ny * 0.4);
-    const b = Math.sin(ny * 1.7 - nx * 0.55 + a * 1.25);
-    const c = Math.sin((nx - ny) * 2.15 + 1.9);
+    const nx = px * variant.fieldX;
+    const ny = py * variant.fieldY;
+    const a = Math.sin(nx + ny * 0.4 + variant.phase);
+    const b = Math.sin(ny * 1.7 - nx * 0.55 + a * 1.25 + variant.phase * 0.6);
+    const c = Math.sin((nx - ny) * 2.15 + 1.9 - variant.phase);
     return Math.min(1, Math.max(0, 0.5 + 0.5 * (a * 0.5 + b * 0.32 + c * 0.18)));
   };
 
@@ -86,7 +117,7 @@ export function initPatternWaves() {
   const addChargeAt = (px, py, strength) => {
     if (px < -20 || py < -20 || px > width + 20 || py > height + 20) return;
 
-    const radius = Math.max(54, Math.min(96, width * 0.072));
+    const radius = Math.max(variant.hoverRadiusMin, Math.min(variant.hoverRadiusMax, width * variant.hoverRadiusFactor));
     const sigma = radius * 0.42;
     const startCol = Math.max(0, Math.floor((px - radius - startX) / gap));
     const endCol = Math.min(cols - 1, Math.ceil((px + radius - startX) / gap));
@@ -172,13 +203,13 @@ export function initPatternWaves() {
     canvas.height = Math.max(1, Math.round(height * dpr));
     baseCanvas.width = canvas.width;
     baseCanvas.height = canvas.height;
-    gap = Math.max(9.5, Math.min(15, width / 100));
+    gap = Math.max(variant.gapMin, Math.min(variant.gapMax, width / variant.gapDivisor));
     cols = Math.ceil(width / gap) + 1;
     rows = Math.ceil(height / gap) + 1;
     startX = (width - (cols - 1) * gap) / 2;
     startY = (height - (rows - 1) * gap) / 2;
 
-    const dotScale = gap / 14;
+    const dotScale = gap / variant.dotScaleBase;
     cells = new Array(cols * rows);
     tonePaths = Array.from({ length: TONE_LEVELS }, () => new Path2D());
     glintPath = new Path2D();
@@ -187,7 +218,7 @@ export function initPatternWaves() {
       for (let col = 0; col < cols; col += 1) {
         const x = startX + col * gap;
         const level = fieldAt(x, y);
-        const py = y + (level - 0.5) * gap * 1.8;
+        const py = y + (level - 0.5) * gap * variant.warp;
         const radius = (1 + level * level * 2.2) * dotScale;
         const bucket = Math.min(TONE_LEVELS - 1, Math.floor(level * TONE_LEVELS));
         const index = row * cols + col;
@@ -195,7 +226,7 @@ export function initPatternWaves() {
         const tone = tonePaths[bucket];
         tone.moveTo(x + radius, py);
         tone.arc(x, py, radius, 0, TAU);
-        if (level > 0.79) {
+        if (level > variant.glintThreshold) {
           glintPath.moveTo(x + radius * 0.42, py);
           glintPath.arc(x, py, radius * 0.42, 0, TAU);
         }

@@ -4,7 +4,7 @@
 <main id="main-content" data-home-rail class="flex-1">
   <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature" data-home-sections>
     <section class="relative min-h-[23rem] border-b py-16 text-center sm:min-h-[24.5rem] sm:py-24" data-pattern-hero>
-      <canvas data-pattern-waves aria-hidden="true"></canvas>
+      <canvas data-pattern-waves data-pattern-variant="blog" aria-hidden="true"></canvas>
       <div class="relative z-[1]">
         <h1 class="font-heading text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] tracking-tighter text-balance">{{ .Title }}</h1>
         {{ with .Description }}<p class="mx-auto mt-5 max-w-[34rem] text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}

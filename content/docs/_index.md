@@ -6,12 +6,12 @@ weight: 1
 
 # 快速开始
 
-本主题是一个基于 Hugo 与 Tailwind CSS v4 的个人站点模板，包含首页、博客、项目、关于、文档和深色模式。当前它以一个完整的站点仓库作为参考实现，而不是通过 Hugo Module 分发；使用方式是把模板、样式、脚本和静态资源复制到你的项目，再按需修改。
+本主题是一个基于 Hugo 与 Tailwind CSS v4 的个人站点模板，包含首页、博客、项目、关于、文档和深色模式。本站是完整的参考实现，根目录的 `go.mod` 提供 Hugo Module 入口；可以按仓库 README 通过 Hugo Module 引入，也可以直接复制模板、样式、脚本和静态资源到自己的项目。
 
 ## 环境要求
 
 - Hugo 0.168 或更新版本（本站使用 Hugo 0.168.0 验证）
-- Node.js 20 或更新版本
+- Node.js 22 或更新版本
 - Tailwind CSS v4 CLI 与 Typography 插件
 - `static/fonts/` 中的本地字体：Zira Serif、Zira Sans、Zira Mono，以及 Sarasa Gothic SC 中文子集
 
@@ -82,7 +82,7 @@ params:
 
 打开 `http://localhost:1317`，依次检查：
 
-- 首页：个人区、精选项目、最新文章、关于区块
+- 首页：个人区、热力图、精选项目、最新文章、关于区块
 - 博客：列表、文章页、标签与分类
 - 项目：按 `projectGroups` 分组展示
 - 关于：正文以及可选的源码浏览器
@@ -96,3 +96,5 @@ params:
 - [展示](/docs/showcase/)：主题包含的页面与功能
 - [深色主题](/docs/dark-theme/)：主题切换与颜色 token
 - [i18n](/docs/i18n/)：多语言配置与内容翻译
+- [GitHub 热力图](/docs/github-heatmap/)：把首页热力图接入 GitHub 贡献数据
+- [图片](/docs/images/)：Markdown 图片与点击放大

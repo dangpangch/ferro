@@ -31,15 +31,16 @@ content/          文章、项目页、关于页与文档
 layouts/          Hugo 页面与 partial
 assets/css/       Tailwind 入口和颜色 token
 assets/js/        交互脚本
-data/             项目与文档导航数据
+data/             项目、文档导航与 GitHub 贡献快照
 i18n/             界面文案
-scripts/          封面、截图与源码快照脚本
+scripts/          封面、截图、源码快照与 GitHub 贡献抓取脚本
 static/fonts/     本地字体
 ```
 
 ## 主要部分
 
 - 首页：`layouts/home.html`
+- 首页热力图与 About：`layouts/home.html`、`assets/js/modules/heatmap.js`
 - 博客：`layouts/blog/`
 - 项目：`layouts/projects/`
 - 关于与源码浏览器：`layouts/page.html`、`layouts/_partials/site-code-editor.html`
@@ -48,6 +49,6 @@ static/fonts/     本地字体
 
 ## 源码与参考
 
-主题没有作为独立的 Hugo Module 打包；如果你要把某一部分搬进自己的项目，复制对应目录并在自己的仓库里调整配置即可。本站的[关于](/about/)页可以浏览当前仓库的源码，其中 `README.md` 是默认打开的文件。
+主题通过根目录的 `go.mod` 提供 Hugo Module 安装方式，也可以直接复制所需目录到自己的项目中；本站是完整参考实现。本站的[关于](/about/)页可以浏览当前仓库的源码，其中 `README.md` 是默认打开的文件。
 
 第三方字体与库仍遵循各自项目的许可。

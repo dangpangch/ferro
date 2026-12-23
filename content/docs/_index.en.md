@@ -6,12 +6,12 @@ weight: 1
 
 # Getting Started
 
-This theme is a personal-site template built with Hugo and Tailwind CSS v4. It includes a home page, blog, projects, about page, documentation section, and dark mode. It is currently published as a full site repository rather than a Hugo Module, so the fastest way to use it is to copy its layouts, styles, scripts, and static assets into your project and adapt them.
+This theme is a personal-site template built with Hugo and Tailwind CSS v4. It includes a home page, blog, projects, about page, documentation section, and dark mode. This site is the full reference implementation, and the root `go.mod` provides a Hugo Module entry point; you can import it as a Hugo Module as described in the repository README, or copy its layouts, styles, scripts, and static assets into your project and adapt them.
 
 ## Requirements
 
 - Hugo 0.168 or newer (this site is verified with Hugo 0.168.0)
-- Node.js 20 or newer
+- Node.js 22 or newer
 - Tailwind CSS v4 CLI and the Typography plugin
 - Local fonts in `static/fonts/`: Zira Serif, Zira Sans, Zira Mono, and a Sarasa Gothic SC subset for Chinese
 
@@ -82,7 +82,7 @@ Setting `author` and `avatar` is enough to render the home-page profile. `brand`
 
 Open `http://localhost:1317` and check:
 
-- Home: profile, featured projects, latest posts, and the about block
+- Home: profile, heatmap, featured projects, latest posts, and the about block
 - Blog: list, article pages, tags, and categories
 - Projects: cards grouped by `projectGroups`
 - About: page content and the optional source browser
@@ -96,3 +96,5 @@ If the page has no styles, confirm that `static/css/main.css` has been generated
 - [Showcase](/en/docs/showcase/): pages and interactions included in the theme
 - [Dark Theme](/en/docs/dark-theme/): theme switching and color tokens
 - [i18n](/en/docs/i18n/): multilingual configuration and translated content
+- [GitHub Heatmap](/en/docs/github-heatmap/): feed the home heatmap with GitHub contribution data
+- [Images](/en/docs/images/): Markdown images and click-to-zoom

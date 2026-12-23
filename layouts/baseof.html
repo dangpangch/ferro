@@ -11,6 +11,7 @@
     <a href="#main-content" class="sr-only z-20 bg-white px-4 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2 dark:bg-neutral-900">{{ i18n "skip_to_content" }}</a>
     {{ block "body" . }}{{ end }}
     {{ partial "search-dialog.html" . }}
+    {{ partial "image-zoom.html" . }}
     {{ $js := resources.Get "js/site.js" | js.Build (dict "format" "iife" "minify" true) | fingerprint }}
     <script src="{{ $js.RelPermalink }}" defer></script>
   </body>

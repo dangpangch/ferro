@@ -32,12 +32,43 @@ The profile fields under `params` appear on the home page, in the header and foo
 - `avatar` and `avatarAlt`: home avatar and alt text
 - `favicon`: browser icon and Apple Touch Icon
 - `ogImage`: default share image; post covers override it
-- `jobTitle` and `knowsAbout`: role and topics in the home-page JSON-LD
+- `jobTitle`: role in the home-page JSON-LD
+- `knowsAbout`: topics in the home-page JSON-LD and the Focus tags in the home About block
 - `heroImage` and `heroImageAlt`: optional side image on the home page
-- `heroIntro` and `aboutBlurb`: optional overrides for the home intro and About blurb; they fall back to the `hero_intro` / `about_blurb` i18n strings
+- `heroIntro` and `aboutBlurb`: home intro and main About blurb; they fall back to the `hero_intro` / `about_blurb` i18n strings
+- `aboutNote`: optional secondary paragraph in the home About block
+- `aboutNow`: optional list of current work shown as Now in the home About block
+- `heroShapesText`: background shape text on the home hero; falls back to `brand` or `site.Title`
+- `heatmapWeeks`: number of weeks shown in the home heatmap, default `53`
 - `params.description` per language: site description and default meta description
 
 All `params` are optional. When omitted, `author` and `brand` fall back to `site.Title`, `avatar`, `favicon`, and `ogImage` are not output, and the JSON-LD omits `jobTitle` and `knowsAbout`.
+
+## Home About
+
+The home About block combines:
+
+- Main blurb: `aboutBlurb`, falling back to the `about_blurb` i18n string
+- Secondary paragraph: `aboutNote`
+- Current work: the `aboutNow` list
+- Topics: `knowsAbout`, shown as tags
+- Links: `socials`, with RSS appended
+
+When the Chinese and English copy should differ, put `aboutNow` and `aboutNote` under the matching language's `params`:
+
+```yaml
+languages:
+  zh:
+    params:
+      aboutNow:
+        - "维护 ferro 主题和 dsh-acp 插件"
+        - "写 Go 存储引擎和小工具"
+      aboutNote: "这里整理开发笔记和项目记录，也记下对工具与设计的一些想法。"
+```
+
+## Home heatmap
+
+The heatmap counts post update dates by default, and `params.heatmapWeeks` controls the number of weeks shown. To show the GitHub contribution calendar instead, follow [GitHub Heatmap](/en/docs/github-heatmap/) to generate `data/githubContributions.json`; the page switches to it automatically and falls back to post statistics when the file is missing.
 
 ## Feature flags
 
@@ -141,6 +172,8 @@ To add a docs page, create a Markdown file under `content/docs/` (plus its `.en.
 
 - `notice`: callout block; `type` accepts `note` (default), `tip`, `warning`, and `danger`; `title` is optional
 - `details`: collapsible block; `title` is optional
+
+See [Markdown Example](/en/docs/markdown/) for more Markdown and shortcode examples.
 
 ```markdown
 {{< notice type="tip" >}}

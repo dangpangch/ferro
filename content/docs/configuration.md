@@ -32,12 +32,43 @@ weight: 2
 - `avatar` 与 `avatarAlt`：首页头像和替代文本
 - `favicon`：浏览器图标与 Apple Touch Icon
 - `ogImage`：默认分享图，文章封面会覆盖它
-- `jobTitle` 与 `knowsAbout`：首页 JSON-LD 中的职位与领域
+- `jobTitle`：首页 JSON-LD 中的职位
+- `knowsAbout`：首页 JSON-LD 中的领域，同时作为首页 About 的「关注」标签
 - `heroImage` 与 `heroImageAlt`：首页可选侧边图片
-- `heroIntro` 与 `aboutBlurb`：首页导语与「关于」简介，未设置时使用 i18n 中的 `hero_intro` / `about_blurb`
+- `heroIntro` 与 `aboutBlurb`：首页导语与首页 About 主简介；未设置时使用 i18n 中的 `hero_intro` / `about_blurb`
+- `aboutNote`：首页 About 的第二段说明，可选
+- `aboutNow`：首页 About 的「现在」列表，可选
+- `heroShapesText`：首页 hero 背景形状文字，未设置时回退到 `brand` 或 `site.Title`
+- `heatmapWeeks`：首页热力图显示周数，默认 `53`
 - 各语言的 `params.description`：站点描述与默认 meta description
 
 所有 `params` 都是可选的。未设置时 `author` 与 `brand` 回退到 `site.Title`，`avatar`、`favicon`、`ogImage` 不输出，JSON-LD 也不写入 `jobTitle` 与 `knowsAbout`。
+
+## 首页 About
+
+首页 About 区块由以下配置组成：
+
+- 主简介：`aboutBlurb`，回退到 i18n 的 `about_blurb`
+- 第二段说明：`aboutNote`
+- 现在在做的事情：`aboutNow` 列表
+- 关注领域：`knowsAbout`，以标签形式显示
+- 链接：`socials`，并自动附加 RSS
+
+需要中英文内容不同时，把 `aboutNow` 与 `aboutNote` 写在对应语言的 `languages.<lang>.params` 下：
+
+```yaml
+languages:
+  zh:
+    params:
+      aboutNow:
+        - "维护 ferro 主题和 dsh-acp 插件"
+        - "写 Go 存储引擎和小工具"
+      aboutNote: "这里整理开发笔记和项目记录，也记下对工具与设计的一些想法。"
+```
+
+## 首页热力图
+
+热力图默认根据博客文章的更新日期统计，`params.heatmapWeeks` 控制显示的周数。要改为显示 GitHub 贡献日历，请按 [GitHub 热力图](/docs/github-heatmap/) 的步骤生成 `data/githubContributions.json`；检测到该文件后会自动切换数据源，没有文件时回退到文章统计。
 
 ## 开发特性
 
@@ -141,6 +172,8 @@ chapters:
 
 - `notice`：提示块，`type` 支持 `note`（默认）、`tip`、`warning`、`danger`，`title` 可选
 - `details`：折叠块，`title` 可选
+
+更多 Markdown 与 shortcode 示例见 [Markdown 示例](/docs/markdown/)。
 
 ```markdown
 {{< notice type="tip" >}}

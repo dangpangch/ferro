@@ -12,14 +12,14 @@ The repository root is both the theme source and the demo site. `layouts/`, `ass
 
 ## Features
 
-- Home: profile, post heatmap, latest posts, featured projects, about
+- Home: profile, GitHub contribution heatmap, latest posts, featured projects, about
 - Blog: tag filter and search, pagination, table of contents, previous/next post links
 - Projects: driven by `data/projects.yaml`, with groups and localized descriptions
 - Docs: chapter sidebar, on-this-page TOC, mobile drawers, `Ctrl K` search
 - Chinese and English UI and content translations, language switching, and hreflang
 - Light and dark themes, responsive layout
 - Built-in `notice` and `details` shortcodes
-- Optional: floating mini nav after scrolling, source browser on the About page
+- Optional: floating mini nav after scrolling, source browser on the About page, lightbox for Markdown images
 - SEO: canonical, Open Graph, Twitter Card, JSON-LD, RSS, sitemap, robots
 
 ## Requirements
@@ -165,8 +165,10 @@ All `params` are optional. When a value is omitted, the fallback below applies:
 | `avatar` / `avatarAlt` | avatar hidden; alt falls back to `author` | Home and post list avatar |
 | `favicon` | falls back to `avatar`; omitted if neither is set | Browser icon |
 | `ogImage` | no `og:image` output | Default share image; post `cover` overrides it |
-| `jobTitle` / `knowsAbout` | omitted from JSON-LD | Home structured data |
+| `jobTitle` / `knowsAbout` | omitted from JSON-LD | Home structured data; `knowsAbout` also drives the About Focus tags |
 | `heroIntro` / `aboutBlurb` | `hero_intro` / `about_blurb` from i18n | Home copy; can be overridden with params |
+| `aboutNote` | none | Secondary About paragraph, configurable per language |
+| `aboutNow` | none | About "Now" list, configurable per language |
 | `heroImage` / `heroImageAlt` | no image | Optional home side image |
 | `heroShapesText` | `brand` or `site.Title` | Background shape text on the home page |
 | `heatmapWeeks` | `53` | Number of weeks shown in the home heatmap |
@@ -293,6 +295,7 @@ Other scripts:
 
 - `npm run dev:css`: watch CSS only
 - `npm run build:example`: build `exampleSite/`
+- `npm run fetch:contributions`: fetch GitHub contribution data into `data/githubContributions.json`
 - `node scripts/make-covers.mjs`: regenerate post covers with Playwright
 - `node scripts/shoot-local.mjs / /blog/`: take local page screenshots (start the dev server first)
 
@@ -305,6 +308,9 @@ The site docs live in `content/docs/`, with the sidebar generated from `data/doc
 - Showcase
 - Dark Theme
 - i18n
+- GitHub Heatmap
+- Images
+- Markdown Example
 - About
 
 ## Deployment

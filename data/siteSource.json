@@ -1,6 +1,6 @@
 {
   "branch": "main",
-  "filecount": 135,
+  "filecount": 146,
   "tree": [
     {
       "name": ".gitignore",
@@ -135,6 +135,12 @@
                   "path": "assets/js/modules/docs-tabs.js"
                 },
                 {
+                  "name": "footer-height.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/footer-height.js"
+                },
+                {
                   "name": "heatmap.js",
                   "kind": "file",
                   "icon": "code",
@@ -145,6 +151,12 @@
                   "kind": "file",
                   "icon": "code",
                   "path": "assets/js/modules/hero-shapes.js"
+                },
+                {
+                  "name": "image-zoom.js",
+                  "kind": "file",
+                  "icon": "code",
+                  "path": "assets/js/modules/image-zoom.js"
                 },
                 {
                   "name": "mini-header.js",
@@ -353,6 +365,18 @@
               "path": "content/docs/dark-theme.md"
             },
             {
+              "name": "github-heatmap.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/github-heatmap.en.md"
+            },
+            {
+              "name": "github-heatmap.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/github-heatmap.md"
+            },
+            {
               "name": "i18n.en.md",
               "kind": "file",
               "icon": "doc",
@@ -363,6 +387,30 @@
               "kind": "file",
               "icon": "doc",
               "path": "content/docs/i18n.md"
+            },
+            {
+              "name": "images.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/images.en.md"
+            },
+            {
+              "name": "images.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/images.md"
+            },
+            {
+              "name": "markdown.en.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/markdown.en.md"
+            },
+            {
+              "name": "markdown.md",
+              "kind": "file",
+              "icon": "doc",
+              "path": "content/docs/markdown.md"
             },
             {
               "name": "showcase.en.md",
@@ -425,6 +473,12 @@
           "kind": "file",
           "icon": "code",
           "path": "data/docs.yaml"
+        },
+        {
+          "name": "githubContributions.json",
+          "kind": "file",
+          "icon": "code",
+          "path": "data/githubContributions.json"
         },
         {
           "name": "projects.yaml",
@@ -699,6 +753,12 @@
               "kind": "file",
               "icon": "code",
               "path": "layouts/_partials/head.html"
+            },
+            {
+              "name": "image-zoom.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/image-zoom.html"
             },
             {
               "name": "language-switcher.html",
@@ -978,6 +1038,12 @@
           "kind": "file",
           "icon": "code",
           "path": "scripts/build-site-source.mjs"
+        },
+        {
+          "name": "fetch-github-contributions.mjs",
+          "kind": "file",
+          "icon": "code",
+          "path": "scripts/fetch-github-contributions.mjs"
         },
         {
           "name": "make-covers.mjs",

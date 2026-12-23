@@ -12,14 +12,14 @@
 
 ## 特性
 
-- 首页：个人区、文章热力图、最新文章、精选项目、关于
+- 首页：个人区、GitHub 贡献热力图、最新文章、精选项目、关于
 - 博客：标签筛选与搜索、分页、文章目录、上一篇/下一篇
 - 项目：`data/projects.yaml` 驱动，支持分组与多语言描述
 - 文档：章节侧栏、本页目录、移动端抽屉、`Ctrl K` 搜索
 - 中英文界面与内容翻译，语言切换与 hreflang
 - 明暗主题、响应式布局
 - 内置 `notice` 与 `details` shortcodes
-- 可选：滚动后的 mini 导航、关于页源码浏览器
+- 可选：滚动后的 mini 导航、关于页源码浏览器、图片点击放大
 - SEO：canonical、Open Graph、Twitter Card、JSON-LD、RSS、sitemap、robots
 
 ## 环境要求
@@ -165,8 +165,10 @@ params:
 | `avatar` / `avatarAlt` | 不显示头像；alt 回退 `author` | 首页与文章列表头像 |
 | `favicon` | 回退 `avatar`，都没有则不输出 | 浏览器图标 |
 | `ogImage` | 不输出 `og:image` | 默认分享图，文章 `cover` 会覆盖 |
-| `jobTitle` / `knowsAbout` | 不写入 JSON-LD | 首页结构化数据 |
+| `jobTitle` / `knowsAbout` | 不写入 JSON-LD | 首页结构化数据；`knowsAbout` 同时用于 About 的 Focus 标签 |
 | `heroIntro` / `aboutBlurb` | i18n 中的 `hero_intro` / `about_blurb` | 首页文案，可用参数覆盖 |
+| `aboutNote` | 无 | 首页 About 第二段说明，可按语言配置 |
+| `aboutNow` | 无 | 首页 About 的「现在」列表，可按语言配置 |
 | `heroImage` / `heroImageAlt` | 无图片 | 首页可选侧图 |
 | `heroShapesText` | `brand` 或 `site.Title` | 首页背景形状文字 |
 | `heatmapWeeks` | `53` | 首页热力图周数 |
@@ -293,6 +295,7 @@ npm run build
 
 - `npm run dev:css`：只监听 CSS
 - `npm run build:example`：构建 `exampleSite/`
+- `npm run fetch:contributions`：获取 GitHub 贡献数据并写入 `data/githubContributions.json`
 - `node scripts/make-covers.mjs`：用 Playwright 重新生成文章封面
 - `node scripts/shoot-local.mjs / /blog/`：生成本地页面截图（需先启动开发服务器）
 
@@ -305,6 +308,9 @@ npm run build
 - Showcase
 - Dark Theme
 - i18n
+- GitHub Heatmap
+- Images
+- Markdown Example
 - About
 
 ## 部署

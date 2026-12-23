@@ -11,6 +11,10 @@ languages:
     weight: 1
     params:
       description: "ChenHang（dangpang）的个人站点：Golang、Rust、数据库、工具与 Hugo 主题。"
+      aboutNow:
+        - "维护 ferro 主题和 dsh-acp 插件"
+        - "写 Go 存储引擎和小工具"
+      aboutNote: "这里整理开发笔记和项目记录，也记下对工具与设计的一些想法。"
     menus:
       main:
         - name: 博客
@@ -34,6 +38,10 @@ languages:
     weight: 2
     params:
       description: "ChenHang (dangpang) — writing about Go, Rust, databases, and developer tools."
+      aboutNow:
+        - "Maintaining the ferro theme and the dsh-acp plugin"
+        - "Building Go storage engines and small tools"
+      aboutNote: "Here I collect development notes and project logs, along with thoughts on tools and design."
     menus:
       main:
         - name: Blog

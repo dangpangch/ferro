@@ -1,5 +1,13 @@
 {{- $dest := .Destination -}}
+{{- $version := "" -}}
 {{- if and (strings.HasPrefix $dest "/") (not (strings.HasPrefix $dest "//")) -}}
+  {{- $path := index (split $dest "?") 0 -}}
+  {{- $path = index (split $path "#") 0 -}}
+  {{- if not (strings.Contains $dest "?") -}}
+    {{- with os.Stat (printf "static/%s" (strings.TrimPrefix "/" $path)) -}}
+      {{- $version = printf "?v=%d" .ModTime.Unix -}}
+    {{- end -}}
+  {{- end -}}
   {{- $dest = (partial "url-path.html" $dest) | relURL -}}
 {{- end -}}
-<img src="{{ $dest }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+<img src="{{ $dest }}{{ $version }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>

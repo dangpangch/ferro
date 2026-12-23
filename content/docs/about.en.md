@@ -31,15 +31,16 @@ content/          Posts, project pages, the About page, and docs
 layouts/          Hugo pages and partials
 assets/css/       Tailwind entry point and color tokens
 assets/js/        Interaction scripts
-data/             Project list and docs navigation
+data/             Projects, docs navigation, and the GitHub contribution snapshot
 i18n/             Interface strings
-scripts/          Cover, screenshot, and source-snapshot scripts
+scripts/          Cover, screenshot, source-snapshot, and GitHub contribution scripts
 static/fonts/     Local fonts
 ```
 
 ## Main parts
 
 - Home: `layouts/home.html`
+- Home heatmap and About: `layouts/home.html`, `assets/js/modules/heatmap.js`
 - Blog: `layouts/blog/`
 - Projects: `layouts/projects/`
 - About and source browser: `layouts/page.html`, `layouts/_partials/site-code-editor.html`
@@ -48,6 +49,6 @@ static/fonts/     Local fonts
 
 ## Source and reference
 
-The theme is not packaged as a standalone Hugo Module. To move part of it into your own project, copy the relevant directories and adapt the configuration in your repository. The [About](/en/about/) page on this site can browse the current repository, with `README.md` open by default.
+The theme provides a Hugo Module entry point through the root `go.mod` and can also be used by copying the relevant directories into your project; this site is the full reference implementation. The [About](/en/about/) page on this site can browse the current repository, with `README.md` open by default.
 
 Third-party fonts and libraries remain under their respective licenses.

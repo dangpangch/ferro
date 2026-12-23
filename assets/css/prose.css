@@ -43,6 +43,13 @@
 [data-markdown-prose] h4 {
   font-family: var(--font-heading);
 }
+[data-markdown-prose] :where(h1, h2, h3, h4, h5, h6) a {
+  color: inherit;
+  text-decoration: none;
+}
+[data-markdown-prose] img.image-zoomable {
+  cursor: zoom-in;
+}
 
 article h1 {
   letter-spacing: -0.045em;

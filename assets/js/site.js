@@ -1,6 +1,8 @@
 import { initTheme } from "./modules/theme.js";
 import { initMiniHeader } from "./modules/mini-header.js";
 import { initSearchDialog } from "./modules/search-dialog.js";
+import { initImageZoom } from "./modules/image-zoom.js";
+import { initFooterHeight } from "./modules/footer-height.js";
 import { initSearchHighlights } from "./modules/search-highlights.js";
 import { initBlogFilter } from "./modules/blog-filter.js";
 import { initDocsTabs } from "./modules/docs-tabs.js";
@@ -13,6 +15,8 @@ import { initPatternWaves } from "./modules/pattern-waves.js";
 initTheme();
 initMiniHeader();
 initSearchDialog();
+initImageZoom();
+initFooterHeight();
 initSearchHighlights();
 initBlogFilter();
 initDocsTabs();
