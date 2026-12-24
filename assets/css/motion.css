@@ -1,0 +1,242 @@
+/* Interaction motion: micro-transitions, disclosures, dialogs, and theme changes */
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+      a,
+      button,
+      summary,
+      input,
+      select,
+      textarea,
+      [role="button"],
+      [role="menuitemradio"],
+      [role="tab"]
+    ) {
+      transition-property: color, background-color, border-color, text-decoration-color, fill,
+        stroke, opacity, box-shadow, transform, translate, scale, rotate;
+      transition-duration: var(--motion-fast);
+      transition-timing-function: var(--ease-out);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Theme switch cross-fade ------------------------------------------------ */
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: color, background-color, border-color, text-decoration-color, fill,
+      stroke, opacity, box-shadow, transform, translate, scale, rotate;
+    transition-duration: var(--motion-base);
+    transition-timing-function: var(--ease-out);
+  }
+
+  /* Dropdown menus --------------------------------------------------------- */
+  [data-dropdown-menu] {
+    --menu-enter-transform: translateY(-4px) scale(0.98);
+    opacity: 0;
+    transform: var(--menu-enter-transform);
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  [data-theme-menu] {
+    --menu-enter-transform: translateY(4px) scale(0.98);
+    transform-origin: bottom right;
+  }
+
+  [data-lang-menu] {
+    transform-origin: top right;
+  }
+
+  [data-blog-tag-menu] {
+    transform-origin: top left;
+  }
+
+  [data-dropdown-menu]:not([hidden]) {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    [data-dropdown-menu]:not([hidden]) {
+      opacity: 0;
+      transform: var(--menu-enter-transform);
+    }
+  }
+
+  /* Dialogs ---------------------------------------------------------------- */
+  dialog[data-search-dialog],
+  dialog[data-image-zoom-dialog] {
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: var(--motion-base);
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  dialog[data-search-dialog] {
+    transform: translateY(-10px) scale(0.985);
+    transform-origin: top center;
+  }
+
+  dialog[data-image-zoom-dialog] {
+    transform: scale(0.96);
+    transform-origin: center;
+  }
+
+  dialog[data-search-dialog][open],
+  dialog[data-image-zoom-dialog][open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    dialog[data-search-dialog][open] {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.985);
+    }
+
+    dialog[data-image-zoom-dialog][open] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  dialog[data-search-dialog]::backdrop,
+  dialog[data-image-zoom-dialog]::backdrop {
+    transition-property: background-color, display, overlay;
+    transition-duration: var(--motion-base);
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    dialog[data-search-dialog][open]::backdrop,
+    dialog[data-image-zoom-dialog][open]::backdrop {
+      background-color: transparent;
+    }
+  }
+
+  /* Details panels --------------------------------------------------------- */
+  details[open] > [data-disclosure-panel] {
+    animation: ferro-disclosure-in var(--motion-base) var(--ease-out);
+    transform-origin: top;
+  }
+
+  /* Search result list ------------------------------------------------------ */
+  [data-search-results] {
+    opacity: 0;
+    transition-property: opacity, display;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  [data-search-results]:not([hidden]) {
+    opacity: 1;
+  }
+
+  @starting-style {
+    [data-search-results]:not([hidden]) {
+      opacity: 0;
+    }
+  }
+
+  /* Blog filter results ----------------------------------------------------- */
+  [data-blog-list][data-filtering] [data-blog-post],
+  [data-blog-list][data-filtering] [data-blog-empty] {
+    opacity: 0;
+    transform: translateY(4px);
+    transition-property: opacity, transform, display;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+
+  [data-blog-list][data-filtering] [data-blog-post]:not([hidden]),
+  [data-blog-list][data-filtering] [data-blog-empty]:not([hidden]) {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    [data-blog-list][data-filtering] [data-blog-post]:not([hidden]),
+    [data-blog-list][data-filtering] [data-blog-empty]:not([hidden]) {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  /* Project editor overlays ------------------------------------------------ */
+  .project-editor .project-search:not([hidden]) {
+    animation: ferro-fade-in var(--motion-fast) var(--ease-out);
+  }
+
+  .project-editor .project-search:not([hidden]) .project-search-panel {
+    animation: ferro-dialog-in var(--motion-base) var(--ease-out);
+  }
+
+  .project-editor[data-terminal-open="true"] .editor-terminal {
+    animation: ferro-fade-in var(--motion-base) var(--ease-out);
+  }
+
+  .project-editor .project-code-body > .highlight,
+  .project-editor .project-code-body > .pe-file-state {
+    animation: ferro-fade-in var(--motion-fast) var(--ease-out);
+  }
+
+  /* Copy feedback ----------------------------------------------------------- */
+  [data-copy-code][data-copy-state] {
+    animation: ferro-copy-pop var(--motion-base) var(--ease-out);
+  }
+}
+
+@keyframes ferro-disclosure-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ferro-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ferro-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ferro-copy-pop {
+  from {
+    opacity: 0.55;
+    transform: translateY(2px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

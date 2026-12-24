@@ -2,6 +2,7 @@ export function initTheme() {
   const KEY = "ferro-theme";
   const root = document.documentElement;
   const media = window.matchMedia("(prefers-color-scheme: dark)");
+  let themeTransitionTimer = 0;
   const effective = (mode) =>
     mode === "light" || mode === "dark" ? mode : media.matches ? "dark" : "light";
 
@@ -31,8 +32,16 @@ export function initTheme() {
     if (selected) selected.focus();
   };
 
-  const apply = (mode) => {
-    root.dataset.theme = effective(mode);
+  const apply = (mode, animate = false) => {
+    const nextTheme = effective(mode);
+    if (animate && root.dataset.theme !== nextTheme) {
+      root.classList.add("theme-transition");
+      window.clearTimeout(themeTransitionTimer);
+      themeTransitionTimer = window.setTimeout(() => {
+        root.classList.remove("theme-transition");
+      }, 240);
+    }
+    root.dataset.theme = nextTheme;
     document.querySelectorAll("[data-theme-switcher]").forEach((switcher) => {
       const label = switcher.querySelector("[data-theme-label]");
       const options = [...switcher.querySelectorAll("[data-theme-value]")];
@@ -69,7 +78,7 @@ export function initTheme() {
         if (mode === "system") localStorage.removeItem(KEY);
         else localStorage.setItem(KEY, mode);
       } catch {}
-      apply(mode);
+      apply(mode, true);
       closeDropdown(option.closest("[data-dropdown]"), true);
       return;
     }
@@ -108,6 +117,6 @@ export function initTheme() {
   });
 
   media.addEventListener("change", () => {
-    if (mode === "system") apply("system");
+    if (mode === "system") apply("system", true);
   });
 }

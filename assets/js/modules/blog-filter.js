@@ -17,7 +17,8 @@ export function initBlogFilter() {
   const emptyLabel = root.dataset.blogEmptyLabel || "";
   let tag = "";
 
-  const apply = () => {
+  const apply = (animate = false) => {
+    if (animate) list.dataset.filtering = "true";
     const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     let visible = 0;
 
@@ -45,7 +46,7 @@ export function initBlogFilter() {
     if (restoreFocus) tagToggle.focus();
   };
 
-  const selectTag = (value, close = false) => {
+  const selectTag = (value, close = false, animate = false) => {
     tag = value;
     let selected = tagOptions[0];
     for (const option of tagOptions) {
@@ -55,14 +56,14 @@ export function initBlogFilter() {
     }
     const label = selected?.querySelector("span")?.textContent || "";
     tagLabel.textContent = label.trim();
-    apply();
+    apply(animate);
     if (close) closeTagMenu(true);
   };
 
-  search.addEventListener("input", apply);
+  search.addEventListener("input", () => apply(true));
   for (const option of tagOptions) {
     option.addEventListener("click", () => {
-      selectTag(option.dataset.blogTagOption || "", true);
+      selectTag(option.dataset.blogTagOption || "", true, true);
     });
   }
   selectTag("");

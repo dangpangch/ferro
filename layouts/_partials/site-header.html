@@ -32,7 +32,7 @@
       <summary class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center text-neutral-700 dark:text-neutral-300" aria-label="{{ i18n "menu" }}">
         {{ partial "icon.html" (dict "name" "menu" "class" "size-5" "stroke" 1.5) }}
       </summary>
-      <div class="absolute right-0 top-full z-30 mt-2 w-48 rounded-sm border bg-white shadow-lg dark:bg-neutral-900">
+      <div data-disclosure-panel class="absolute right-0 top-full z-30 mt-2 w-48 rounded-sm border bg-white shadow-lg dark:bg-neutral-900">
         <nav aria-label="{{ i18n "main_nav" }}" class="flex flex-col gap-1 p-4 text-sm">
           {{ range site.Menus.main }}
             {{ $external := strings.HasPrefix .URL "http" }}

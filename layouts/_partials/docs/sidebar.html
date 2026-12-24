@@ -7,18 +7,18 @@
     <details name="docs-tabs" class="group relative min-w-0 flex-1 lg:hidden">
       <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 px-4 text-sm text-neutral-700 dark:text-neutral-300">
         {{ i18n "docs_chapters" }}
-        {{ partial "icon.html" (dict "name" "chevron-down" "class" "size-3.5 text-neutral-500 dark:text-neutral-400") }}
+        {{ partial "icon.html" (dict "name" "chevron-down" "class" "size-3.5 text-neutral-500 transition-transform duration-200 group-open:rotate-180 dark:text-neutral-400") }}
       </summary>
-      <div class="absolute inset-x-0 top-full z-30 max-h-[70dvh] overflow-y-auto border-b bg-neutral-100 shadow-lg dark:bg-[color-mix(in_oklab,var(--color-neutral-900)_70%,var(--color-neutral-950))]">
+      <div data-disclosure-panel class="absolute inset-x-0 top-full z-30 max-h-[70dvh] overflow-y-auto border-b bg-neutral-100 shadow-lg dark:bg-[color-mix(in_oklab,var(--color-neutral-900)_70%,var(--color-neutral-950))]">
         {{ partial "docs/chapters.html" . }}
       </div>
     </details>
     <details name="docs-tabs" class="group relative min-w-0 flex-1 border-l lg:border-l-0">
       <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 px-4 text-sm text-neutral-700 dark:text-neutral-300">
         {{ i18n "on_this_page" }}
-        {{ partial "icon.html" (dict "name" "chevron-down" "class" "size-3.5 text-neutral-500 dark:text-neutral-400") }}
+        {{ partial "icon.html" (dict "name" "chevron-down" "class" "size-3.5 text-neutral-500 transition-transform duration-200 group-open:rotate-180 dark:text-neutral-400") }}
       </summary>
-      <div class="absolute inset-x-0 top-full z-30 max-h-[70dvh] overflow-y-auto border-b bg-neutral-100 shadow-lg dark:bg-[color-mix(in_oklab,var(--color-neutral-900)_70%,var(--color-neutral-950))]">
+      <div data-disclosure-panel class="absolute inset-x-0 top-full z-30 max-h-[70dvh] overflow-y-auto border-b bg-neutral-100 shadow-lg dark:bg-[color-mix(in_oklab,var(--color-neutral-900)_70%,var(--color-neutral-950))]">
         <nav aria-label="{{ i18n "on_this_page" }}" class="p-4">
           {{ partial "toc-list.html" . }}
         </nav>

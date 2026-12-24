@@ -5,8 +5,10 @@ export function initImageZoom() {
 
   const closeButton = dialog.querySelector("[data-image-zoom-close]");
   const zoomLabel = dialog.dataset.imageZoomLabel || "View larger image";
+  let closeTimer = 0;
 
   const open = (source) => {
+    window.clearTimeout(closeTimer);
     preview.src = source.dataset.zoomSrc || source.currentSrc || source.src;
     preview.alt = source.alt || "";
     dialog.showModal();
@@ -32,7 +34,11 @@ export function initImageZoom() {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    preview.removeAttribute("src");
-    preview.alt = "";
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => {
+      if (dialog.open) return;
+      preview.removeAttribute("src");
+      preview.alt = "";
+    }, 240);
   });
 }

@@ -20,7 +20,11 @@ export function initHeroShapes() {
 
   const colorProbe = document.createElement("span");
   colorProbe.setAttribute("aria-hidden", "true");
-  colorProbe.style.cssText = "position:absolute;visibility:hidden;pointer-events:none";
+  // The global theme cross-fade transitions color on every element. If this
+  // probe inherits that transition, reading its computed color during a theme
+  // switch returns the previous color instead of the newly resolved one.
+  colorProbe.style.cssText =
+    "position:absolute;visibility:hidden;pointer-events:none;transition:none!important";
   document.body.append(colorProbe);
   const resolveColor = (value) => {
     colorProbe.style.color = value;

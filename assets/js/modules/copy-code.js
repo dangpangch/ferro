@@ -6,6 +6,19 @@ export function initCopyCode() {
     failed: document.body.dataset.copyFailedLabel || "Copy failed",
     aria: document.body.dataset.copyAriaLabel || "Copy code",
   };
+  const copyTimers = new WeakMap();
+  const setCopyState = (button, state) => {
+    window.clearTimeout(copyTimers.get(button));
+    button.dataset.copyState = state;
+    button.textContent = copyLabels[state] || copyLabels.copy;
+    copyTimers.set(
+      button,
+      window.setTimeout(() => {
+        button.textContent = copyLabels.copy;
+        delete button.dataset.copyState;
+      }, 1500),
+    );
+  };
   const addCopyButtons = () => {
     document.querySelectorAll(".highlight").forEach((block) => {
       if (block.closest("[data-code-block]")) return;
@@ -35,12 +48,9 @@ export function initCopyCode() {
     if (!code) return;
     try {
       await navigator.clipboard.writeText(code.innerText);
-      button.textContent = copyLabels.copied;
-      setTimeout(() => {
-        button.textContent = copyLabels.copy;
-      }, 1500);
+      setCopyState(button, "copied");
     } catch {
-      button.textContent = copyLabels.failed;
+      setCopyState(button, "failed");
     }
   });
 }

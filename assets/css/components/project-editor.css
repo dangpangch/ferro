@@ -50,7 +50,7 @@
   border-right: 1px solid rgb(255 255 255 / 0.15);
   background: #000;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
-  transition: transform 200ms ease;
+  transition: transform 200ms var(--ease-out), visibility 200ms var(--ease-out);
 }
 .project-editor[data-files-open="true"] .editor-sidebar {
   transform: translateX(0);

@@ -425,6 +425,7 @@ export function initProjectEditor() {
               name.textContent = node.name;
               summary.append(name);
               const children = document.createElement("ul");
+              children.dataset.disclosurePanel = "";
               children.append(build(node.children || [], depth + 1));
               details.append(summary, children);
               item.append(details);
