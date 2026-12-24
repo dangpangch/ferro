@@ -1,6 +1,6 @@
 {
   "branch": "main",
-  "filecount": 146,
+  "filecount": 149,
   "tree": [
     {
       "name": ".gitignore",
@@ -15,13 +15,13 @@
         {
           "name": "blog.md",
           "kind": "file",
-          "icon": "doc",
+          "icon": "file-text",
           "path": "archetypes/blog.md"
         },
         {
           "name": "default.md",
           "kind": "file",
-          "icon": "doc",
+          "icon": "file-text",
           "path": "archetypes/default.md"
         }
       ]
@@ -219,13 +219,13 @@
         {
           "name": "about.en.md",
           "kind": "file",
-          "icon": "doc",
+          "icon": "file-text",
           "path": "content/about.en.md"
         },
         {
           "name": "about.md",
           "kind": "file",
-          "icon": "doc",
+          "icon": "file-text",
           "path": "content/about.md"
         },
         {
@@ -235,61 +235,61 @@
             {
               "name": "_index.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/_index.en.md"
             },
             {
               "name": "_index.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/_index.md"
             },
             {
               "name": "go-gc.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/go-gc.en.md"
             },
             {
               "name": "go-gc.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/go-gc.md"
             },
             {
               "name": "golang-context.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/golang-context.en.md"
             },
             {
               "name": "golang-context.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/golang-context.md"
             },
             {
               "name": "goroutine.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/goroutine.en.md"
             },
             {
               "name": "goroutine.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/goroutine.md"
             },
             {
               "name": "recommand-resource.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/recommand-resource.en.md"
             },
             {
               "name": "recommand-resource.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/blog/recommand-resource.md"
             }
           ]
@@ -301,13 +301,13 @@
             {
               "name": "_index.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/categories/_index.en.md"
             },
             {
               "name": "_index.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/categories/_index.md"
             }
           ]
@@ -319,109 +319,109 @@
             {
               "name": "_index.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/_index.en.md"
             },
             {
               "name": "_index.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/_index.md"
             },
             {
               "name": "about.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/about.en.md"
             },
             {
               "name": "about.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/about.md"
             },
             {
               "name": "configuration.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/configuration.en.md"
             },
             {
               "name": "configuration.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/configuration.md"
             },
             {
               "name": "dark-theme.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/dark-theme.en.md"
             },
             {
               "name": "dark-theme.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/dark-theme.md"
             },
             {
               "name": "github-heatmap.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/github-heatmap.en.md"
             },
             {
               "name": "github-heatmap.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/github-heatmap.md"
             },
             {
               "name": "i18n.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/i18n.en.md"
             },
             {
               "name": "i18n.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/i18n.md"
             },
             {
               "name": "images.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/images.en.md"
             },
             {
               "name": "images.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/images.md"
             },
             {
               "name": "markdown.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/markdown.en.md"
             },
             {
               "name": "markdown.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/markdown.md"
             },
             {
               "name": "showcase.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/showcase.en.md"
             },
             {
               "name": "showcase.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/docs/showcase.md"
             }
           ]
@@ -433,13 +433,13 @@
             {
               "name": "_index.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/projects/_index.en.md"
             },
             {
               "name": "_index.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/projects/_index.md"
             }
           ]
@@ -451,13 +451,13 @@
             {
               "name": "_index.en.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/tags/_index.en.md"
             },
             {
               "name": "_index.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "content/tags/_index.md"
             }
           ]
@@ -499,7 +499,7 @@
             {
               "name": "about.md",
               "kind": "file",
-              "icon": "doc",
+              "icon": "file-text",
               "path": "exampleSite/content/about.md"
             },
             {
@@ -509,19 +509,19 @@
                 {
                   "name": "_index.md",
                   "kind": "file",
-                  "icon": "doc",
+                  "icon": "file-text",
                   "path": "exampleSite/content/blog/_index.md"
                 },
                 {
                   "name": "hello-ferro.md",
                   "kind": "file",
-                  "icon": "doc",
+                  "icon": "file-text",
                   "path": "exampleSite/content/blog/hello-ferro.md"
                 },
                 {
                   "name": "second-post.md",
                   "kind": "file",
-                  "icon": "doc",
+                  "icon": "file-text",
                   "path": "exampleSite/content/blog/second-post.md"
                 }
               ]
@@ -533,13 +533,13 @@
                 {
                   "name": "_index.md",
                   "kind": "file",
-                  "icon": "doc",
+                  "icon": "file-text",
                   "path": "exampleSite/content/docs/_index.md"
                 },
                 {
                   "name": "writing-pages.md",
                   "kind": "file",
-                  "icon": "doc",
+                  "icon": "file-text",
                   "path": "exampleSite/content/docs/writing-pages.md"
                 }
               ]
@@ -551,13 +551,13 @@
                 {
                   "name": "_index.md",
                   "kind": "file",
-                  "icon": "doc",
+                  "icon": "file-text",
                   "path": "exampleSite/content/notes/_index.md"
                 },
                 {
                   "name": "first-note.md",
                   "kind": "file",
-                  "icon": "doc",
+                  "icon": "file-text",
                   "path": "exampleSite/content/notes/first-note.md"
                 }
               ]
@@ -569,7 +569,7 @@
                 {
                   "name": "_index.md",
                   "kind": "file",
-                  "icon": "doc",
+                  "icon": "file-text",
                   "path": "exampleSite/content/projects/_index.md"
                 }
               ]
@@ -609,7 +609,7 @@
         {
           "name": "README.md",
           "kind": "file",
-          "icon": "doc",
+          "icon": "file-text",
           "path": "exampleSite/README.md"
         }
       ]
@@ -755,6 +755,18 @@
               "path": "layouts/_partials/head.html"
             },
             {
+              "name": "icon-sprite.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/icon-sprite.html"
+            },
+            {
+              "name": "icon.html",
+              "kind": "file",
+              "icon": "code",
+              "path": "layouts/_partials/icon.html"
+            },
+            {
               "name": "image-zoom.html",
               "kind": "file",
               "icon": "code",
@@ -795,12 +807,6 @@
               "kind": "file",
               "icon": "code",
               "path": "layouts/_partials/site-code-editor.html"
-            },
-            {
-              "name": "site-code-icons.html",
-              "kind": "file",
-              "icon": "code",
-              "path": "layouts/_partials/site-code-icons.html"
             },
             {
               "name": "site-code-tree.html",
@@ -951,7 +957,7 @@
         {
           "name": "robots.txt",
           "kind": "file",
-          "icon": "doc",
+          "icon": "file-text",
           "path": "layouts/robots.txt"
         },
         {
@@ -984,7 +990,7 @@
     {
       "name": "LICENSE",
       "kind": "file",
-      "icon": "doc",
+      "icon": "file-text",
       "path": "LICENSE"
     },
     {
@@ -994,13 +1000,13 @@
         {
           "name": "Lucide-ISC.txt",
           "kind": "file",
-          "icon": "doc",
+          "icon": "file-text",
           "path": "licenses/Lucide-ISC.txt"
         },
         {
           "name": "Tailwind-MIT.txt",
           "kind": "file",
-          "icon": "doc",
+          "icon": "file-text",
           "path": "licenses/Tailwind-MIT.txt"
         }
       ]
@@ -1014,13 +1020,13 @@
     {
       "name": "README.en.md",
       "kind": "file",
-      "icon": "doc",
+      "icon": "file-text",
       "path": "README.en.md"
     },
     {
       "name": "README.md",
       "kind": "file",
-      "icon": "doc",
+      "icon": "file-text",
       "path": "README.md"
     },
     {
@@ -1034,6 +1040,12 @@
           "path": "scripts/build-cjk-fonts.mjs"
         },
         {
+          "name": "build-icons.mjs",
+          "kind": "file",
+          "icon": "code",
+          "path": "scripts/build-icons.mjs"
+        },
+        {
           "name": "build-site-source.mjs",
           "kind": "file",
           "icon": "code",
@@ -1044,6 +1056,12 @@
           "kind": "file",
           "icon": "code",
           "path": "scripts/fetch-github-contributions.mjs"
+        },
+        {
+          "name": "icons.json",
+          "kind": "file",
+          "icon": "code",
+          "path": "scripts/icons.json"
         },
         {
           "name": "make-covers.mjs",
@@ -1068,7 +1086,7 @@
     {
       "name": "THIRD_PARTY_NOTICES.md",
       "kind": "file",
-      "icon": "doc",
+      "icon": "file-text",
       "path": "THIRD_PARTY_NOTICES.md"
     }
   ]

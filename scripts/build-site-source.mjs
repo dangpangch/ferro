@@ -37,7 +37,7 @@ const languageByExtension = {
 
 const iconFor = (name) => {
   const lower = name.toLowerCase();
-  if (lower === "license" || /\.(md|mdx|txt)$/.test(lower)) return "doc";
+  if (lower === "license" || /\.(md|mdx|txt)$/.test(lower)) return "file-text";
   if (/\.(go|ts|tsx|js|mjs|cjs|jsx|json|toml|ya?ml|css|scss|html|sh|scm|sql|rs)$/.test(lower)) return "code";
   return "file";
 };

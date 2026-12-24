@@ -391,7 +391,7 @@ export function initProjectEditor() {
         if (index === searchIndex) button.dataset.active = "true";
 
         const icon = document.createElementNS(svgNamespace, "svg");
-        icon.setAttribute("viewBox", "0 0 16 16");
+        icon.setAttribute("viewBox", "0 0 24 24");
         icon.setAttribute("fill", "none");
         icon.setAttribute("stroke", "currentColor");
         icon.setAttribute("stroke-width", "1.2");
@@ -399,7 +399,7 @@ export function initProjectEditor() {
         icon.setAttribute("stroke-linejoin", "round");
         icon.setAttribute("aria-hidden", "true");
         const use = document.createElementNS(svgNamespace, "use");
-        use.setAttribute("href", `#pe-${entry.icon}`);
+        use.setAttribute("href", `#i-${entry.icon}`);
         icon.append(use);
 
         const name = document.createElement("span");

@@ -6,6 +6,6 @@
   <button type="button" data-image-zoom-close
           class="absolute right-2 top-2 inline-flex size-9 items-center justify-center rounded-sm border border-white/20 bg-black/60 text-white transition-colors hover:bg-black/80 focus-visible:outline-white"
           aria-label="{{ i18n "image_zoom_close" }}">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+    {{ partial "icon.html" (dict "name" "x" "class" "size-4") }}
   </button>
 </dialog>

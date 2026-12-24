@@ -14,11 +14,11 @@
   {{ if gt $p.TotalPages 1 }}
   {{ with $p.Prev }}
   <a href="{{ .URL }}" class="flex w-12 shrink-0 items-center justify-center border-r text-neutral-700 transition-colors hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800/70" aria-label="{{ i18n "pagination_prev" }}">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+    {{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4") }}
   </a>
   {{ else }}
   <span class="flex w-12 shrink-0 items-center justify-center border-r text-neutral-400 dark:text-neutral-600" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+    {{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4") }}
   </span>
   {{ end }}
   {{ end }}
@@ -26,11 +26,11 @@
   {{ if gt $p.TotalPages 1 }}
   {{ with $p.Next }}
   <a href="{{ .URL }}" class="flex w-12 shrink-0 items-center justify-center border-l text-neutral-700 transition-colors hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800/70" aria-label="{{ i18n "pagination_next" }}">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+    {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}
   </a>
   {{ else }}
   <span class="flex w-12 shrink-0 items-center justify-center border-l text-neutral-400 dark:text-neutral-600" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+    {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}
   </span>
   {{ end }}
   {{ end }}
