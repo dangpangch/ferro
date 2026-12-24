@@ -1,5 +1,5 @@
 {
-  "branch": "main",
+  "branch": "perf/first-batch",
   "filecount": 149,
   "tree": [
     {
@@ -809,12 +809,6 @@
               "path": "layouts/_partials/site-code-editor.html"
             },
             {
-              "name": "site-code-tree.html",
-              "kind": "file",
-              "icon": "code",
-              "path": "layouts/_partials/site-code-tree.html"
-            },
-            {
               "name": "site-footer.html",
               "kind": "file",
               "icon": "code",
@@ -1050,6 +1044,12 @@
           "kind": "file",
           "icon": "code",
           "path": "scripts/build-site-source.mjs"
+        },
+        {
+          "name": "build-zira-fonts.mjs",
+          "kind": "file",
+          "icon": "code",
+          "path": "scripts/build-zira-fonts.mjs"
         },
         {
           "name": "fetch-github-contributions.mjs",

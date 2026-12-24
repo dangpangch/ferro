@@ -2,6 +2,7 @@
 {{- if $site -}}
 {{- $tree := $site.tree -}}
 {{- $filesJSON := resources.Get "site-code.json" | fingerprint -}}
+{{- $hljs := resources.Get "vendor/highlight.min.js" | fingerprint -}}
 {{- $readmeText := "" -}}
 {{- with (os.ReadFile "README.md") -}}{{- $readmeText = . -}}{{- else -}}{{- $readmeText = printf "# %s\n" site.Title -}}{{- end -}}
 {{- $highlighted := transform.Highlight $readmeText "markdown" "lineNos=false,noClasses=false" -}}
@@ -15,6 +16,7 @@
        data-project-editor
        data-theme="dark"
        data-terminal-open="true"
+       data-highlight-url="{{ $hljs.RelPermalink }}"
        data-file-loading="{{ i18n "editor_file_loading" }}"
        data-file-binary="{{ i18n "editor_file_binary" }}"
        data-file-error="{{ i18n "editor_file_error" }}">
@@ -83,9 +85,8 @@
             <p class="shrink-0 px-4 pt-3 font-editor text-[10px] uppercase tracking-wide text-white/40 lg:hidden">{{ i18n "editor_tagline" }}</p>
             <nav aria-label="{{ i18n "editor_file_explorer" }}" class="project-tree-scroll min-h-0 flex-1 overflow-auto py-1.5">
               {{ with $tree }}
-              <ul class="project-tree w-max min-w-full" data-project-tree>
-                {{ partial "site-code-tree.html" (dict "nodes" . "depth" 0 "project" (dict "name" $projectName)) }}
-              </ul>
+              <ul class="project-tree w-max min-w-full" data-project-tree></ul>
+              <script type="application/json" data-project-tree-data>{{ . | jsonify | safeJS }}</script>
               {{ end }}
             </nav>
           </aside>

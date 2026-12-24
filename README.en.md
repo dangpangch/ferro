@@ -25,7 +25,7 @@ The repository root is both the theme source and the demo site. `layouts/`, `ass
 ## Requirements
 
 - Hugo 0.168.0 or newer (extended recommended)
-- Node.js 22+ and npm only for rebuilding CSS, generating covers, or taking screenshots; not needed to use the theme
+- Node.js 22+ and npm only for rebuilding CSS, generating font subsets, generating covers, or taking screenshots; not needed to use the theme
 
 ## Installation
 
@@ -275,7 +275,7 @@ When copying it to your own site, remember to replace or remove the local `repla
 - Rebuild after changing styles: `npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css`
 - Tailwind scans this repository's `layouts/`, `content/`, and `exampleSite/content/`. If you use new Tailwind classes in your own templates or content, add the matching `@source` path to `assets/css/main.css` and rebuild
 - The JS entry is `assets/js/site.js`; `layouts/baseof.html` bundles `assets/js/modules/` with Hugo's `js.Build`, so no separate build is needed
-- English text uses Zira Serif, Zira Sans, and Zira Mono from `static/fonts/zira/`; Chinese text uses a Sarasa Gothic SC subset (`assets/css/cjk-fonts.css` and `static/fonts/sarasagothic/SarasaGothicSC-*.woff2`). If new Chinese content introduces missing characters, run `npm run build:cjk-fonts` to rebuild the subset (downloads the full font from GitHub and needs network access)
+- English text uses Zira Serif, Zira Sans, and Zira Mono subsets from `static/fonts/zira/`; Chinese text uses a Sarasa Gothic SC subset (`assets/css/cjk-fonts.css` and `static/fonts/sarasagothic/SarasaGothicSC-*.woff2`). If new English, symbol, or Chinese content introduces missing characters, run `npm run build:zira-fonts` or `npm run build:cjk-fonts` to rebuild the respective subset (downloads the full font from GitHub and needs network access)
 - Licenses for fonts, icons, and highlight.js are in `THIRD_PARTY_NOTICES.md` and the license files
 
 ## Local development
@@ -295,6 +295,8 @@ Other scripts:
 
 - `npm run dev:css`: watch CSS only
 - `npm run build:example`: build `exampleSite/`
+- `npm run build:zira-fonts`: rebuild the Zira Latin subsets
+- `npm run build:cjk-fonts`: rebuild the Sarasa Gothic SC Chinese subset
 - `npm run fetch:contributions`: fetch GitHub contribution data into `data/githubContributions.json`
 - `node scripts/make-covers.mjs`: regenerate post covers with Playwright
 - `node scripts/shoot-local.mjs / /blog/`: take local page screenshots (start the dev server first)

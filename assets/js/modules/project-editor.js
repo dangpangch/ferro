@@ -18,7 +18,9 @@ export function initProjectEditor() {
     const fileLoadingLabel = editor.dataset.fileLoading || "";
     const fileBinaryLabel = editor.dataset.fileBinary || "";
     const fileErrorLabel = editor.dataset.fileError || "";
+    const highlightURL = editor.dataset.highlightUrl || "";
     let fileRequestCounter = 0;
+    let highlighterPromise = null;
     let searchIndex = 0;
     let searchMatches = [];
     let searchOpener = null;
@@ -147,6 +149,28 @@ export function initProjectEditor() {
     const normalizeFileContent = (content) => {
       const normalized = content.replace(/\r\n?/g, "\n");
       return normalized.endsWith("\n") ? normalized.slice(0, -1) : normalized;
+    };
+
+    const loadHighlighter = () => {
+      if (window.hljs) return Promise.resolve(window.hljs);
+      if (!highlightURL) return Promise.reject(new Error("No highlighter URL"));
+      if (!highlighterPromise) {
+        highlighterPromise = new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = highlightURL;
+          script.async = true;
+          script.onload = () => {
+            if (window.hljs) resolve(window.hljs);
+            else reject(new Error("Highlighter failed to attach"));
+          };
+          script.onerror = () => reject(new Error("Highlighter failed to load"));
+          document.head.append(script);
+        }).catch((error) => {
+          highlighterPromise = null;
+          throw error;
+        });
+      }
+      return highlighterPromise;
     };
 
     const renderCodeContent = (content, language) => {
@@ -298,7 +322,10 @@ export function initProjectEditor() {
       buildMinimap(panel);
 
       try {
-        const data = await loadProjectFiles(panel);
+        const [data] = await Promise.all([
+          loadProjectFiles(panel),
+          loadHighlighter().catch(() => null),
+        ]);
         if (fileRequestIds.get(panel) !== requestId) return;
         const file = data?.files?.[path];
         if (!file) throw new Error("File data is missing");
@@ -342,6 +369,100 @@ export function initProjectEditor() {
       if (focus) tab.focus();
     };
 
+    const createIcon = (name, className, stroke = 2) => {
+      const icon = document.createElementNS(svgNamespace, "svg");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("fill", "none");
+      icon.setAttribute("stroke", "currentColor");
+      icon.setAttribute("stroke-width", String(stroke));
+      icon.setAttribute("stroke-linecap", "round");
+      icon.setAttribute("stroke-linejoin", "round");
+      icon.setAttribute("class", className);
+      icon.setAttribute("aria-hidden", "true");
+      icon.setAttribute("focusable", "false");
+      const use = document.createElementNS(svgNamespace, "use");
+      use.setAttribute("href", `#i-${name}`);
+      icon.append(use);
+      return icon;
+    };
+
+    const renderFileTrees = () => {
+      editor.querySelectorAll("[data-project-tree]").forEach((treeRoot) => {
+        const dataNode = treeRoot.parentElement?.querySelector("[data-project-tree-data]");
+        if (!dataNode) return;
+        let nodes;
+        try {
+          nodes = JSON.parse(dataNode.textContent || "[]");
+        } catch {
+          return;
+        }
+        if (!Array.isArray(nodes)) return;
+        const panel = treeRoot.closest("[data-project-panel]");
+        const projectName = panel?.dataset.projectName || "";
+
+        const build = (items, depth) => {
+          const fragment = document.createDocumentFragment();
+          for (const node of items) {
+            const item = document.createElement("li");
+            if (node.kind === "dir") {
+              const details = document.createElement("details");
+              details.className = "pe-tree-dir";
+              if (node.open) details.open = true;
+              const summary = document.createElement("summary");
+              summary.className =
+                "flex w-full cursor-pointer list-none items-center gap-1.5 py-1 pr-2 text-left font-editor text-[11px] uppercase leading-4 tracking-wide text-white/60 transition-colors hover:bg-white/[0.04] hover:text-white/90";
+              summary.style.paddingLeft = `${10 + depth * 14}px`;
+              summary.append(
+                createIcon(
+                  "chevron-right",
+                  "pe-tree-chevron size-3 shrink-0 opacity-50 transition-transform duration-200",
+                  1.4,
+                ),
+                createIcon("folder", "size-3.5 shrink-0 opacity-80", 1.2),
+              );
+              const name = document.createElement("span");
+              name.className = "whitespace-nowrap";
+              name.textContent = node.name;
+              summary.append(name);
+              const children = document.createElement("ul");
+              children.append(build(node.children || [], depth + 1));
+              details.append(summary, children);
+              item.append(details);
+            } else {
+              const button = document.createElement("button");
+              button.type = "button";
+              if (node.path === "README.md") button.setAttribute("aria-current", "true");
+              button.dataset.fileNode = "";
+              button.dataset.readme = node.path === "README.md" ? "true" : "false";
+              button.dataset.project = projectName;
+              button.dataset.fileName = node.name;
+              button.dataset.filePath = node.path;
+              button.dataset.icon = node.icon || "file";
+              button.className =
+                "flex w-full cursor-pointer items-center gap-1.5 py-1 pr-2 text-left font-editor text-[11px] uppercase leading-4 tracking-wide text-white/55 transition-colors hover:bg-white/[0.04] hover:text-white/90 aria-[current]:bg-white/[0.06] aria-[current]:text-white";
+              button.style.paddingLeft = `${10 + depth * 14}px`;
+              const spacer = document.createElement("span");
+              spacer.className = "size-3 shrink-0";
+              spacer.setAttribute("aria-hidden", "true");
+              const name = document.createElement("span");
+              name.className = "whitespace-nowrap";
+              name.textContent = node.name;
+              button.append(
+                spacer,
+                createIcon(node.icon || "file", "size-3.5 shrink-0 opacity-70", 1.2),
+                name,
+              );
+              item.append(button);
+            }
+            fragment.append(item);
+          }
+          return fragment;
+        };
+
+        treeRoot.replaceChildren(build(nodes, 0));
+      });
+    };
+
     const setTerminalOpen = (open) => {
       editor.dataset.terminalOpen = String(open);
       terminalToggles.forEach((button) => button.setAttribute("aria-pressed", String(open)));
@@ -364,6 +485,7 @@ export function initProjectEditor() {
             a.path.localeCompare(b.path),
         );
 
+    renderFileTrees();
     const searchEntries = collectSearchEntries();
 
     const renderSearch = () => {

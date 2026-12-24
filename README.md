@@ -25,7 +25,7 @@
 ## 环境要求
 
 - Hugo 0.168.0 或更新版本（推荐 extended）
-- Node.js 22+ 与 npm：仅在重建 CSS、生成封面或截图时需要，直接使用主题不需要
+- Node.js 22+ 与 npm：仅在重建 CSS、生成字体子集、生成封面或截图时需要，直接使用主题不需要
 
 ## 安装
 
@@ -275,7 +275,7 @@ hugo server --source exampleSite --port 1318 --baseURL http://localhost:1318/
 - 修改样式后重新生成：`npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css`
 - Tailwind 当前扫描本仓库的 `layouts/`、`content/` 与 `exampleSite/content/`。如果在你自己的模板或内容中使用新的 Tailwind class，请在 `assets/css/main.css` 中补充对应的 `@source` 路径后重建
 - JS 入口为 `assets/js/site.js`，`layouts/baseof.html` 用 Hugo `js.Build` 打包 `assets/js/modules/`，无需单独构建
-- 英文使用 `static/fonts/zira/` 中的 Zira Serif、Zira Sans、Zira Mono；中文使用 Sarasa Gothic SC 子集（`assets/css/cjk-fonts.css` 与 `static/fonts/sarasagothic/SarasaGothicSC-*.woff2`）。新增中文内容后如出现缺字，运行 `npm run build:cjk-fonts` 重新生成子集（会从 GitHub 下载完整字体，需要网络）
+- 英文使用 `static/fonts/zira/` 中的 Zira Serif、Zira Sans、Zira Mono 子集；中文使用 Sarasa Gothic SC 子集（`assets/css/cjk-fonts.css` 与 `static/fonts/sarasagothic/SarasaGothicSC-*.woff2`）。新增英文、符号或中文内容后如出现缺字，分别运行 `npm run build:zira-fonts` 或 `npm run build:cjk-fonts` 重新生成子集（会从 GitHub 下载完整字体，需要网络）
 - 字体、图标与 highlight.js 的许可见 `THIRD_PARTY_NOTICES.md` 与各许可文件
 
 ## 本地开发
@@ -295,6 +295,8 @@ npm run build
 
 - `npm run dev:css`：只监听 CSS
 - `npm run build:example`：构建 `exampleSite/`
+- `npm run build:zira-fonts`：重新生成 Zira 拉丁字体子集
+- `npm run build:cjk-fonts`：重新生成 Sarasa Gothic SC 中文子集
 - `npm run fetch:contributions`：获取 GitHub 贡献数据并写入 `data/githubContributions.json`
 - `node scripts/make-covers.mjs`：用 Playwright 重新生成文章封面
 - `node scripts/shoot-local.mjs / /blog/`：生成本地页面截图（需先启动开发服务器）

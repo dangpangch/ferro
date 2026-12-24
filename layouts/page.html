@@ -18,6 +18,4 @@
   </div>
 </main>
 {{ partial "site-footer.html" . }}
-{{ $hljs := resources.Get "vendor/highlight.min.js" | fingerprint }}
-<script src="{{ $hljs.RelPermalink }}" defer></script>
 {{ end }}

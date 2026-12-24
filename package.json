@@ -10,6 +10,7 @@
     "build:example": "npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --minify && hugo --source exampleSite --minify",
     "build:icons": "node scripts/build-icons.mjs",
     "build:cjk-fonts": "node scripts/build-cjk-fonts.mjs",
+    "build:zira-fonts": "node scripts/build-zira-fonts.mjs",
     "fetch:contributions": "node scripts/fetch-github-contributions.mjs"
   },
   "devDependencies": {
