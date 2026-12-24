@@ -90,6 +90,11 @@ languages:
     label: English
     locale: en-us
     weight: 2
+    outputs:
+      home:
+        - html
+        - rss
+        - search
 
 markup:
   goldmark:
@@ -130,9 +135,9 @@ params:
   handle: "yourhandle"
   brand: "yourbrand"
   tagline: "Your tagline"
-  avatar: "/avatar.png"
+  avatar: "/avatar.jpg"
   avatarAlt: "Your Name"
-  favicon: "/avatar.png"
+  favicon: "/favicon.png"
   ogImage: "og.png"
   jobTitle: "Software Engineer"
   knowsAbout:
@@ -150,7 +155,7 @@ params:
     - social: github
 ```
 
-Top navigation is configured under `menus.main` for each language, with `name`, `url`, and `weight` for each entry. The search index depends on the `search` entry in `outputs.home` and on `outputFormats.search`; do not omit them.
+Top navigation is configured under `menus.main` for each language, with `name`, `url`, and `weight` for each entry. The search index depends on the `search` entry in `outputs.home` and on `outputFormats.search`; do not omit them. `/robots.txt` is a site-root file, so only the default language needs to generate it; other languages can omit `robots` from `languages.<lang>.outputs.home`.
 
 ## Parameters
 
@@ -230,10 +235,11 @@ When the About page front matter sets `source: true`, the page renders a code br
 
 - **Home**: `layouts/home.html`, showing the profile, heatmap, latest three posts, featured projects, and about
 - **Blog**: `content/blog/`, with front matter supporting `title`, `date`, `description`, `tags`, `categories`, `author`, and `cover`; templates in `layouts/blog/`
+- **Markdown images**: site images live in `assets/images/`; the render hook emits responsive WebP with dimensions and lazy loading. Blog covers remain in `static/images/covers/`
 - **Projects**: `content/projects/_index.md` provides the title and description; cards come from `data/projects.yaml`
 - **Docs**: `content/docs/`, with templates in `layouts/docs/`
 - **About**: `content/about.md`, with the template in `layouts/page.html`
-- **Other sections**: sections without a dedicated template use the generic `layouts/section.html`, which lists the section's pages with pagination
+- **Other sections**: sections without a dedicated template use the generic `layouts/section.html`, which lists the section's pages with pagination. Custom section layouts that do not paginate should set `paginate: false` in `_index.md` so the head partial does not initialize pagination outputs
 
 ## Shortcodes
 
@@ -263,7 +269,7 @@ npm run build:example     # outputs to exampleSite/public
 Preview the example site locally:
 
 ```bash
-npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css
+npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify
 hugo server --source exampleSite --port 1318 --baseURL http://localhost:1318/
 ```
 
@@ -271,8 +277,8 @@ When copying it to your own site, remember to replace or remove the local `repla
 
 ## Styles and scripts
 
-- The CSS entry is `assets/css/main.css`; the built `static/css/main.css` is included in the repository and works out of the box when installing the theme
-- Rebuild after changing styles: `npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css`
+- The CSS entry is `assets/css/main.css`; the built `assets/css/main.min.css` is included in the repository and `layouts/_partials/head.html` references it through Hugo Pipes with a content fingerprint
+- Rebuild after changing styles: `npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify`
 - Tailwind scans this repository's `layouts/`, `content/`, and `exampleSite/content/`. If you use new Tailwind classes in your own templates or content, add the matching `@source` path to `assets/css/main.css` and rebuild
 - The JS entry is `assets/js/site.js`; `layouts/baseof.html` bundles `assets/js/modules/` with Hugo's `js.Build`, so no separate build is needed
 - English text uses Zira Serif, Zira Sans, and Zira Mono subsets from `static/fonts/zira/`; Chinese text uses a Sarasa Gothic SC subset (`assets/css/cjk-fonts.css` and `static/fonts/sarasagothic/SarasaGothicSC-*.woff2`). If new English, symbol, or Chinese content introduces missing characters, run `npm run build:zira-fonts` or `npm run build:cjk-fonts` to rebuild the respective subset (downloads the full font from GitHub and needs network access)
@@ -323,7 +329,7 @@ Set `baseURL` to your site's address, then build:
 hugo --minify
 ```
 
-The generated `public/` directory can be deployed to GitHub Pages, Netlify, Vercel, or any static hosting service. The theme ships with compiled CSS, so Node.js is not required to use it; if you change the styles, regenerate `static/css/main.css` as described in "Styles and scripts" first.
+The generated `public/` directory can be deployed to GitHub Pages, Netlify, Vercel, or any static hosting service. The theme ships with compiled CSS, so Node.js is not required to use it; if you change the styles, regenerate `assets/css/main.min.css` as described in "Styles and scripts" first.
 
 ## License
 

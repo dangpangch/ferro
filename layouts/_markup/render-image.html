@@ -1,13 +1,47 @@
 {{- $dest := .Destination -}}
+{{- $alt := .Text -}}
+{{- $title := .Title -}}
+{{- $src := $dest -}}
 {{- $version := "" -}}
+{{- $img := false -}}
+{{- $raster := false -}}
 {{- if and (strings.HasPrefix $dest "/") (not (strings.HasPrefix $dest "//")) -}}
   {{- $path := index (split $dest "?") 0 -}}
   {{- $path = index (split $path "#") 0 -}}
-  {{- if not (strings.Contains $dest "?") -}}
-    {{- with os.Stat (printf "static/%s" (strings.TrimPrefix "/" $path)) -}}
-      {{- $version = printf "?v=%d" .ModTime.Unix -}}
+  {{- $assetPath := strings.TrimPrefix "/" $path -}}
+  {{- with resources.Get $assetPath -}}
+    {{- $img = . -}}
+    {{- if and (eq .ResourceType "image") (in (slice "png" "jpg" "jpeg" "webp") .MediaType.SubType) -}}
+      {{- $raster = true -}}
     {{- end -}}
   {{- end -}}
-  {{- $dest = (partial "url-path.html" $dest) | relURL -}}
+  {{- if $img -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- else -}}
+    {{- if not (strings.Contains $dest "?") -}}
+      {{- with os.Stat (printf "static/%s" $assetPath) -}}
+        {{- $version = printf "?v=%d" .ModTime.Unix -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $src = (partial "url-path.html" $dest) | relURL -}}
+  {{- end -}}
 {{- end -}}
-<img src="{{ $dest }}{{ $version }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- $srcset := slice -}}
+{{- $zoomSrc := "" -}}
+{{- if and $raster (gt $img.Width 480) -}}
+  {{- range slice 480 960 1440 -}}
+    {{- if le . $img.Width -}}
+      {{- $variant := $img.Resize (printf "%dx webp q82" .) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $variant.RelPermalink .) -}}
+      {{- $zoomSrc = $variant.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $srcset -}}
+<picture>
+  <source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 768px) 672px, calc(100vw - 3.5rem)">
+  <img src="{{ $src }}" alt="{{ $alt }}"{{ with $title }} title="{{ $title }}"{{ end }} width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" decoding="async" data-zoom-src="{{ $zoomSrc }}">
+</picture>
+{{- else -}}
+<img src="{{ $src }}{{ $version }}" alt="{{ $alt }}"{{ with $title }} title="{{ $title }}"{{ end }}{{ if $raster }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

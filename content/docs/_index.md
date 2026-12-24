@@ -2,6 +2,7 @@
 title: "快速开始"
 description: "在 Hugo 项目中使用本主题的步骤。"
 weight: 1
+paginate: false
 ---
 
 # 快速开始
@@ -48,14 +49,14 @@ npm install -D tailwindcss @tailwindcss/cli @tailwindcss/typography
 开发时在一个终端监听样式，在另一个终端启动 Hugo：
 
 ```bash
-npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --watch
+npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --watch --minify
 hugo server --port 1317
 ```
 
 构建生产文件：
 
 ```bash
-npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css --minify
+npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify
 hugo --minify
 ```
 
@@ -73,7 +74,7 @@ params:
   author: "Your Name"
   brand: "my-site"
   tagline: "Notes on code and design"
-  avatar: "/avatar.png"
+  avatar: "/avatar.jpg"
 ```
 
 至少配置 `author` 与 `avatar` 后，首页就能正常显示个人区。`brand` 同时用于页头和页脚的字标。
@@ -88,7 +89,7 @@ params:
 - 关于：正文以及可选的源码浏览器
 - 文档：章节侧栏、本页目录和搜索
 
-如果页面没有样式，先确认 `static/css/main.css` 已由 Tailwind 生成。
+如果页面没有样式，先确认 `assets/css/main.min.css` 已由 Tailwind 生成。
 
 ## 下一步
 

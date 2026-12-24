@@ -7,7 +7,7 @@ export function initImageZoom() {
   const zoomLabel = dialog.dataset.imageZoomLabel || "View larger image";
 
   const open = (source) => {
-    preview.src = source.currentSrc || source.src;
+    preview.src = source.dataset.zoomSrc || source.currentSrc || source.src;
     preview.alt = source.alt || "";
     dialog.showModal();
   };

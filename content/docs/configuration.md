@@ -42,7 +42,7 @@ weight: 2
 - `heatmapWeeks`：首页热力图显示周数，默认 `53`
 - 各语言的 `params.description`：站点描述与默认 meta description
 
-所有 `params` 都是可选的。未设置时 `author` 与 `brand` 回退到 `site.Title`，`avatar`、`favicon`、`ogImage` 不输出，JSON-LD 也不写入 `jobTitle` 与 `knowsAbout`。
+所有 `params` 都是可选的。未设置时 `author` 与 `brand` 回退到 `site.Title`；`avatar` 与 `ogImage` 不输出；`favicon` 回退到 `avatar`；JSON-LD 也不写入 `jobTitle` 与 `knowsAbout`。
 
 ## 首页 About
 

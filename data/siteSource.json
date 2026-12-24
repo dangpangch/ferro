@@ -1,6 +1,6 @@
 {
   "branch": "perf/first-batch",
-  "filecount": 149,
+  "filecount": 152,
   "tree": [
     {
       "name": ".gitignore",
@@ -105,6 +105,36 @@
               "kind": "file",
               "icon": "code",
               "path": "assets/css/theme.css"
+            }
+          ]
+        },
+        {
+          "name": "images",
+          "kind": "dir",
+          "children": [
+            {
+              "name": "docs",
+              "kind": "dir",
+              "children": [
+                {
+                  "name": "showcase-dark.png",
+                  "kind": "file",
+                  "icon": "file",
+                  "path": "assets/images/docs/showcase-dark.png"
+                },
+                {
+                  "name": "showcase-docs.png",
+                  "kind": "file",
+                  "icon": "file",
+                  "path": "assets/images/docs/showcase-docs.png"
+                },
+                {
+                  "name": "showcase-home.png",
+                  "kind": "file",
+                  "icon": "file",
+                  "path": "assets/images/docs/showcase-home.png"
+                }
+              ]
             }
           ]
         },

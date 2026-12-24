@@ -8,7 +8,7 @@ A minimal site that uses the theme from the repository root.
 npm install
 npm run build:example
 # or
-npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css
+npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify
 hugo server --source exampleSite --port 1318 --baseURL http://localhost:1318/
 ```
 

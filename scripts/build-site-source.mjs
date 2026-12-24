@@ -7,6 +7,7 @@ const rootFiles = [".gitignore", "LICENSE", "README.en.md", "README.md", "THIRD_
 const rootDirectories = ["archetypes", "assets", "content", "data", "exampleSite", "i18n", "layouts", "licenses", "scripts"];
 const excludedPaths = new Set([
   "assets/site-code.json",
+  "assets/css/main.min.css",
   "assets/vendor",
   "data/siteSource.json",
   "exampleSite/.hugo_build.lock",

@@ -6,7 +6,7 @@ weight: 8
 
 # Images
 
-Images in Markdown content are rendered by `layouts/_markup/render-image.html`. Site paths starting with `/` pass through `url-path.html` so they work with subpath deployments; `alt` and the optional `title` are output unchanged.
+Images in Markdown content are rendered by `layouts/_markup/render-image.html`. Site paths starting with `/` are first resolved as resources under `assets/`; images found there are emitted as responsive WebP variants with `width`, `height`, `loading="lazy"`, and `decoding="async"`. If no resource is found, the render hook falls back to `static/` and passes the path through `url-path.html` for subpath deployments; `alt` and the optional `title` are output unchanged.
 
 ```markdown
 ![Home: profile, heatmap, and latest posts](/images/docs/showcase-home.png)
@@ -34,4 +34,4 @@ Blog covers come from the `cover` front-matter field and appear in the post list
 
 ## Updating showcase images
 
-Documentation showcase images live in `static/images/docs/`. Replace a file with the same name to update it, and check whether its `alt` text in the docs is still accurate. Site-local Markdown images get a `?v=` parameter based on the source file modification time, so replacing an image makes the browser reload it.
+Documentation showcase images live in `assets/images/docs/`. Replace a file with the same name to update it, and Hugo regenerates content-fingerprinted WebP variants; check whether the `alt` text in the docs is still accurate.
