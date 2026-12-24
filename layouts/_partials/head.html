@@ -4,6 +4,15 @@
 {{- $favicon := site.Params.favicon | default $avatar -}}
 {{- $faviconURL := "" -}}
 {{- with $favicon }}{{ $faviconURL = (partial "url-path.html" .) | relURL }}{{ end -}}
+{{- $faviconType := "image/png" -}}
+{{- if $favicon -}}
+  {{- $faviconExt := lower (path.Ext (index (split $favicon "?") 0)) -}}
+  {{- if or (eq $faviconExt ".jpg") (eq $faviconExt ".jpeg") -}}{{- $faviconType = "image/jpeg" -}}
+  {{- else if eq $faviconExt ".svg" -}}{{- $faviconType = "image/svg+xml" -}}
+  {{- else if eq $faviconExt ".webp" -}}{{- $faviconType = "image/webp" -}}
+  {{- else if eq $faviconExt ".ico" -}}{{- $faviconType = "image/x-icon" -}}
+  {{- end -}}
+{{- end -}}
 <meta charset="utf-8">
 <script>
   try {
@@ -18,7 +27,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="Hugo {{ hugo.Version }}">
 {{- with $faviconURL }}
-<link rel="icon" type="image/png" href="{{ $faviconURL }}">
+<link rel="icon" type="{{ $faviconType }}" href="{{ $faviconURL }}">
 <link rel="apple-touch-icon" href="{{ $faviconURL }}">
 {{- end }}
 <link rel="preload" href="{{ "fonts/zira/ZiraSerif-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
@@ -26,35 +35,65 @@
 {{- if eq site.Language.Lang "zh" }}
 <link rel="preload" href="{{ "fonts/sarasagothic/SarasaGothicSC-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- end }}
-{{- $isBlog := or (eq .Section "blog") (eq .Type "blog") (eq .Kind "taxonomy") (eq .Kind "term") -}}
+{{- $paginated := false -}}
+{{- if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+  {{- $paginated = true -}}
+{{- else if and (eq .Kind "section") (ne .Params.paginate false) -}}
+  {{- $paginated = true -}}
+{{- end -}}
+{{- $paginator := false -}}
+{{- if $paginated -}}{{- $paginator = .Paginator -}}{{- end -}}
 {{- $pageTitle := .Title -}}
 {{- if strings.HasSuffix .RelPermalink "404.html" }}{{ $pageTitle = i18n "not_found_page_title" }}{{ end -}}
+{{- if and $paginator (gt $paginator.PageNumber 1) }}{{ $pageTitle = printf "%s (%d)" $pageTitle $paginator.PageNumber }}{{ end -}}
 {{- $homeTitle := printf (i18n "home_title") $siteAuthor $brand -}}
 {{- $title := cond .IsHome $homeTitle (printf "%s — %s" $pageTitle site.Title) -}}
 {{- $description := .Description | default site.Params.description -}}
+{{- $ogLocale := site.Language.Locale | default "en" -}}
+{{- $localeParts := split $ogLocale "-" -}}
+{{- if ge (len $localeParts) 2 -}}
+  {{- $ogLocale = printf "%s_%s" (index $localeParts 0) (upper (index $localeParts (sub (len $localeParts) 1))) -}}
+{{- end -}}
 {{- $ogImage := "" -}}
 {{- with site.Params.ogImage }}{{ $ogImage = (partial "url-path.html" .) | absURL }}{{ end -}}
 {{- with .Params.cover }}{{ $ogImage = (partial "url-path.html" .) | absURL }}{{ end -}}
+{{- $ogImageType := "image/png" -}}
+{{- with $ogImage -}}
+  {{- $ogImageExt := lower (path.Ext (urls.Parse .).Path) -}}
+  {{- if or (eq $ogImageExt ".jpg") (eq $ogImageExt ".jpeg") -}}{{- $ogImageType = "image/jpeg" -}}
+  {{- else if eq $ogImageExt ".webp" -}}{{- $ogImageType = "image/webp" -}}
+  {{- else if eq $ogImageExt ".gif" -}}{{- $ogImageType = "image/gif" -}}
+  {{- end -}}
+{{- end -}}
+{{- $canonical := .Permalink -}}
+{{- if $paginator -}}
+  {{- if gt $paginator.PageNumber 1 -}}{{- $canonical = $paginator.URL | absURL -}}{{- end -}}
+{{- end -}}
+{{- $feed := .OutputFormats.Get "rss" -}}
+{{- if not $feed -}}{{- with .CurrentSection -}}{{- $feed = .OutputFormats.Get "rss" -}}{{- end -}}{{- end -}}
+{{- if not $feed -}}{{- $feed = site.Home.OutputFormats.Get "rss" -}}{{- end -}}
 <title>{{ $title }}</title>
-<link rel="canonical" href="{{ .Permalink }}">
+<link rel="canonical" href="{{ $canonical }}">
 {{- if .IsTranslated }}
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
 {{- end }}
 <link rel="alternate" hreflang="x-default" href="{{ (index .AllTranslations 0).Permalink }}">
 {{- end }}
-<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ if $isBlog }}{{ "blog/index.xml" | absLangURL }}{{ else }}{{ "index.xml" | absLangURL }}{{ end }}">
+{{- with $feed }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
+{{- end }}
 <meta name="description" content="{{ $description }}">
 {{ with site.Params.author }}<meta name="author" content="{{ . }}">{{ end }}
 <meta property="og:type" content="{{ if and .IsPage (eq .Type "blog") }}article{{ else }}website{{ end }}">
 <meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:locale" content="{{ site.Language.Locale }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ $ogLocale }}">
+<meta property="og:url" content="{{ $canonical }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 {{- with $ogImage }}
 <meta property="og:image" content="{{ $ogImage }}">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="{{ $ogImageType }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ $.Title }}">
@@ -74,11 +113,11 @@
 <meta name="twitter:image" content="{{ $ogImage }}">
 <meta name="twitter:image:alt" content="{{ $.Title }}">
 {{- end }}
-{{- $css := "css/main.css" | relURL -}}
-{{- with os.Stat "static/css/main.css" -}}
-  {{- $css = printf "%s?v=%d" $css .ModTime.Unix -}}
+{{- with resources.Get "css/main.min.css" -}}
+  {{- $css := . -}}
+  {{- $css = $css | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
 {{- end -}}
-<link rel="stylesheet" href="{{ $css }}">
 {{ if .IsHome }}
 <script type="application/ld+json">
 {{- $sameAs := slice -}}

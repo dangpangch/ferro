@@ -30,7 +30,7 @@
 
     <details class="group relative sm:hidden">
       <summary class="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center text-neutral-700 dark:text-neutral-300" aria-label="{{ i18n "menu" }}">
-        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+        {{ partial "icon.html" (dict "name" "menu" "class" "size-5" "stroke" 1.5) }}
       </summary>
       <div class="absolute right-0 top-full z-30 mt-2 w-48 rounded-sm border bg-white shadow-lg dark:bg-neutral-900">
         <nav aria-label="{{ i18n "main_nav" }}" class="flex flex-col gap-1 p-4 text-sm">

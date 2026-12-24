@@ -21,7 +21,8 @@ They are not covered by the project's MIT License.
 
 - **Zira Mono, Zira Sans, Zira Serif** — Modified Versions of Iosevka,
   Copyright (c) 2015-2026 Renzhi Li (aka. Belleve Invis). Built by the zira-font
-  project: <https://github.com/dangpangch/zira-font> (release v0.1.0).
+  project: <https://github.com/dangpangch/zira-font> (release v0.1.0). The bundled
+  files are WOFF2 subsets restricted to the characters used by the site.
   License text: [`static/fonts/licenses/Zira-OFL.txt`](static/fonts/licenses/Zira-OFL.txt)
 - **Sarasa Gothic SC** — a CJK composite font based on Source Han Sans, with Latin
   from Inter and Iosevka. Copyright (c) 2015-2025 Renzhi Li (aka. Belleve Invis);

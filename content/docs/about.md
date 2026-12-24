@@ -31,6 +31,7 @@ content/          文章、项目页、关于页与文档
 layouts/          Hugo 页面与 partial
 assets/css/       Tailwind 入口和颜色 token
 assets/js/        交互脚本
+assets/images/    Markdown 展示图片
 data/             项目、文档导航与 GitHub 贡献快照
 i18n/             界面文案
 scripts/          封面、截图、源码快照与 GitHub 贡献抓取脚本

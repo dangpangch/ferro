@@ -42,7 +42,7 @@ The profile fields under `params` appear on the home page, in the header and foo
 - `heatmapWeeks`: number of weeks shown in the home heatmap, default `53`
 - `params.description` per language: site description and default meta description
 
-All `params` are optional. When omitted, `author` and `brand` fall back to `site.Title`, `avatar`, `favicon`, and `ogImage` are not output, and the JSON-LD omits `jobTitle` and `knowsAbout`.
+All `params` are optional. When omitted, `author` and `brand` fall back to `site.Title`; `avatar` and `ogImage` are not output; `favicon` falls back to `avatar`; and the JSON-LD omits `jobTitle` and `knowsAbout`.
 
 ## Home About
 

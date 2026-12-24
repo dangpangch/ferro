@@ -1,0 +1,6 @@
+{{- /* Renders a Lucide symbol from icon-sprite.html. Params: name, class, stroke, attrs. */ -}}
+{{- $name := .name -}}
+{{- $class := .class | default "size-4" -}}
+{{- $stroke := .stroke | default 2 -}}
+{{- $attrs := .attrs | default "" -}}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ $stroke }}" stroke-linecap="round" stroke-linejoin="round" class="{{ $class }}" aria-hidden="true" focusable="false"{{ with $attrs }} {{ . | safeHTMLAttr }}{{ end }}><use href="#i-{{ $name }}"></use></svg>

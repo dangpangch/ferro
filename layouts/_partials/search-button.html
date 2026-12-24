@@ -5,20 +5,20 @@
 <button type="button" data-search-open
         aria-label="{{ $label }}" title="{{ $label }}" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"
         class="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm border bg-white/50 text-neutral-600 inset-shadow-[0_-2px_0] inset-shadow-black/8 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-400 dark:inset-shadow-black/60 dark:hover:bg-neutral-800">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" class="size-3.5 shrink-0" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+  {{ partial "icon.html" (dict "name" "search" "class" "size-3.5 shrink-0" "stroke" 1.75) }}
 </button>
 {{- else if eq $variant "menu" -}}
 <button type="button" data-search-open
         aria-label="{{ $label }}" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"
         class="{{ $button }} w-full text-left">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" class="size-3.5 shrink-0" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+  {{ partial "icon.html" (dict "name" "search" "class" "size-3.5 shrink-0" "stroke" 1.75) }}
   <span>{{ $label }}</span>
 </button>
 {{- else -}}
 <button type="button" data-search-open
         aria-label="{{ $label }}" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"
         class="{{ $button }} shrink-0">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" class="size-3.5 shrink-0" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+  {{ partial "icon.html" (dict "name" "search" "class" "size-3.5 shrink-0" "stroke" 1.75) }}
   <span>{{ $label }}</span>
   <kbd class="hidden rounded border px-1 font-mono text-[10px] text-neutral-500 lg:inline dark:text-neutral-400">Ctrl K</kbd>
 </button>

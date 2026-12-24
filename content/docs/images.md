@@ -6,7 +6,7 @@ weight: 8
 
 # 图片
 
-Markdown 正文里的图片通过 `layouts/_markup/render-image.html` 渲染。以 `/` 开头的站内路径会经过 `url-path.html`，兼容子路径部署；`alt` 和可选的 `title` 会原样输出。
+Markdown 正文里的图片通过 `layouts/_markup/render-image.html` 渲染。以 `/` 开头的站内路径会优先从 `assets/` 按资源读取；找到图片时会生成 WebP 响应式版本，并输出 `width`、`height`、`loading="lazy"` 与 `decoding="async"`。找不到资源时回退到 `static/` 并用 `url-path.html` 处理子路径部署；`alt` 和可选的 `title` 会原样输出。
 
 ```markdown
 ![首页：个人区、热力图与最新文章](/images/docs/showcase-home.png)
@@ -34,4 +34,4 @@ Markdown 正文里的图片通过 `layouts/_markup/render-image.html` 渲染。�
 
 ## 更新展示图片
 
-文档展示页的图片位于 `static/images/docs/`。替换同名文件即可更新，建议同时检查正文中的 `alt` 文案是否仍然准确。站内 Markdown 图片会根据源文件的修改时间自动附带 `?v=` 版本参数，因此替换图片后浏览器会重新加载。
+文档展示页的图片位于 `assets/images/docs/`。替换同名文件即可更新，Hugo 会重新生成带内容指纹的 WebP 版本；建议同时检查正文中的 `alt` 文案是否仍然准确。

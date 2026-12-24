@@ -36,6 +36,12 @@ languages:
     label: "English"
     locale: "en-us"
     weight: 2
+    # /robots.txt is site-root only; do not regenerate it per language.
+    outputs:
+      home:
+        - html
+        - rss
+        - search
     params:
       description: "ChenHang (dangpang) — writing about Go, Rust, databases, and developer tools."
       aboutNow:
@@ -99,9 +105,9 @@ params:
   handle: "dangpangch"
   brand: "dangpang"
   tagline: "Golang · Rust · Database"
-  avatar: "/avatar.png"
+  avatar: "/avatar.jpg"
   avatarAlt: "ChenHang"
-  favicon: "/avatar.png"
+  favicon: "/favicon.png"
   ogImage: "og.png"
   jobTitle: "Software Engineer"
   knowsAbout:

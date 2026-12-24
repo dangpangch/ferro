@@ -31,6 +31,7 @@ content/          Posts, project pages, the About page, and docs
 layouts/          Hugo pages and partials
 assets/css/       Tailwind entry point and color tokens
 assets/js/        Interaction scripts
+assets/images/    Markdown showcase images
 data/             Projects, docs navigation, and the GitHub contribution snapshot
 i18n/             Interface strings
 scripts/          Cover, screenshot, source-snapshot, and GitHub contribution scripts

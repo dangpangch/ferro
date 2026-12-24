@@ -29,7 +29,7 @@
           <input id="blog-search" type="search" data-blog-search autocomplete="off" aria-controls="blog-post-list"
                  placeholder="{{ i18n "blog_search_placeholder" }}"
                  class="h-10 w-full rounded-sm border bg-white/50 px-3 pl-9 pr-3 text-sm text-neutral-600 transition-colors inset-shadow-[0_-2px_0] inset-shadow-black/8 placeholder:text-neutral-500 hover:bg-neutral-100 hover:inset-shadow-none focus:border-blue-500 focus:outline-none dark:bg-neutral-900 dark:text-neutral-400 dark:inset-shadow-black/60 dark:placeholder:text-neutral-400 dark:hover:bg-neutral-800 dark:focus:border-blue-400">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500 dark:text-neutral-400" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          {{ partial "icon.html" (dict "name" "search" "class" "pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-neutral-500 dark:text-neutral-400") }}
         </div>
         <span class="hidden w-px self-stretch bg-neutral-300 sm:block dark:bg-neutral-700" aria-hidden="true"></span>
         <div class="relative flex items-center sm:w-44 sm:py-6" data-dropdown data-blog-tag-dropdown>
@@ -39,7 +39,7 @@
                   class="inline-flex h-10 w-full cursor-pointer items-center justify-between gap-1.5 rounded-sm border bg-white/50 px-2 py-0.5 text-xs tracking-tight text-neutral-900 inset-shadow-[0_-2px_0] inset-shadow-black/8 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-100 dark:inset-shadow-black/60 dark:hover:bg-neutral-800">
             <span data-blog-tag-label>{{ i18n "all_tags" }}</span>
             <span aria-hidden="true" class="text-neutral-500 dark:text-neutral-400">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+              {{ partial "icon.html" (dict "name" "chevrons-up-down" "class" "size-3") }}
             </span>
           </button>
           <div id="blog-tag-menu" data-dropdown-menu data-blog-tag-menu hidden
@@ -48,13 +48,13 @@
             <button type="button" data-blog-tag-option="" role="menuitemradio" aria-checked="true"
                     class="flex w-full items-center justify-between gap-2 rounded-sm px-2 py-1 text-left text-xs text-neutral-700 hover:bg-neutral-200 aria-checked:bg-neutral-200 aria-checked:text-black dark:text-neutral-300 dark:hover:bg-neutral-800 dark:aria-checked:bg-neutral-800 dark:aria-checked:text-neutral-100">
               <span>{{ i18n "all_tags" }}</span>
-              <svg data-blog-tag-check xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-3 shrink-0" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              {{ partial "icon.html" (dict "name" "check" "class" "size-3 shrink-0" "stroke" 2.5 "attrs" "data-blog-tag-check") }}
             </button>
             {{ range site.Taxonomies.tags.ByCount }}
             <button type="button" data-blog-tag-option="{{ .Page.Data.Term | lower }}" role="menuitemradio" aria-checked="false"
                     class="flex w-full items-center justify-between gap-2 rounded-sm px-2 py-1 text-left text-xs text-neutral-700 hover:bg-neutral-200 aria-checked:bg-neutral-200 aria-checked:text-black dark:text-neutral-300 dark:hover:bg-neutral-800 dark:aria-checked:bg-neutral-800 dark:aria-checked:text-neutral-100">
               <span>#{{ .Page.Data.Term }} ({{ .Count }})</span>
-              <svg data-blog-tag-check xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="size-3 shrink-0" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              {{ partial "icon.html" (dict "name" "check" "class" "size-3 shrink-0" "stroke" 2.5 "attrs" "data-blog-tag-check") }}
             </button>
             {{ end }}
           </div>

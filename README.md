@@ -25,7 +25,7 @@
 ## 环境要求
 
 - Hugo 0.168.0 或更新版本（推荐 extended）
-- Node.js 22+ 与 npm：仅在重建 CSS、生成封面或截图时需要，直接使用主题不需要
+- Node.js 22+ 与 npm：仅在重建 CSS、生成字体子集、生成封面或截图时需要，直接使用主题不需要
 
 ## 安装
 
@@ -90,6 +90,11 @@ languages:
     label: English
     locale: en-us
     weight: 2
+    outputs:
+      home:
+        - html
+        - rss
+        - search
 
 markup:
   goldmark:
@@ -130,9 +135,9 @@ params:
   handle: "yourhandle"
   brand: "yourbrand"
   tagline: "Your tagline"
-  avatar: "/avatar.png"
+  avatar: "/avatar.jpg"
   avatarAlt: "Your Name"
-  favicon: "/avatar.png"
+  favicon: "/favicon.png"
   ogImage: "og.png"
   jobTitle: "Software Engineer"
   knowsAbout:
@@ -150,7 +155,7 @@ params:
     - social: github
 ```
 
-顶部导航由各语言下的 `menus.main` 配置，每项包含 `name`、`url`、`weight`。搜索索引依赖 `outputs.home` 中的 `search` 与 `outputFormats.search`，不要省略。
+顶部导航由各语言下的 `menus.main` 配置，每项包含 `name`、`url`、`weight`。搜索索引依赖 `outputs.home` 中的 `search` 与 `outputFormats.search`，不要省略。`/robots.txt` 是站点根路径文件，只需由默认语言生成；其他语言可在 `languages.<lang>.outputs.home` 中排除 `robots`。
 
 ## 参数
 
@@ -230,10 +235,11 @@ chapters:
 
 - **首页**：`layouts/home.html`，展示个人区、热力图、最新三篇文章、精选项目与关于
 - **博客**：`content/blog/`，front matter 支持 `title`、`date`、`description`、`tags`、`categories`、`author`、`cover`；模板在 `layouts/blog/`
+- **Markdown 图片**：站内图片放到 `assets/images/`，渲染钩子会输出响应式 WebP、宽高与懒加载；博客封面仍在 `static/images/covers/`
 - **项目**：`content/projects/_index.md` 提供标题与说明，卡片来自 `data/projects.yaml`
 - **文档**：`content/docs/`，模板在 `layouts/docs/`
 - **关于**：`content/about.md`，模板在 `layouts/page.html`
-- **其他分区**：未单独提供模板的 section 使用通用 `layouts/section.html`，按页列出该分区内容并分页
+- **其他分区**：未单独提供模板的 section 使用通用 `layouts/section.html`，按页列出该分区内容并分页。自定义 section 模板若不使用分页，在 `_index.md` 设置 `paginate: false`，避免 head 初始化分页输出
 
 ## Shortcodes
 
@@ -263,7 +269,7 @@ npm run build:example     # 输出到 exampleSite/public
 本地预览示例站点：
 
 ```bash
-npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css
+npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify
 hugo server --source exampleSite --port 1318 --baseURL http://localhost:1318/
 ```
 
@@ -271,11 +277,11 @@ hugo server --source exampleSite --port 1318 --baseURL http://localhost:1318/
 
 ## 样式与脚本
 
-- CSS 入口为 `assets/css/main.css`，编译产物 `static/css/main.css` 已随仓库提供，直接安装主题即可使用
-- 修改样式后重新生成：`npx @tailwindcss/cli -i assets/css/main.css -o static/css/main.css`
+- CSS 入口为 `assets/css/main.css`；编译产物 `assets/css/main.min.css` 已随仓库提供，`layouts/_partials/head.html` 通过 Hugo Pipes 加内容指纹后引用，直接安装主题即可使用
+- 修改样式后重新生成：`npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify`
 - Tailwind 当前扫描本仓库的 `layouts/`、`content/` 与 `exampleSite/content/`。如果在你自己的模板或内容中使用新的 Tailwind class，请在 `assets/css/main.css` 中补充对应的 `@source` 路径后重建
 - JS 入口为 `assets/js/site.js`，`layouts/baseof.html` 用 Hugo `js.Build` 打包 `assets/js/modules/`，无需单独构建
-- 英文使用 `static/fonts/zira/` 中的 Zira Serif、Zira Sans、Zira Mono；中文使用 Sarasa Gothic SC 子集（`assets/css/cjk-fonts.css` 与 `static/fonts/sarasagothic/SarasaGothicSC-*.woff2`）。新增中文内容后如出现缺字，运行 `npm run build:cjk-fonts` 重新生成子集（会从 GitHub 下载完整字体，需要网络）
+- 英文使用 `static/fonts/zira/` 中的 Zira Serif、Zira Sans、Zira Mono 子集；中文使用 Sarasa Gothic SC 子集（`assets/css/cjk-fonts.css` 与 `static/fonts/sarasagothic/SarasaGothicSC-*.woff2`）。新增英文、符号或中文内容后如出现缺字，分别运行 `npm run build:zira-fonts` 或 `npm run build:cjk-fonts` 重新生成子集（会从 GitHub 下载完整字体，需要网络）
 - 字体、图标与 highlight.js 的许可见 `THIRD_PARTY_NOTICES.md` 与各许可文件
 
 ## 本地开发
@@ -295,6 +301,8 @@ npm run build
 
 - `npm run dev:css`：只监听 CSS
 - `npm run build:example`：构建 `exampleSite/`
+- `npm run build:zira-fonts`：重新生成 Zira 拉丁字体子集
+- `npm run build:cjk-fonts`：重新生成 Sarasa Gothic SC 中文子集
 - `npm run fetch:contributions`：获取 GitHub 贡献数据并写入 `data/githubContributions.json`
 - `node scripts/make-covers.mjs`：用 Playwright 重新生成文章封面
 - `node scripts/shoot-local.mjs / /blog/`：生成本地页面截图（需先启动开发服务器）
@@ -321,7 +329,7 @@ npm run build
 hugo --minify
 ```
 
-生成的 `public/` 目录可以直接部署到 GitHub Pages、Netlify、Vercel 或任意静态托管服务。主题已包含编译好的 CSS，使用主题时不需要 Node.js；如果修改了样式，请先按「样式与脚本」重新生成 `static/css/main.css`。
+生成的 `public/` 目录可以直接部署到 GitHub Pages、Netlify、Vercel 或任意静态托管服务。主题已包含编译好的 CSS，使用主题时不需要 Node.js；如果修改了样式，请先按「样式与脚本」重新生成 `assets/css/main.min.css`。
 
 ## 许可
 
