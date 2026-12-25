@@ -1,4 +1,4 @@
-name: Deploy site to GitHub Pages
+name: Deploy example site to GitHub Pages
 
 on:
   push:
@@ -19,6 +19,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: exampleSite/go.mod
+          cache: false
+
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -31,21 +36,20 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        env:
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
 
-      - name: Fetch GitHub contributions
-        run: node scripts/fetch-github-contributions.mjs
+      - name: Fetch example heatmap data
+        run: cd exampleSite && node ../scripts/fetch-github-contributions.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_LOGIN: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_YEARS: all
 
-      - name: Build
-        run: npm run build
+      - name: Build example site
+        run: npm run build:example
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: public
+          path: exampleSite/public
 
   deploy:
     needs: build

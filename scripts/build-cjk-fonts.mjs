@@ -4,12 +4,11 @@
 // under node_modules/.cache so repeated runs do not download it again.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
+import { ensureArchive, ensureExtracted, statIfExists } from "./font-cache.mjs";
 
 const require = createRequire(import.meta.url);
 const subsetFont = require("subset-font");
-const { path7za } = require("7zip-bin");
 
 const VERSION = "1.0.44";
 const STYLES = {
@@ -24,8 +23,8 @@ const CACHE_DIR = path.join("node_modules", ".cache", "sarasa-gothic-sc");
 const ARCHIVE_PATH = path.join(CACHE_DIR, ARCHIVE_NAME);
 const EXTRACT_DIR = path.join(CACHE_DIR, "extracted");
 
-const SOURCE_DIRS = ["content", "data", "i18n", "layouts", "exampleSite/content", "exampleSite/data"];
-const SOURCE_FILES = ["hugo.yaml", "README.md", "README.en.md"];
+const SOURCE_DIRS = ["i18n", "layouts", "exampleSite/content", "exampleSite/data"];
+const SOURCE_FILES = ["README.md", "README.en.md", "exampleSite/README.md", "exampleSite/hugo.yaml"];
 const EXTENSIONS = new Set([".md", ".yaml", ".yml", ".html", ".txt"]);
 // Keep common CJK punctuation and fullwidth forms available as well.
 const EXTRA_RANGES = [
@@ -34,16 +33,8 @@ const EXTRA_RANGES = [
   [0xff00, 0xffef],
 ];
 
-const readIfExists = async (file) => {
-  try {
-    return await fs.stat(file);
-  } catch {
-    return null;
-  }
-};
-
 const collectFiles = async (target, files) => {
-  const stat = await readIfExists(target);
+  const stat = await statIfExists(target);
   if (!stat) return;
   if (stat.isDirectory()) {
     for (const name of await fs.readdir(target)) {
@@ -92,28 +83,12 @@ const unicodeRange = ranges
   )
   .join(", ");
 
-const ensureArchive = async () => {
-  await fs.mkdir(CACHE_DIR, { recursive: true });
-  const stat = await readIfExists(ARCHIVE_PATH);
-  if (stat && stat.size > 0) return;
-  console.log(`downloading ${DOWNLOAD_URL}`);
-  const response = await fetch(DOWNLOAD_URL);
-  if (!response.ok) throw new Error(`download failed: ${response.status} ${response.statusText}`);
-  await fs.writeFile(ARCHIVE_PATH, Buffer.from(await response.arrayBuffer()));
-};
-
-const ensureExtracted = async () => {
-  const probe = path.join(EXTRACT_DIR, "SarasaGothicSC-Regular.ttf");
-  if (await readIfExists(probe)) return;
-  await fs.mkdir(EXTRACT_DIR, { recursive: true });
-  try {
-    await fs.chmod(path7za, 0o755);
-  } catch {}
-  execFileSync(path7za, ["x", "-y", `-o${EXTRACT_DIR}`, ARCHIVE_PATH], { stdio: "inherit" });
-};
-
-await ensureArchive();
-await ensureExtracted();
+await ensureArchive({ url: DOWNLOAD_URL, archivePath: ARCHIVE_PATH });
+await ensureExtracted({
+  archivePath: ARCHIVE_PATH,
+  extractPath: EXTRACT_DIR,
+  probe: path.join(EXTRACT_DIR, "SarasaGothicSC-Regular.ttf"),
+});
 
 await fs.mkdir(path.join("static", "fonts", "sarasagothic"), { recursive: true });
 const faces = [];

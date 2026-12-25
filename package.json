@@ -1,17 +1,16 @@
 {
-  "name": "dangpang-site",
+  "name": "ferro-theme",
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "node scripts/build-icons.mjs && node scripts/build-site-source.mjs && concurrently -k -n css,hugo \"npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --watch --minify\" \"hugo server --port 1317 --baseURL http://localhost:1317/ --renderToMemory\"",
+    "dev": "node scripts/build-icons.mjs && concurrently -k -n css,hugo \"npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --watch --minify\" \"hugo server --source exampleSite --port 1317 --baseURL http://localhost:1317/ --renderToMemory\"",
     "dev:css": "npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --watch --minify",
-    "build": "node scripts/build-icons.mjs && node scripts/build-site-source.mjs && npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify && hugo --minify",
-    "build:example": "npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify && hugo --source exampleSite --minify",
+    "build": "npm run build:example",
+    "build:example": "node scripts/build-icons.mjs && npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify && hugo --source exampleSite --minify",
     "build:icons": "node scripts/build-icons.mjs",
     "build:cjk-fonts": "node scripts/build-cjk-fonts.mjs",
-    "build:zira-fonts": "node scripts/build-zira-fonts.mjs",
-    "fetch:contributions": "node scripts/fetch-github-contributions.mjs"
+    "build:zira-fonts": "node scripts/build-zira-fonts.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
@@ -20,7 +19,6 @@
     "concurrently": "^10.0.5",
     "lightningcss-linux-x64-gnu": "^1.33.0",
     "lucide-static": "1.94.0",
-    "playwright": "^1.63.0",
     "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.3"
   }

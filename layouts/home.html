@@ -7,7 +7,7 @@
 {{- $avatar := site.Params.avatar -}}
 {{- $avatarURL := "" -}}
 {{- with $avatar }}{{ $avatarURL = (partial "url-path.html" .) | relURL }}{{ end -}}
-{{- $posts := first 3 (where site.RegularPages "Section" "blog") -}}
+{{- $posts := first 5 (where site.RegularPages "Section" "blog") -}}
 <main id="main-content" data-home-rail class="flex-1">
   <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature" data-home-sections>
     <section class="relative min-h-[23rem] py-12 sm:min-h-[24.5rem] sm:py-16" data-hero>
@@ -89,8 +89,7 @@
              data-heatmap-source="{{ $heatmapSource }}"
              data-heatmap-summary="{{ $heatmapSummary }}"
              data-heatmap-empty="{{ $heatmapEmpty }}"
-             data-heatmap-day="{{ $heatmapDay }}"
-             data-heatmap-weeks="{{ site.Params.heatmapWeeks | default 53 }}">
+             data-heatmap-day="{{ $heatmapDay }}">
       <div class="w-full overflow-x-auto pb-2" data-heatmap-scroll>
         <div class="min-w-max" data-heatmap-body role="img" aria-label="{{ $heatmapTitle }}">
           <div class="flex gap-2" data-heatmap-layout>
@@ -102,14 +101,22 @@
           </div>
         </div>
       </div>
-      <div class="heatmap-legend mt-3 flex items-center justify-end gap-1.5 font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
-        <span>{{ i18n "heatmap_less" }}</span>
-        <span class="heatmap-cell" aria-hidden="true"></span>
-        <span class="heatmap-cell" data-level="1" aria-hidden="true"></span>
-        <span class="heatmap-cell" data-level="2" aria-hidden="true"></span>
-        <span class="heatmap-cell" data-level="3" aria-hidden="true"></span>
-        <span class="heatmap-cell" data-level="4" aria-hidden="true"></span>
-        <span>{{ i18n "heatmap_more" }}</span>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <label class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-wide text-neutral-500 dark:text-neutral-400">
+          <span>{{ i18n "heatmap_year" }}</span>
+          <select data-heatmap-year class="cursor-pointer rounded-sm border bg-white/50 px-1.5 py-1 font-mono text-[10px] uppercase tracking-wide text-neutral-600 outline-none hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-blue-500/40 dark:bg-neutral-900/40 dark:text-neutral-400 dark:hover:bg-neutral-800">
+            <option value="recent">{{ i18n "heatmap_recent" }}</option>
+          </select>
+        </label>
+        <div class="heatmap-legend flex items-center gap-1.5 font-mono text-[10px] text-neutral-500 dark:text-neutral-400">
+          <span>{{ i18n "heatmap_less" }}</span>
+          <span class="heatmap-cell" aria-hidden="true"></span>
+          <span class="heatmap-cell" data-level="1" aria-hidden="true"></span>
+          <span class="heatmap-cell" data-level="2" aria-hidden="true"></span>
+          <span class="heatmap-cell" data-level="3" aria-hidden="true"></span>
+          <span class="heatmap-cell" data-level="4" aria-hidden="true"></span>
+          <span>{{ i18n "heatmap_more" }}</span>
+        </div>
       </div>
       <script type="application/json" data-heatmap-data>{{ $heatmapEntries | jsonify | safeJS }}</script>
     </section>
@@ -121,7 +128,7 @@
       </div>
       {{ with $posts }}
       {{ $lead := index . 0 }}
-      <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10">
+      <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-6">
         <article class="group">
           <a href="{{ $lead.RelPermalink }}" class="block">
             {{ with $lead.Params.cover }}
@@ -129,40 +136,62 @@
               <img src="{{ partial "url-path.html" . | relURL }}" alt="" width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
             </div>
             {{ end }}
-            <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-              <time datetime="{{ $lead.Date.Format "2006-01-02" }}">{{ $lead.Date | time.Format (i18n "date_format") }}</time>
-              {{ with $lead.GetTerms "categories" }}
-              <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
-              <span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>
-              {{ end }}
+            <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="font-heading text-[clamp(1.5rem,2.4vw,2rem)] leading-tight tracking-tight transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ $lead.Title }}</h3>
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                <time datetime="{{ $lead.Date.Format "2006-01-02" }}">{{ $lead.Date | time.Format (i18n "date_format") }}</time>
+                {{ with $lead.GetTerms "categories" }}
+                <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
+                <span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>
+                {{ end }}
+              </div>
             </div>
-            <h3 class="mt-2 font-heading text-[clamp(1.5rem,2.4vw,2rem)] leading-tight tracking-tight transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ $lead.Title }}</h3>
             {{ with $lead.Description }}<p class="mt-2 line-clamp-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
-            <span class="mt-3 inline-flex items-center gap-1 text-sm text-link">
-              {{ i18n "post_read_more" }}
-              <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">→</span>
-            </span>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              {{ with $lead.GetTerms "tags" }}
+              <ul class="flex flex-wrap gap-1.5 text-[11px]" aria-label="{{ i18n "tags_label" }}">
+                {{ range . }}
+                <li class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 dark:text-neutral-400">#{{ .Data.Term }}</li>
+                {{ end }}
+              </ul>
+              {{ end }}
+              <span class="ml-auto inline-flex items-center gap-1 text-sm text-link">
+                {{ i18n "post_read_more" }}
+                <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+              </span>
+            </div>
           </a>
         </article>
 
-        <div class="border-t pt-6 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
-          <div class="divide-y">
+        <div class="border-t pt-6 lg:flex lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
+          <div class="divide-y lg:flex lg:h-full lg:w-full lg:flex-col">
             {{ range after 1 . }}
             <article class="group py-5 first:pt-0 last:pb-0">
               <a href="{{ .RelPermalink }}" class="block">
-                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date_format") }}</time>
-                  {{ with .GetTerms "categories" }}
-                  <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
-                  <span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>
-                  {{ end }}
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 class="font-heading text-xl leading-snug tracking-tight transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ .Title }}</h3>
+                  <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date_format") }}</time>
+                    {{ with .GetTerms "categories" }}
+                    <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
+                    <span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>
+                    {{ end }}
+                  </div>
                 </div>
-                <h3 class="mt-2 font-heading text-xl leading-snug tracking-tight transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ .Title }}</h3>
                 {{ with .Description }}<p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
-                <span class="mt-2 inline-flex items-center gap-1 text-sm text-link">
-                  {{ i18n "post_read_more" }}
-                  <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">→</span>
-                </span>
+                <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  {{ with .GetTerms "tags" }}
+                  <ul class="flex flex-wrap gap-1.5 text-[11px]" aria-label="{{ i18n "tags_label" }}">
+                    {{ range . }}
+                    <li class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 dark:text-neutral-400">#{{ .Data.Term }}</li>
+                    {{ end }}
+                  </ul>
+                  {{ end }}
+                  <span class="ml-auto inline-flex items-center gap-1 text-sm text-link">
+                    {{ i18n "post_read_more" }}
+                    <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+                  </span>
+                </div>
               </a>
             </article>
             {{ end }}

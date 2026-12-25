@@ -1,9 +1,8 @@
 ---
-title: About
-description: "About the Ferro example site."
+title: 关于
+description: "Ferro 示例站点说明。"
 ---
 
-This is the example site for the Ferro Hugo theme.
+这是 Ferro Hugo 主题的示例站点。
 
-The theme provides the layouts, styles, scripts, and translations. Content and data live in this
-example site.
+主题提供布局、样式、脚本与翻译；内容与数据放在这个示例站点里。

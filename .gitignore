@@ -2,6 +2,7 @@ node_modules/
 public/
 resources/
 .hugo_build.lock
+.dpch/
 .agents/skills/tailwind-4-docs/references/docs/
 .agents/skills/tailwind-4-docs/references/docs-index.tsx
 docs/design-references/
@@ -15,3 +16,4 @@ docs/design-references/
 .agent/
 AGENTS.md
 skills-lock.json
+jsconfig.json

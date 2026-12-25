@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version-file: exampleSite/go.mod
           cache: false
 
       - uses: actions/setup-node@v6
@@ -37,11 +37,6 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        env:
-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
 
       - name: Build example site
         run: npm run build:example
-
-      - name: Build demo site
-        run: npm run build

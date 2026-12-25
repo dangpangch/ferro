@@ -1,23 +1,22 @@
 ---
-title: "Hello, Ferro"
+title: "你好，Ferro"
 date: 2026-01-15
-description: "A first post showing the blog layout, taxonomy, and shortcodes."
+description: "一篇展示博客布局、分类法与 shortcodes 的示例文章。"
 tags: ["hugo", "theme"]
-categories: ["Notes"]
+categories: ["笔记"]
+cover: "/images/covers/hello-ferro.png"
 ---
 
-Welcome to the example site. This post demonstrates the blog article layout, tags, categories,
-and the built-in shortcodes.
+这里是示例站点。这篇文章展示了博客文章布局、标签、分类以及内置的 shortcodes。
 
-{{< notice type="tip" title="Markdown inside shortcodes" >}}
-Shortcode content supports **Markdown**, including [links](https://gohugo.io/) and `inline code`.
+{{< notice type="tip" title="Shortcode 中的 Markdown" >}}
+Shortcode 内容支持 **Markdown**，包括 [链接](https://gohugo.io/) 与 `行内代码`。
 {{< /notice >}}
 
-{{< details title="More details" >}}
-This text is hidden until the reader expands the element.
+{{< details title="更多内容" >}}
+这段文字在读者展开前不会显示。
 {{< /details >}}
 
-## Writing
+## 写作
 
-Add Markdown files under `content/blog/` and set the usual front matter fields such as `title`,
-`date`, `description`, `tags`, `categories`, and `cover`.
+在 `content/blog/` 下新增 Markdown 文件，并设置 `title`、`date`、`description`、`tags`、`categories`、`cover` 等常用 front matter 字段。

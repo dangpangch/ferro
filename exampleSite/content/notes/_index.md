@@ -1,4 +1,4 @@
 ---
-title: Notes
-description: "A regular section using the generic section template."
+title: 笔记
+description: "使用通用 section 模板的普通分区。"
 ---

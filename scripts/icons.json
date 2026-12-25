@@ -10,9 +10,11 @@
   "file",
   "file-text",
   "folder",
+  "layout-template",
   "menu",
+  "package",
   "plus",
   "search",
-  "square-terminal",
-  "x"
+  "x",
+  "zap"
 ]

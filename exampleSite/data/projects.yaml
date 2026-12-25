@@ -1,15 +1,32 @@
 - name: ferro
-  description: "A personal site theme for Hugo."
+  description: "一个 Hugo 个人站点主题。"
+  description_en: "A personal site theme for Hugo."
   language: Hugo
   group: tools
   color: "#FF4088"
   url: https://github.com/dangpangch/ferro
   featured: true
+  tags: ["hugo", "theme", "tailwind"]
+  icon: layout-template
+
+- name: hugo
+  description: "快速的静态站点生成器。"
+  description_en: "A fast static site generator."
+  language: Go
+  group: tools
+  color: "#FF4088"
+  url: https://gohugo.io/
+  featured: true
+  tags: ["static-site", "go"]
+  icon: zap
 
 - name: example-tool
-  description: "A small example project."
+  description: "一个小型示例项目。"
+  description_en: "A small example project."
   language: Go
   group: tools
   color: "#00ADD8"
   url: https://example.org/example-tool
   featured: false
+  tags: ["demo", "go"]
+  icon: package

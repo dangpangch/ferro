@@ -2,7 +2,7 @@
 {{ $menuID := .id }}
 {{ $currentLang := site.Language.Lang }}
 <div class="relative" data-dropdown data-lang-switcher>
-  <button type="button" data-dropdown-toggle data-lang-toggle aria-expanded="false" aria-haspopup="true" aria-controls="{{ $menuID }}" aria-label="{{ i18n "language_nav" }}"
+  <button type="button" data-dropdown-toggle aria-expanded="false" aria-haspopup="true" aria-controls="{{ $menuID }}" aria-label="{{ i18n "language_nav" }}"
           class="inline-flex min-h-7 cursor-pointer items-center gap-1.5 rounded-sm border bg-white/50 px-2 py-0.5 text-xs tracking-tight text-neutral-900 inset-shadow-[0_-2px_0] inset-shadow-black/8 hover:bg-neutral-100 hover:inset-shadow-none dark:bg-neutral-900 dark:text-neutral-100 dark:inset-shadow-black/60 dark:hover:bg-neutral-800">
     <span>{{ site.Language.Label }}</span>
     <span aria-hidden="true" class="text-neutral-500 dark:text-neutral-400">
