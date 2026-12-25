@@ -1,20 +1,20 @@
 # Ferro example site
 
-A minimal site that uses the theme from the repository root.
+The demo site for the Ferro theme, served at <https://dangpangch.github.io/ferro/>. It contains
+sample content for the blog, projects, notes, and about pages, plus the theme documentation under
+`content/docs/`.
 
 ## Run from the repository root
 
 ```bash
 npm install
-npm run build:example
-# or
-npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify
-hugo server --source exampleSite --port 1318 --baseURL http://localhost:1318/
+npm run dev              # http://localhost:1317
+npm run build:example    # outputs to exampleSite/public
 ```
 
-The local `go.mod` replaces `github.com/dangpangch/ferro` with `..`, so Hugo would resolve the
-theme from this repository. The import uses `ignoreConfig: true` and explicit mounts to keep the
-demo site's config, content, and data out of this example.
+The local `go.mod` replaces `github.com/dangpangch/ferro` with `..`, so Hugo resolves the theme
+from this repository. The site imports the theme with a plain module import; the theme repository
+root contains only the theme and does not leak demo content.
 
 ## Use it in your own site
 

@@ -1,4 +1,4 @@
 ---
-title: Projects
-description: "Example projects rendered from data/projects.yaml."
+title: 项目
+description: "由 data/projects.yaml 渲染的示例项目。"
 ---

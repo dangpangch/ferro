@@ -184,10 +184,6 @@
     animation: ferro-dialog-in var(--motion-base) var(--ease-out);
   }
 
-  .project-editor[data-terminal-open="true"] .editor-terminal {
-    animation: ferro-fade-in var(--motion-base) var(--ease-out);
-  }
-
   .project-editor .project-code-body > .highlight,
   .project-editor .project-code-body > .pe-file-state {
     animation: ferro-fade-in var(--motion-fast) var(--ease-out);

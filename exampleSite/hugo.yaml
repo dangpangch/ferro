@@ -1,15 +1,45 @@
-baseURL: "https://example.org/"
+baseURL: "https://dangpangch.github.io/ferro/"
 title: "Ferro Example"
 
-defaultContentLanguage: en
+defaultContentLanguage: zh
+defaultContentLanguageInSubdir: false
 
 languages:
-  en:
-    label: English
-    locale: en-us
+  zh:
+    label: "中文"
+    locale: "zh-cn"
     weight: 1
     params:
-      description: "A minimal example site for the Ferro Hugo theme."
+      description: "Ferro Hugo 主题的演示站点。"
+      heroIntro: "这个示例站点展示 Ferro 主题的博客、项目、文档和关于页面。"
+      aboutBlurb: "Ferro 是一个支持中英文、站内搜索和深色模式的 Hugo 个人站点主题。"
+    menus:
+      main:
+        - name: 博客
+          url: /blog/
+          weight: 10
+        - name: 项目
+          url: /projects/
+          weight: 20
+        - name: 文档
+          url: /docs/
+          weight: 30
+        - name: 关于
+          url: /about/
+          weight: 40
+  en:
+    label: "English"
+    locale: "en-us"
+    weight: 2
+    outputs:
+      home:
+        - html
+        - rss
+        - search
+    params:
+      description: "Demo site for the Ferro Hugo theme."
+      heroIntro: "This example site shows the Ferro theme's blog, projects, docs, and about pages."
+      aboutBlurb: "Ferro is a personal site theme for Hugo with bilingual content, search, and dark mode."
     menus:
       main:
         - name: Blog
@@ -63,14 +93,12 @@ params:
   author: "Example Author"
   handle: "example"
   brand: "ferro"
-  tagline: "Hugo theme example site"
-  heroIntro: "This example site shows the Ferro theme's blog, projects, docs, and about pages."
-  aboutBlurb: "Ferro is a personal site theme for Hugo with bilingual content, search, and dark mode."
+  tagline: "Hugo Theme"
   socials:
     - id: github
       label: GitHub
-      display: example
-      url: https://github.com/example
+      display: ferro
+      url: https://github.com/dangpangch/ferro
   heroActions:
     - labelKey: read_blog
       url: /blog/
@@ -78,22 +106,10 @@ params:
     - social: github
   projectGroups:
     - tools
+  # Lucide icon used by project cards when a project does not set `icon`.
+  projectDefaultIcon: "code"
 
 # Import the theme from the repository root for local development and CI.
-# `ignoreConfig` keeps the demo site's hugo.yaml from leaking into this site,
-# and the explicit mounts leave out the demo content and data.
 module:
   imports:
     - path: github.com/dangpangch/ferro
-      ignoreConfig: true
-      mounts:
-        - source: layouts
-          target: layouts
-        - source: assets
-          target: assets
-        - source: static
-          target: static
-        - source: i18n
-          target: i18n
-        - source: archetypes
-          target: archetypes

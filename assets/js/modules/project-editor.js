@@ -4,12 +4,10 @@ export function initProjectEditor() {
     const tablist = editor.querySelector("[data-project-tabs]");
     const tabs = [...editor.querySelectorAll('[data-project-tabs] [role="tab"]')];
     const filesToggle = editor.querySelector("[data-files-toggle]");
-    const terminalToggles = [...editor.querySelectorAll("[data-terminal-toggle]")];
     const searchButton = editor.querySelector("[data-editor-search-open]");
     const searchRoot = editor.querySelector("[data-editor-search]");
     const searchInput = editor.querySelector("[data-editor-search-input]");
     const searchResults = editor.querySelector("[data-editor-search-results]");
-    const minimapBound = new WeakSet();
     const fileDataCache = new Map();
     const fileViewCache = new Map();
     const fileRequestIds = new WeakMap();
@@ -44,66 +42,6 @@ export function initProjectEditor() {
       requestAnimationFrame(() =>
         getActivePanel()?.querySelector(".editor-sidebar [data-files-close]")?.focus(),
       );
-    };
-
-    const syncMinimap = (panel) => {
-      const code = panel?.querySelector("[data-project-code]");
-      const minimap = panel?.querySelector("[data-project-minimap]");
-      const viewport = minimap?.querySelector(".pe-minimap-viewport");
-      if (!code || !minimap || !viewport || !code.clientHeight || !minimap.clientHeight) return;
-      const viewportHeight = Math.min(
-        minimap.clientHeight,
-        Math.max(24, (code.clientHeight / code.scrollHeight) * minimap.clientHeight),
-      );
-      const scrollRange = Math.max(1, code.scrollHeight - code.clientHeight);
-      const top =
-        code.scrollHeight > code.clientHeight
-          ? (code.scrollTop / scrollRange) * (minimap.clientHeight - viewportHeight)
-          : 0;
-      viewport.style.height = `${viewportHeight}px`;
-      viewport.style.transform = `translateY(${top}px)`;
-    };
-
-    const buildMinimap = (panel) => {
-      if (!panel) return;
-      const code = panel.querySelector("[data-project-code]");
-      const minimap = panel.querySelector("[data-project-minimap]");
-      if (!code || !minimap || !minimap.offsetParent) return;
-      const lines = [...code.querySelectorAll(".project-code-body .line")];
-
-      minimap.replaceChildren();
-      if (lines.length) {
-        const step = Math.max(1, Math.ceil(lines.length / 80));
-        const sample = lines.filter((_, index) => index % step === 0);
-        const widths = sample.map((line) => line.textContent.replace(/\n/g, "").trim().length);
-        const maxWidth = Math.max(1, ...widths);
-        const bars = document.createElement("div");
-        bars.className = "pe-minimap-bars";
-        bars.setAttribute("aria-hidden", "true");
-        sample.forEach((_, index) => {
-          const row = document.createElement("div");
-          row.className = "pe-minimap-bar";
-          const width = document.createElement("i");
-          width.style.width = `${Math.max(6, Math.round((widths[index] / maxWidth) * 100))}%`;
-          row.append(width);
-          bars.append(row);
-        });
-        const viewport = document.createElement("div");
-        viewport.className = "pe-minimap-viewport";
-        viewport.setAttribute("aria-hidden", "true");
-        minimap.append(bars, viewport);
-      }
-
-      if (!minimapBound.has(panel)) {
-        minimapBound.add(panel);
-        code.addEventListener("scroll", () => syncMinimap(panel), { passive: true });
-        minimap.addEventListener("click", (event) => {
-          const rect = minimap.getBoundingClientRect();
-          const ratio = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-          code.scrollTop = ratio * (code.scrollHeight - code.clientHeight);
-        });
-      }
-      syncMinimap(panel);
     };
 
     const escapeHtml = (value) =>
@@ -231,8 +169,6 @@ export function initProjectEditor() {
       body.innerHTML = view.bodyHtml;
       code.setAttribute("aria-label", view.header);
       code.scrollTop = 0;
-      buildMinimap(panel);
-      syncMinimap(panel);
     };
 
     const captureInitialViews = () => {
@@ -249,9 +185,6 @@ export function initProjectEditor() {
           numbers: numbers.textContent,
           numbersHidden: numbers.hidden,
           bodyHtml: body.innerHTML,
-          lines: [...body.querySelectorAll(".line")].map((line) =>
-            line.textContent.replace(/\n$/, ""),
-          ),
         });
       });
     };
@@ -319,7 +252,6 @@ export function initProjectEditor() {
       body.innerHTML = `<div class="pe-file-state">${escapeHtml(fileLoadingLabel)}</div>`;
       code.setAttribute("aria-label", fileName);
       code.scrollTop = 0;
-      buildMinimap(panel);
 
       try {
         const [data] = await Promise.all([
@@ -362,8 +294,6 @@ export function initProjectEditor() {
       if (panel) {
         const code = panel.querySelector("[data-project-code]");
         if (code) code.scrollTop = 0;
-        buildMinimap(panel);
-        syncMinimap(panel);
       }
       closeFilesDrawer();
       if (focus) tab.focus();
@@ -462,12 +392,6 @@ export function initProjectEditor() {
 
         treeRoot.replaceChildren(build(nodes, 0));
       });
-    };
-
-    const setTerminalOpen = (open) => {
-      editor.dataset.terminalOpen = String(open);
-      terminalToggles.forEach((button) => button.setAttribute("aria-pressed", String(open)));
-      requestAnimationFrame(() => syncMinimap(getActivePanel()));
     };
 
     const collectSearchEntries = () =>
@@ -581,10 +505,6 @@ export function initProjectEditor() {
         closeFilesDrawer(true);
         return;
       }
-      if (event.target.closest("[data-terminal-toggle]")) {
-        setTerminalOpen(editor.dataset.terminalOpen !== "true");
-        return;
-      }
       if (event.target.closest("[data-editor-search-open]")) {
         openSearch(event.target.closest("[data-editor-search-open]"));
         return;
@@ -665,66 +585,6 @@ export function initProjectEditor() {
       });
     }
 
-    editor.querySelectorAll("[data-terminal-form]").forEach((form) => {
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const input = form.querySelector("[data-terminal-input]");
-        const command = input?.value.trim() || "";
-        if (!command) return;
-        const panel = form.closest("[data-project-panel]");
-        const terminalPath = panel?.dataset.terminalPath || "~";
-        const output = panel?.querySelector("[data-terminal-output]");
-        const scroller = panel?.querySelector(".project-terminal-scroll");
-        if (!input || !panel || !output) return;
-        input.value = "";
-        if (/^clear$/i.test(command)) {
-          output.replaceChildren();
-          return;
-        }
-
-        const promptLine = document.createElement("div");
-        promptLine.className = "pe-term-line";
-        const prompt = document.createElement("span");
-        prompt.className = "pe-term-prompt";
-        prompt.textContent = `${terminalPath} > `;
-        promptLine.append(prompt, document.createTextNode(command));
-        output.append(promptLine);
-
-        const write = (text) => {
-          const line = document.createElement("div");
-          line.className = "pe-term-line";
-          line.textContent = text;
-          output.append(line);
-        };
-        const [name] = command.split(/\s+/);
-        const verb = name.toLowerCase();
-
-        if (verb === "help") {
-          write("commands: ls, cat README.md, pwd, clear");
-        } else if (verb === "ls") {
-          const tree = panel.querySelector("[data-project-tree]");
-          const names = tree
-            ? [...tree.children]
-                .map((item) =>
-                  item
-                    .querySelector(":scope > button, :scope > a, :scope > details > summary")
-                    ?.textContent.trim(),
-                )
-                .filter(Boolean)
-            : [];
-          write(names.join("  "));
-        } else if (/^cat\s+readme(\.md)?$/i.test(command)) {
-          const lines = (initialViews.get(panel)?.lines || []).slice(0, 8);
-          write(`${lines.join("\n")}\n…`);
-        } else if (verb === "pwd") {
-          write(terminalPath);
-        } else {
-          write(`command not found: ${command}`);
-        }
-        if (scroller) scroller.scrollTop = scroller.scrollHeight;
-      });
-    });
-
     editor.addEventListener("keydown", (event) => {
       if (
         event.key === "Escape" &&
@@ -738,23 +598,13 @@ export function initProjectEditor() {
     document.addEventListener("keydown", (event) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
       const key = event.key.toLowerCase();
-      if (key === "j") {
-        event.preventDefault();
-        setTerminalOpen(editor.dataset.terminalOpen !== "true");
-      } else if (key === "k") {
+      if (key === "k") {
         event.preventDefault();
         if (searchRoot?.hidden) openSearch(searchButton);
         else searchInput?.focus();
       }
     });
 
-    window.addEventListener("resize", () => {
-      requestAnimationFrame(() => buildMinimap(getActivePanel()));
-    });
-
-    if (window.matchMedia("(max-width: 1023px)").matches) setTerminalOpen(false);
     captureInitialViews();
-    buildMinimap(getActivePanel());
-    syncMinimap(getActivePanel());
   }
 }
