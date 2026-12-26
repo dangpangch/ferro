@@ -23,8 +23,21 @@ const CACHE_DIR = path.join("node_modules", ".cache", "sarasa-gothic-sc");
 const ARCHIVE_PATH = path.join(CACHE_DIR, ARCHIVE_NAME);
 const EXTRACT_DIR = path.join(CACHE_DIR, "extracted");
 
-const SOURCE_DIRS = ["i18n", "layouts", "exampleSite/content", "exampleSite/data"];
-const SOURCE_FILES = ["README.md", "README.en.md", "exampleSite/README.md", "exampleSite/hugo.yaml"];
+const SOURCE_DIRS = [
+  "i18n",
+  "layouts",
+  "exampleSite/content",
+  "exampleSite/data",
+  ".dpch/content",
+  ".dpch/data",
+];
+const SOURCE_FILES = [
+  "README.md",
+  "README.en.md",
+  "exampleSite/README.md",
+  "exampleSite/hugo.yaml",
+  ".dpch/hugo.yaml",
+];
 const EXTENSIONS = new Set([".md", ".yaml", ".yml", ".html", ".txt"]);
 // Keep common CJK punctuation and fullwidth forms available as well.
 const EXTRA_RANGES = [

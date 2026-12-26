@@ -10,14 +10,16 @@
 {{ end }}
 {{ if or $always (gt $p.TotalPages 1) }}
 {{ if $rail }}
-<nav class="flex h-12 items-stretch sm:-mx-6" aria-label="{{ i18n "pagination_aria" }}">
+<nav class="flex h-12 shrink-0 items-stretch sm:-mx-6" aria-label="{{ i18n "pagination_aria" }}"
+       data-blog-pager data-page-format="{{ i18n "page_of" }}"
+       data-prev-label="{{ i18n "pagination_prev" }}" data-next-label="{{ i18n "pagination_next" }}">
   {{ if gt $p.TotalPages 1 }}
   {{ with $p.Prev }}
-  <a href="{{ .URL }}" class="flex w-12 shrink-0 items-center justify-center border-r text-neutral-700 transition-colors hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800/70" aria-label="{{ i18n "pagination_prev" }}">
+  <a href="{{ .URL }}" class="flex w-12 shrink-0 items-center justify-center border-r text-neutral-700 transition-colors hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800/70" aria-label="{{ i18n "pagination_prev" }}" data-pager-prev>
     {{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4") }}
   </a>
   {{ else }}
-  <span class="flex w-12 shrink-0 items-center justify-center border-r text-neutral-400 dark:text-neutral-600" aria-hidden="true">
+  <span class="flex w-12 shrink-0 items-center justify-center border-r text-neutral-400 dark:text-neutral-600" aria-hidden="true" data-pager-prev>
     {{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4") }}
   </span>
   {{ end }}
@@ -25,11 +27,11 @@
   <span class="flex flex-1 items-center justify-center font-mono text-xs text-neutral-500 dark:text-neutral-400">{{ printf (i18n "page_of") $p.PageNumber $p.TotalPages }}</span>
   {{ if gt $p.TotalPages 1 }}
   {{ with $p.Next }}
-  <a href="{{ .URL }}" class="flex w-12 shrink-0 items-center justify-center border-l text-neutral-700 transition-colors hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800/70" aria-label="{{ i18n "pagination_next" }}">
+  <a href="{{ .URL }}" class="flex w-12 shrink-0 items-center justify-center border-l text-neutral-700 transition-colors hover:bg-neutral-200/70 dark:text-neutral-300 dark:hover:bg-neutral-800/70" aria-label="{{ i18n "pagination_next" }}" data-pager-next>
     {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}
   </a>
   {{ else }}
-  <span class="flex w-12 shrink-0 items-center justify-center border-l text-neutral-400 dark:text-neutral-600" aria-hidden="true">
+  <span class="flex w-12 shrink-0 items-center justify-center border-l text-neutral-400 dark:text-neutral-600" aria-hidden="true" data-pager-next>
     {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}
   </span>
   {{ end }}

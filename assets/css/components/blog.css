@@ -1,6 +1,7 @@
 /* Blog index: keep the hidden attribute effective on grid rows */
 [data-blog-post][hidden],
-[data-blog-empty][hidden] {
+[data-blog-empty][hidden],
+[data-blog-fill][hidden] {
   display: none;
 }
 
@@ -40,4 +41,25 @@
 
 [data-blog-tag-option][aria-checked="false"] [data-blog-tag-check] {
   visibility: hidden;
+}
+
+/* Fill leftover page height below the list with diagonal stripes */
+[data-blog-fill] {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--site-border) 0 1px,
+    transparent 1px 12px
+  );
+}
+
+/* Full pages: rows share leftover page height instead of a stripe band */
+[data-blog-list][data-blog-list-full] {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+[data-blog-list-full] [data-blog-post] {
+  flex: 1 1 auto;
+  align-content: center;
 }

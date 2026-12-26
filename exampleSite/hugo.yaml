@@ -90,10 +90,10 @@ outputFormats:
     notAlternative: true
 
 params:
-  author: "Example Author"
+  author: "Dangpang"
   handle: "example"
-  brand: "ferro"
-  tagline: "Hugo Theme"
+  brand: "Hello Ferro"
+  tagline: "A Hugo Theme"
   socials:
     - id: github
       label: GitHub
