@@ -1,4 +1,4 @@
 ---
 title: Projects
-description: "Example projects rendered from data/projects.yaml."
+description: "Tools and themes used to build this site."
 ---

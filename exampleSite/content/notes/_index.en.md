@@ -1,4 +1,4 @@
 ---
 title: Notes
-description: "A regular section using the generic section template."
+description: "Short notes and fragments."
 ---

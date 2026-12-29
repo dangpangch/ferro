@@ -2,20 +2,40 @@
 {{ $hidden := .hidden | default false }}
 {{ $tags := slice }}
 {{ range $post.Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end }}
-<article class="group grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 gap-y-3 py-5 sm:-mx-6 sm:px-6 md:grid-cols-[3rem_minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-x-10 md:py-6"
+<article class="group grid grid-cols-[2rem_6rem_minmax(0,1fr)] gap-x-2 gap-y-3 py-5 sm:-mx-6 sm:grid-cols-[auto_7rem_minmax(0,1fr)] sm:gap-x-3 sm:pl-4 sm:pr-12 md:grid-cols-[auto_8rem_minmax(0,1fr)] md:gap-x-4 md:py-6 lg:grid-cols-[auto_10rem_minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-x-6 lg:py-0"
          data-blog-post{{ if $hidden }} hidden{{ end }}
          data-blog-tags="{{ delimit $tags "|" }}"
-         data-blog-text="{{ lower (printf "%s %s %s %s" $post.Title ($post.Description | default "") (delimit ($post.Params.tags | default slice) " ") (delimit ($post.Params.categories | default slice) " ")) }}"
-         {{ with $post.Params.cover }}data-blog-cover="{{ partial "url-path.html" . | relURL }}"{{ end }}>
-  <span class="row-span-2 self-center font-mono text-xs text-neutral-500 md:row-span-1 dark:text-neutral-400" aria-hidden="true" data-blog-number>({{ printf "%02d" .number }})</span>
+         data-blog-text="{{ lower (printf "%s %s %s %s" $post.Title ($post.Description | default "") (delimit ($post.Params.tags | default slice) " ") (delimit ($post.Params.categories | default slice) " ")) }}">
+  <span class="row-span-2 self-center font-mono text-xs text-neutral-500 sm:pr-1 md:pr-0 lg:-mr-2 lg:row-span-1 dark:text-neutral-400" aria-hidden="true" data-blog-number>({{ printf "%02d" .number }})</span>
 
-  <h2 class="min-w-0 font-heading text-[clamp(1.5rem,2.8vw,2.6rem)] leading-[1.05] tracking-tighter">
-    <a href="{{ $post.RelPermalink }}" class="transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ $post.Title }}</a>
-  </h2>
+  {{ with $post.Params.cover }}
+  <a href="{{ $post.RelPermalink }}" class="col-start-2 row-span-2 block self-center overflow-hidden border bg-white lg:relative lg:z-[1] lg:row-span-1 lg:border-y-0 lg:min-h-[5.25rem] lg:self-stretch" tabindex="-1" aria-hidden="true">
+    <img src="{{ partial "url-path.html" . | relURL }}" alt="" width="1200" height="630" loading="lazy" decoding="async" class="aspect-[1200/630] w-full object-cover object-center lg:aspect-auto lg:h-full">
+  </a>
+  {{ else }}
+  <div class="col-start-2 row-span-2 aspect-[1200/630] self-center border bg-neutral-200/70 lg:relative lg:z-[1] lg:row-span-1 lg:border-y-0 lg:min-h-[5.25rem] lg:self-stretch dark:bg-neutral-800" aria-hidden="true"></div>
+  {{ end }}
 
-  <div class="col-start-2 min-w-0 md:col-start-3">
+  <div class="col-start-3 min-w-0">
+    <h2 class="font-heading text-[clamp(1.5rem,2.8vw,2.6rem)] leading-[1.05] tracking-tighter">
+      <a href="{{ $post.RelPermalink }}" class="transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ $post.Title }}</a>
+    </h2>
+    {{ with $post.GetTerms "tags" }}
+    <div class="mt-2 flex flex-wrap gap-1.5" aria-label="{{ i18n "tags_label" }}">
+      {{ range . }}
+      <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-[10px] leading-4 text-neutral-600 transition-colors hover:bg-neutral-200 dark:text-neutral-400 dark:hover:bg-neutral-800">#{{ .Data.Term }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+
+  <div class="col-start-3 min-w-0 lg:col-start-4">
     {{ with $post.Description }}
     <p class="line-clamp-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>
     {{ end }}
   </div>
+
+  <a href="{{ $post.RelPermalink }}" class="absolute inset-y-0 right-0 z-[2] hidden w-12 items-center justify-center text-neutral-500 transition-colors group-hover:text-blue-700 hover:bg-neutral-200/50 hover:text-blue-700 dark:text-neutral-400 dark:group-hover:text-blue-300 dark:hover:bg-neutral-800/50 dark:hover:text-blue-300 sm:flex" aria-label="{{ i18n "post_read_more" }}: {{ $post.Title }}">
+    {{ partial "icon.html" (dict "name" "chevron-right" "class" "size-4") }}
+  </a>
 </article>

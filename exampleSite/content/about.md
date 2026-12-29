@@ -1,8 +1,10 @@
 ---
 title: 关于
-description: "Ferro 示例站点说明。"
+description: "Ferro 主题与这个演示站点。"
 ---
 
-这是 Ferro Hugo 主题的示例站点。
+Ferro 是一个由 Dangpang 制作的 Hugo 个人站点主题，提供首页、博客、项目、文档和关于页面。它希望保持简单：内容用普通 Markdown 编写，排版以阅读为中心，交互只保留真正需要的部分。
 
-主题提供布局、样式、脚本与翻译；内容与数据放在这个示例站点里。
+主题支持中英文、站内搜索、深色模式和可选的 GitHub 热力图。你正在阅读的演示站由 `exampleSite/` 构建，主题文档也放在那里。
+
+Ferro 使用 Hugo 与 Tailwind CSS v4 构建，主题代码采用 MIT 许可。源码与更新记录见 [GitHub](https://github.com/dangpangch/ferro)。

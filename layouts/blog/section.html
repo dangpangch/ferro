@@ -8,7 +8,7 @@
 <main id="main-content" data-home-rail class="flex flex-1 flex-col">
   <div class="mx-auto flex w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature flex-1 flex-col" data-home-sections>
     <section class="relative min-h-[23rem] border-b py-16 text-center sm:min-h-[24.5rem] sm:py-24" data-pattern-hero>
-      <canvas data-pattern-waves data-pattern-variant="blog" aria-hidden="true"></canvas>
+      {{ partial "pattern-waves.html" "blog" }}
       <div class="relative z-[1]">
         <h1 class="font-heading text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] tracking-tighter text-balance">{{ .Title }}</h1>
         {{ with .Description }}<p class="mx-auto mt-5 max-w-[34rem] text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
@@ -68,14 +68,15 @@
     </section>
 
     <section class="flex flex-1 flex-col">
-      <div id="blog-post-list" class="border-b sm:-mx-6 sm:px-6" data-blog-list data-blog-page-size="{{ $pageSize }}" data-blog-page="{{ $paginator.PageNumber }}"{{ if $full }} data-blog-list-full{{ end }}>
-        {{ range $i, $post := $posts }}
-        {{ $onPage := and (ge $i $start) (lt $i (add $start $pageSize)) }}
-        {{ partial "blog/post-row.html" (dict "page" $post "number" (add $i 1) "hidden" (not $onPage)) }}
-        {{ end }}
-        <p class="py-16 text-center text-sm text-neutral-600 dark:text-neutral-400" data-blog-empty{{ if $posts }} hidden{{ end }}>{{ i18n "blog_filter_empty" }}</p>
+      <div class="flex flex-1 flex-col sm:-mx-6" data-blog-canvas>
+        <div id="blog-post-list" class="border-b sm:px-6" data-blog-list data-blog-page-size="{{ $pageSize }}" data-blog-page="{{ $paginator.PageNumber }}"{{ if $full }} data-blog-list-full{{ end }}>
+          {{ range $i, $post := $posts }}
+          {{ $onPage := and (ge $i $start) (lt $i (add $start $pageSize)) }}
+          {{ partial "blog/post-row.html" (dict "page" $post "number" (add $i 1) "hidden" (not $onPage)) }}
+          {{ end }}
+          <p class="py-16 text-center text-sm text-neutral-600 dark:text-neutral-400" data-blog-empty{{ if $posts }} hidden{{ end }}>{{ i18n "blog_filter_empty" }}</p>
+        </div>
       </div>
-      <div class="flex-1 sm:-mx-6" data-blog-fill aria-hidden="true"{{ if $full }} hidden{{ end }}></div>
       {{ partial "blog/pagination.html" (dict "p" .Paginator "border" false "always" true "rail" true) }}
     </section>
   </div>

@@ -1,0 +1,5 @@
+{{- $variant := . -}}
+{{- with site.Params.patternWaves -}}
+<script type="application/json" data-pattern-config>{{ . | jsonify | safeJS }}</script>
+{{- end -}}
+<canvas data-pattern-waves data-pattern-variant="{{ $variant }}" aria-hidden="true"></canvas>

@@ -11,7 +11,6 @@ export function initBlogFilter() {
   const status = root.querySelector("[data-blog-status]");
   const posts = [...list.querySelectorAll("[data-blog-post]")];
   const empty = list.querySelector("[data-blog-empty]");
-  const fill = list.parentElement.querySelector("[data-blog-fill]");
   const nav = document.querySelector("[data-blog-pager]");
   const pageSize = Number(list.dataset.blogPageSize || 0);
   const prevIcon = nav?.querySelector("[data-pager-prev]")?.innerHTML || "";
@@ -25,6 +24,35 @@ export function initBlogFilter() {
   const nextLabel = nav?.dataset.nextLabel || "";
   let tag = "";
   let page = Math.max(1, Number(list.dataset.blogPage || 1));
+  let rowHeightFrame = 0;
+
+  const toPixels = (value) => {
+    const raw = value.trim();
+    if (raw.endsWith("rem")) {
+      return parseFloat(raw) * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    }
+    return parseFloat(raw) || 0;
+  };
+
+  const syncRowHeight = () => {
+    if (!pageSize) return;
+    const style = getComputedStyle(list);
+    const gap = toPixels(style.getPropertyValue("--blog-separator-height"));
+    const border = parseFloat(style.borderBottomWidth) || 0;
+    const available =
+      list.parentElement.clientHeight -
+      border -
+      Math.max(0, pageSize - 1) * gap;
+    list.style.setProperty("--blog-page-row-height", `${Math.max(0, available / pageSize)}px`);
+  };
+
+  const scheduleRowHeightSync = () => {
+    if (rowHeightFrame) return;
+    rowHeightFrame = requestAnimationFrame(() => {
+      rowHeightFrame = 0;
+      syncRowHeight();
+    });
+  };
 
   const renderPager = (totalPages) => {
     if (!nav) return;
@@ -79,13 +107,13 @@ export function initBlogFilter() {
     if (empty) empty.hidden = found.length !== 0;
     const full = pageSize > 0 && shown.size === pageSize;
     list.toggleAttribute("data-blog-list-full", full);
-    if (fill) fill.hidden = full;
     if (status) {
       status.textContent = found.length
         ? statusTemplate.replace("%d", String(found.length))
         : emptyLabel;
     }
     renderPager(totalPages);
+    scheduleRowHeightSync();
   };
 
   const closeTagMenu = (restoreFocus = false) => {
@@ -124,5 +152,10 @@ export function initBlogFilter() {
     page += Number(control.dataset.pagerStep);
     render();
   });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(scheduleRowHeightSync).observe(list.parentElement);
+  }
+  window.addEventListener("resize", scheduleRowHeightSync, { passive: true });
+  document.fonts?.ready.then(scheduleRowHeightSync);
   selectTag("", false, false, false);
 }

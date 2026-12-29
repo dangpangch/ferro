@@ -1,7 +1,7 @@
 ---
 title: "GitHub 热力图"
 description: "让首页热力图读取 GitHub 用户贡献或仓库提交数据，并支持按年份切换。"
-weight: 7
+weight: 9
 ---
 
 # GitHub 热力图

@@ -1,7 +1,7 @@
 ---
 title: "图片"
 description: "Markdown 图片的渲染、点击放大与相关文件。"
-weight: 8
+weight: 10
 ---
 
 # 图片

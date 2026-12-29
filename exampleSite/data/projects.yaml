@@ -20,13 +20,13 @@
   tags: ["static-site", "go"]
   icon: zap
 
-- name: example-tool
-  description: "一个小型示例项目。"
-  description_en: "A small example project."
-  language: Go
+- name: tailwindcss
+  description: "工具优先的 CSS 框架，Ferro 的样式由它构建。"
+  description_en: "A utility-first CSS framework; Ferro's styles are built with it."
+  language: CSS
   group: tools
-  color: "#00ADD8"
-  url: https://example.org/example-tool
-  featured: false
-  tags: ["demo", "go"]
-  icon: package
+  color: "#38BDF8"
+  url: https://tailwindcss.com/
+  featured: true
+  tags: ["css", "design"]
+  icon: code

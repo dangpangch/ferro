@@ -1,7 +1,7 @@
 ---
 title: "About"
 description: "Design goals, technology stack, and file layout of the theme."
-weight: 4
+weight: 12
 ---
 
 # About

@@ -1,7 +1,7 @@
 ---
 title: "深色主题"
 description: "主题切换、颜色 token 与深色模式强调色的实现方式。"
-weight: 5
+weight: 7
 ---
 
 # 深色主题

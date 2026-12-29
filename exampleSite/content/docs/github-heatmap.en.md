@@ -1,7 +1,7 @@
 ---
 title: "GitHub Heatmap"
 description: "Make the home-page heatmap read GitHub user contributions or repository commits, with a year switcher."
-weight: 7
+weight: 9
 ---
 
 # GitHub Heatmap

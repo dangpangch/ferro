@@ -95,7 +95,10 @@ params:
 
 - [配置](/docs/configuration/)：站点参数、内容结构与数据文件
 - [展示](/docs/showcase/)：主题包含的页面与功能
+- [搜索](/docs/search/)：站内搜索、生成的索引与快捷键
+- [分类法](/docs/taxonomies/)：标签、分类与博客筛选
+- [静态内容](/docs/static-content/)：首页文案与 `data/` 列表数据
 - [深色主题](/docs/dark-theme/)：主题切换与颜色 token
-- [i18n](/docs/i18n/)：多语言配置与内容翻译
+- [国际化](/docs/i18n/)：多语言配置与内容翻译
 - [GitHub 热力图](/docs/github-heatmap/)：接入 GitHub 用户或仓库数据，并支持年份切换
 - [图片](/docs/images/)：Markdown 图片与点击放大

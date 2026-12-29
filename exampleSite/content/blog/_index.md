@@ -1,4 +1,4 @@
 ---
 title: 博客
-description: "示例站点的文章与笔记。"
+description: "关于 Ferro 主题的文章、指南与示例。"
 ---

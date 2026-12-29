@@ -13,7 +13,7 @@ weight: 2
 `hugo.yaml` 中常用的顶层字段：
 
 - `baseURL` 与 `title`：站点地址和名称
-- `languages`：语言、界面标签、描述与各语言菜单，详见 [i18n](/docs/i18n/)
+- `languages`：语言、界面标签、描述与各语言菜单，详见[国际化](/docs/i18n/)
 - `markup.goldmark`：Markdown 渲染与标题属性
 - `markup.highlight`：Chroma 代码高亮
 - `pagination.pagerSize`：列表每页文章数
@@ -68,6 +68,58 @@ languages:
 ## 首页热力图
 
 热力图默认根据博客文章的更新日期统计，显示从今天往前一年的滚动区间，并可在年份下拉中切换到数据中已有的年份。要改为显示 GitHub 用户贡献或某个仓库的提交数据，请按 [GitHub 热力图](/docs/github-heatmap/) 的步骤生成 `data/githubContributions.json`；检测到该文件后会自动切换数据源，没有文件时回退到文章统计。
+
+## Hero 波场背景
+
+博客与项目列表页的 hero 使用 Canvas 波场背景。参数位于 `params.patternWaves`，全局值作为默认，`blog` 与 `projects` 下的同名项覆盖各自页面。
+
+```yaml
+params:
+  patternWaves:
+    enabled: true
+    animated: true      # false 时呈静态波场
+    pattern: "dot"      # dot | square | plus | line
+    wave: "silk"        # silk | swell | ripple
+    speed: 0.18         # 0 冻结波场
+    scale: 1            # 越大，波越宽、越平缓
+    spacing: 0          # 0 使用响应式间距；否则为 CSS 像素
+    markSize: 0         # 0 使用变体默认；最大标记占间距的比例
+    depth: 1            # 波峰抬升/起伏幅度
+    contrast: 1         # 明暗对比
+    shine: 1            # 高光强度；0 关闭
+    opacity: 1
+    interactive: true
+    cursorSize: 1
+    cursorStrength: 1
+    color: ""           # 留空跟随主题
+    accent: ""          # 留空跟随主题强调色
+```
+
+- `animated`：波场动画总开关；设为 `false` 时保持静态并关闭鼠标高光
+- `pattern`：标记形状，可选 `dot`、`square`、`plus`、`line`
+- `wave`：波面形态，可选 `silk`、`swell`、`ripple`
+- `speed`：波面运动速度；`0` 仅冻结波动，鼠标高光仍可用
+- `scale`：波的空间尺度，值越大波越宽
+- `spacing`：标记间距；`0` 使用随视口变化的默认间距
+- `markSize`：最大标记与间距的比例；`0` 分别使用 blog / projects 的默认值
+- `depth`：标记沿波峰抬升的幅度
+- `contrast`、`shine`：明暗对比与高光强度
+- `opacity`：背景整体透明度
+- `interactive`：是否启用鼠标高光；`cursorSize` 与 `cursorStrength` 调整作用范围与强度
+- `color` / `accent`：覆盖标记颜色与鼠标高光颜色，留空时读取当前主题变量
+
+可以只配置 `blog` 或 `projects`，例如：
+
+```yaml
+params:
+  patternWaves:
+    speed: 0.2
+    blog:
+      pattern: "line"
+      depth: 1.2
+```
+
+背景启用 `prefers-reduced-motion: reduce` 时保持静止；离开视口时会暂停绘制。
 
 ## 开发特性
 

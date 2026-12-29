@@ -1,13 +1,95 @@
 /* Blog index: keep the hidden attribute effective on grid rows */
 [data-blog-post][hidden],
-[data-blog-empty][hidden],
-[data-blog-fill][hidden] {
+[data-blog-empty][hidden] {
   display: none;
 }
 
 /* Separator between visible posts; the last visible post has none. */
+[data-blog-list] {
+  --blog-separator-height: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  [data-blog-list] {
+    --blog-separator-height: 0.625rem;
+  }
+}
+
+[data-blog-post] {
+  position: relative;
+}
+
+[data-blog-canvas] {
+  --blog-surface: var(--color-neutral-100);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--site-border) 0 1px,
+    transparent 1px 12px
+  );
+}
+
+[data-blog-canvas]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-blue-400) 0 1px,
+    transparent 1px 12px
+  );
+  -webkit-mask-image: linear-gradient(
+    135deg,
+    transparent 0 calc(50% - 18px),
+    #000 calc(50% - 18px) calc(50% + 18px),
+    transparent calc(50% + 18px) 100%
+  );
+  mask-image: linear-gradient(
+    135deg,
+    transparent 0 calc(50% - 18px),
+    #000 calc(50% - 18px) calc(50% + 18px),
+    transparent calc(50% + 18px) 100%
+  );
+}
+
+[data-theme="dark"] [data-blog-canvas] {
+  --blog-surface: color-mix(in oklab, var(--color-neutral-900) 70%, var(--color-neutral-950));
+}
+
+[data-blog-canvas] [data-blog-post],
+[data-blog-canvas] [data-blog-empty] {
+  background-color: var(--blog-surface);
+}
+
+@media (width >= 40rem) {
+  [data-blog-canvas] [data-blog-post] {
+    background-image:
+      linear-gradient(var(--site-border), var(--site-border)),
+      linear-gradient(var(--site-border), var(--site-border));
+    background-position: left top, calc(100% - 3rem) top;
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
+  }
+}
+
 [data-blog-post]:not([hidden]):has(~ [data-blog-post]:not([hidden])) {
-  border-bottom: 1px solid var(--site-border);
+  margin-bottom: var(--blog-separator-height);
+}
+
+[data-blog-post]:not([hidden]):has(~ [data-blog-post]:not([hidden]))::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--blog-separator-height) * -1);
+  height: var(--blog-separator-height);
+  pointer-events: none;
+  border-block: 1px solid var(--site-border);
 }
 
 /* Blog hero Pattern Waves background -------------------------------------- */
@@ -25,7 +107,7 @@
   mask-image: radial-gradient(ellipse 82% 90% at 50% 50%, #000 0%, #000 52%, transparent 100%);
 }
 [data-pattern-waves][data-ready="true"] {
-  opacity: 1;
+  opacity: var(--pattern-waves-opacity, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   [data-pattern-waves] {
@@ -43,15 +125,6 @@
   visibility: hidden;
 }
 
-/* Fill leftover page height below the list with diagonal stripes */
-[data-blog-fill] {
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--site-border) 0 1px,
-    transparent 1px 12px
-  );
-}
-
 /* Full pages: rows share leftover page height instead of a stripe band */
 [data-blog-list][data-blog-list-full] {
   display: flex;
@@ -62,4 +135,15 @@
 [data-blog-list-full] [data-blog-post] {
   flex: 1 1 auto;
   align-content: center;
+}
+
+@media (min-width: 64rem) {
+  [data-blog-list-full] [data-blog-post] {
+    align-content: stretch;
+  }
+}
+
+/* Short pages: match the row height a full page would have at this viewport. */
+[data-blog-list]:not([data-blog-list-full]) [data-blog-post]:not([hidden]) {
+  min-height: var(--blog-page-row-height, 0px);
 }

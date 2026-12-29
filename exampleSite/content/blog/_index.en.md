@@ -1,4 +1,4 @@
 ---
 title: Blog
-description: "Notes and articles from the example site."
+description: "Articles, guides, and examples for the Ferro theme."
 ---

@@ -155,7 +155,7 @@
   [data-blog-list][data-filtering] [data-blog-empty] {
     opacity: 0;
     transform: translateY(4px);
-    transition-property: opacity, transform, display;
+    transition-property: opacity, transform;
     transition-duration: var(--motion-fast);
     transition-timing-function: var(--ease-out);
     transition-behavior: allow-discrete;

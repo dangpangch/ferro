@@ -1,7 +1,7 @@
 ---
 title: "关于"
 description: "本主题的设计目标、技术栈与文件结构。"
-weight: 4
+weight: 12
 ---
 
 # 关于

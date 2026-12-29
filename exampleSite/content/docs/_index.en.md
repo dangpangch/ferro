@@ -95,7 +95,10 @@ If the page has no styles, confirm that `assets/css/main.min.css` has been gener
 
 - [Configuration](/en/docs/configuration/): site params, content structure, and data files
 - [Showcase](/en/docs/showcase/): pages and interactions included in the theme
+- [Search](/en/docs/search/): site search, the generated index, and keyboard shortcuts
+- [Taxonomies](/en/docs/taxonomies/): tags, categories, and the blog filter
+- [Static Content](/en/docs/static-content/): home-page copy and `data/` lists
 - [Dark Theme](/en/docs/dark-theme/): theme switching and color tokens
-- [i18n](/en/docs/i18n/): multilingual configuration and translated content
+- [Internationalization](/en/docs/i18n/): multilingual configuration and translated content
 - [GitHub Heatmap](/en/docs/github-heatmap/): feed the home heatmap with GitHub user or repository data and switch years
 - [Images](/en/docs/images/): Markdown images and click-to-zoom

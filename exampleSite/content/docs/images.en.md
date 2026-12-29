@@ -1,7 +1,7 @@
 ---
 title: "Images"
 description: "Markdown image rendering, click-to-zoom, and related files."
-weight: 8
+weight: 10
 ---
 
 # Images

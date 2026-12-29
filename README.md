@@ -164,6 +164,7 @@ params:
 | `aboutNow` | 无 | 首页 About 的「现在」列表，可按语言配置 |
 | `heroImage` / `heroImageAlt` | 无图片 | 首页可选侧图 |
 | `heroShapesText` | `brand` 或 `site.Title` | 首页背景形状文字 |
+| `patternWaves` | 内置波场 | Blog / Projects hero 波场背景；字段与示例见[配置文档](exampleSite/content/docs/configuration.md) |
 | `socials` | `[]` | 页脚、关于列表、首页按钮引用、JSON-LD `sameAs` |
 | `heroActions` | `[]` | 首页按钮，支持 `url` 或 `social` 引用 |
 | `projectGroups` | 从 `data/projects.yaml` 推导 | 项目页分组顺序 |

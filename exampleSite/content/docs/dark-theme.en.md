@@ -1,7 +1,7 @@
 ---
 title: "Dark Theme"
 description: "Theme switching, color tokens, and the dark-mode accent."
-weight: 5
+weight: 7
 ---
 
 # Dark Theme

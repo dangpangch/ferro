@@ -1,4 +1,4 @@
 ---
 title: 项目
-description: "由 data/projects.yaml 渲染的示例项目。"
+description: "构建本站所用的工具与主题。"
 ---

@@ -13,7 +13,7 @@ Configuration is split into three layers: `hugo.yaml` holds site settings and th
 Common top-level fields in `hugo.yaml`:
 
 - `baseURL` and `title`: site address and name
-- `languages`: languages, interface labels, descriptions, and per-language menus; see [i18n](/en/docs/i18n/)
+- `languages`: languages, interface labels, descriptions, and per-language menus; see [Internationalization](/en/docs/i18n/)
 - `markup.goldmark`: Markdown rendering and heading attributes
 - `markup.highlight`: Chroma code highlighting
 - `pagination.pagerSize`: number of posts per page
@@ -68,6 +68,58 @@ languages:
 ## Home heatmap
 
 The heatmap counts post update dates by default, shows a rolling one-year window ending today, and lets you switch to other years present in the data with the year selector. To show GitHub user contributions or repository commits instead, follow [GitHub Heatmap](/en/docs/github-heatmap/) to generate `data/githubContributions.json`; the page switches to it automatically and falls back to post statistics when the file is missing.
+
+## Hero pattern waves
+
+The blog and project index heroes use a Canvas wave field. Configure it with `params.patternWaves`; shared values apply as defaults, and entries under `blog` and `projects` override the corresponding page.
+
+```yaml
+params:
+  patternWaves:
+    enabled: true
+    animated: true      # false renders a static field
+    pattern: "dot"      # dot | square | plus | line
+    wave: "silk"        # silk | swell | ripple
+    speed: 0.18         # 0 freezes the field
+    scale: 1            # larger values make broader, calmer waves
+    spacing: 0          # 0 uses the responsive spacing; otherwise CSS px
+    markSize: 0         # 0 uses the variant default; largest mark as a fraction of spacing
+    depth: 1            # crest lift / surface relief
+    contrast: 1         # light/dark spread
+    shine: 1            # highlight strength; 0 turns glints off
+    opacity: 1
+    interactive: true
+    cursorSize: 1
+    cursorStrength: 1
+    color: ""           # empty follows the theme
+    accent: ""          # empty follows the theme accent
+```
+
+- `animated`: master animation switch; `false` keeps the field static and disables the pointer highlight
+- `pattern`: mark shape, one of `dot`, `square`, `plus`, `line`
+- `wave`: surface shape, one of `silk`, `swell`, `ripple`
+- `speed`: surface motion speed; `0` only freezes the waves while pointer highlights still work
+- `scale`: spatial wave size; larger values broaden the waves
+- `spacing`: mark spacing; `0` uses the viewport-responsive default
+- `markSize`: largest mark as a fraction of spacing; `0` uses the blog / projects default
+- `depth`: how far marks lift along the crests
+- `contrast`, `shine`: light/dark spread and highlight strength
+- `opacity`: overall background opacity
+- `interactive`: enables the pointer highlight; `cursorSize` and `cursorStrength` adjust its reach and intensity
+- `color` / `accent`: override the mark colour and pointer highlight; empty values read the current theme
+
+You can configure only one page, for example:
+
+```yaml
+params:
+  patternWaves:
+    speed: 0.2
+    blog:
+      pattern: "line"
+      depth: 1.2
+```
+
+The field stays still under `prefers-reduced-motion: reduce` and pauses drawing while off screen.
 
 ## Feature flags
 

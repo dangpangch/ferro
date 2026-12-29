@@ -1,5 +1,5 @@
 baseURL: "https://dangpangch.github.io/ferro/"
-title: "Ferro Example"
+title: "Ferro"
 
 defaultContentLanguage: zh
 defaultContentLanguageInSubdir: false
@@ -10,9 +10,14 @@ languages:
     locale: "zh-cn"
     weight: 1
     params:
-      description: "Ferro Hugo 主题的演示站点。"
-      heroIntro: "这个示例站点展示 Ferro 主题的博客、项目、文档和关于页面。"
-      aboutBlurb: "Ferro 是一个支持中英文、站内搜索和深色模式的 Hugo 个人站点主题。"
+      description: "Ferro 是一个支持中英文、站内搜索和深色模式的 Hugo 个人站点主题。"
+      tagline: "面向个人站点的 Hugo 主题"
+      heroIntro: "一个可配置、可定制、以阅读为中心的 Hugo 主题，适合写作者与读者。"
+      aboutBlurb: "Ferro 提供首页、博客、项目、文档与关于页面，并支持中英文、站内搜索和深色模式。"
+      aboutNote: "主题使用 Hugo 与 Tailwind CSS v4，字体与脚本都随站点提供，不依赖外部 CDN。"
+      aboutNow:
+        - "维护 Ferro 主题"
+        - "写关于 Hugo 与 Go 的笔记"
     menus:
       main:
         - name: 博客
@@ -37,9 +42,14 @@ languages:
         - rss
         - search
     params:
-      description: "Demo site for the Ferro Hugo theme."
-      heroIntro: "This example site shows the Ferro theme's blog, projects, docs, and about pages."
-      aboutBlurb: "Ferro is a personal site theme for Hugo with bilingual content, search, and dark mode."
+      description: "Ferro is a personal-site theme for Hugo with bilingual content, search, and dark mode."
+      tagline: "A Hugo Theme for Personal Sites"
+      heroIntro: "A configurable, customizable Hugo theme built for writers and readers."
+      aboutBlurb: "Ferro includes a home page, blog, projects, documentation, and an about page, with bilingual content, site search, and dark mode."
+      aboutNote: "Built with Hugo and Tailwind CSS v4, with fonts and scripts served from the site rather than external CDNs."
+      aboutNow:
+        - "Maintaining the Ferro theme"
+        - "Writing notes about Hugo and Go"
     menus:
       main:
         - name: Blog
@@ -91,9 +101,13 @@ outputFormats:
 
 params:
   author: "Dangpang"
-  handle: "example"
-  brand: "Hello Ferro"
-  tagline: "A Hugo Theme"
+  handle: "dangpangch"
+  brand: "Ferro"
+  knowsAbout:
+    - Hugo
+    - Go
+    - Tailwind CSS
+    - Web
   socials:
     - id: github
       label: GitHub
@@ -108,6 +122,32 @@ params:
     - tools
   # Lucide icon used by project cards when a project does not set `icon`.
   projectDefaultIcon: "code"
+
+  # Hero wave background for the blog and projects pages.
+  patternWaves:
+    enabled: true
+    animated: true        # false = static field
+    pattern: "dot"        # dot | square | plus | line
+    wave: "silk"          # silk | swell | ripple
+    speed: 0              # 0 freezes the waves; pointer highlight still works
+    scale: 1              # larger values make broader, calmer waves
+    spacing: 0            # 0 = responsive; or a CSS pixel value
+    markSize: 0           # 0 = variant default; largest mark as a fraction of spacing
+    depth: 1
+    contrast: 1
+    shine: 1
+    opacity: 1
+    interactive: true
+    cursorSize: 1
+    cursorStrength: 1
+    color: ""             # empty = theme color
+    accent: ""            # empty = theme accent
+    blog:
+      depth: 1.05
+      markSize: 0.6
+      spacing: 9.5
+    projects:
+      depth: 0.9
 
 # Import the theme from the repository root for local development and CI.
 module:
