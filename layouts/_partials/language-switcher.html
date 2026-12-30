@@ -1,3 +1,4 @@
+{{- if gt (len hugo.Sites) 1 -}}
 {{ $page := .page }}
 {{ $menuID := .id }}
 {{ $currentLang := site.Language.Lang }}
@@ -31,3 +32,4 @@
     {{ end }}
   </div>
 </div>
+{{- end -}}

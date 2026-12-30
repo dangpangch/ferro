@@ -78,11 +78,8 @@ languages:
     label: English
     locale: en-us
     weight: 2
-    outputs:
-      home:
-        - html
-        - rss
-        - search
+
+enableRobotsTXT: true
 
 markup:
   goldmark:
@@ -103,20 +100,6 @@ pagination:
 taxonomies:
   tag: tags
   category: categories
-
-outputs:
-  home:
-    - html
-    - rss
-    - robots
-    - search
-
-outputFormats:
-  search:
-    mediaType: application/json
-    baseName: search
-    isPlainText: true
-    notAlternative: true
 
 params:
   author: "Your Name"
@@ -143,7 +126,7 @@ params:
     - social: github
 ```
 
-顶部导航由各语言下的 `menus.main` 配置，每项包含 `name`、`url`、`weight`。搜索索引依赖 `outputs.home` 中的 `search` 与 `outputFormats.search`，不要省略。`/robots.txt` 是站点根路径文件，只需由默认语言生成；其他语言可在 `languages.<lang>.outputs.home` 中排除 `robots`。
+顶部导航由各语言下的 `menus.main` 配置，每项包含 `name`、`url`、`weight`。搜索索引由主题自动生成，不需要配置 `outputs` 或 `outputFormats`；站点若保留旧的 `search` 输出格式配置，搜索会沿用其索引地址。`/robots.txt` 由 `enableRobotsTXT: true` 生成（主题提供模板）；Hugo 的主题配置只能提供 `params`、`menu`、`outputFormats` 与 `mediaTypes`，所以 `enableRobotsTXT`、`markup`、`pagination` 等仍需写在站点配置中。
 
 ## 参数
 
@@ -220,10 +203,12 @@ chapters:
 
 关于页 front matter 设置 `source: true` 时，会显示站点仓库的代码浏览器。它依赖构建脚本生成的两个文件：
 
-- `data/siteSource.json`：分支、文件数与目录树
+- `data/siteSource.json`：分支、文件数、README 文本与目录树
 - `assets/site-code.json`：文件内容与语言标记
 
 仓库的 `scripts/build-site-source.mjs` 是一份可复制的示例脚本；把它放到站点根目录并在 `dev` / `build` 前运行即可刷新这两个文件。不需要该功能时不要设置 `source: true`，也不需要这两个文件。
+
+本仓库的示例站点已在关于页启用源码浏览器，快照来自仓库根目录，由 `scripts/build-example-source.mjs` 生成，并会在 `npm run dev` / `npm run build:example` 前自动运行。生成的两个文件不纳入版本控制。
 
 ## 内容约定
 
@@ -294,6 +279,7 @@ npm run build
 
 - `npm run dev:css`：只监听 CSS
 - `npm run build:example`：构建 `exampleSite/`（输出到 `exampleSite/public`）
+- `npm run build:source`：刷新示例站点关于页使用的仓库源码快照
 - `npm run build:zira-fonts`：重新生成 Zira 拉丁字体子集
 - `npm run build:cjk-fonts`：重新生成 Sarasa Gothic SC 中文子集
 

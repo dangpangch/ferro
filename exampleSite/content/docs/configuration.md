@@ -17,7 +17,10 @@ weight: 2
 - `markup.goldmark`：Markdown 渲染与标题属性
 - `markup.highlight`：Chroma 代码高亮
 - `pagination.pagerSize`：列表每页文章数
-- `taxonomies` 与 `outputs`：分类法和输出格式
+- `taxonomies`：分类法
+- `enableRobotsTXT`：生成 `/robots.txt`，模板由主题提供
+
+搜索索引由主题自动生成，不需要配置 `outputs` 与 `outputFormats`；较早的 `search` 输出格式配置仍受支持，见[搜索](/docs/search/)。
 
 顶部导航由 `menus.main` 控制，可以按语言分别配置。页脚链接不使用 `menus.footer`，而是读取 `params.socials`，因此只需要维护一份链接数据。
 
@@ -249,7 +252,9 @@ chapters:
 
 关于页的源码浏览器由站点的 `scripts/build-site-source.mjs`（主题仓库 `scripts/` 中提供了示例脚本）生成两个本地文件：
 
-- `data/siteSource.json`：当前分支、文件数量和目录树
+- `data/siteSource.json`：当前分支、文件数量、README 文本和目录树
 - `assets/site-code.json`：文件内容与语言标记
 
 在站点的 `dev` / `build` 流程中运行该脚本即可在启动前刷新快照。如果不需要这个功能，可以不复制源码浏览器模板与脚本，或移除关于页 front matter 中的 `source: true`。
+
+本示例站点的关于页源码浏览器由仓库根目录的 `scripts/build-example-source.mjs` 生成仓库快照，并在 `npm run dev` / `npm run build:example` 前自动运行。

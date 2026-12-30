@@ -1,0 +1,3 @@
+{{- $json := partialCached "search-index.json.html" . site.Language.Lang -}}
+{{- $target := printf "search-%s.json" (urlize site.Language.Lang) -}}
+{{- return (resources.FromString $target $json).RelPermalink -}}

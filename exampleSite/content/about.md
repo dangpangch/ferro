@@ -1,6 +1,7 @@
 ---
 title: 关于
 description: "Ferro 主题与这个演示站点。"
+source: true
 ---
 
 Ferro 是一个由 Dangpang 制作的 Hugo 个人站点主题，提供首页、博客、项目、文档和关于页面。它希望保持简单：内容用普通 Markdown 编写，排版以阅读为中心，交互只保留真正需要的部分。

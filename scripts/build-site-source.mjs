@@ -133,11 +133,15 @@ try {
 } catch {}
 
 const filecount = Object.keys(files).length;
+let readme = "";
+try {
+  readme = (await fs.readFile("README.md", "utf8")).replace(/\r\n/g, "\n");
+} catch {}
 await fs.mkdir("data", { recursive: true });
 await fs.mkdir("assets", { recursive: true });
 await fs.writeFile(
   "data/siteSource.json",
-  `${JSON.stringify({ branch, filecount, tree }, null, 2)}\n`,
+  `${JSON.stringify({ branch, filecount, readme, tree }, null, 2)}\n`,
 );
 await fs.writeFile("assets/site-code.json", `${JSON.stringify({ files })}\n`);
 for (const warning of warnings) console.warn(warning);

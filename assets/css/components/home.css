@@ -3,10 +3,27 @@
 @media (width >= 40rem) {
   main[data-home-rail] {
     --rail: calc(max(var(--spacing-page-gutter), (100% - var(--container-feature)) / 2) - 1.5rem);
-    background-image: linear-gradient(var(--site-border), var(--site-border)), linear-gradient(var(--site-border), var(--site-border));
-    background-position: left var(--rail) top, right var(--rail) top;
-    background-repeat: no-repeat;
-    background-size: 1px 100%;
+    position: relative;
+  }
+
+  main[data-home-rail]::before,
+  main[data-home-rail]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 1px;
+    background-color: var(--site-border);
+    pointer-events: none;
+  }
+
+  main[data-home-rail]::before {
+    left: var(--rail);
+  }
+
+  main[data-home-rail]::after {
+    right: var(--rail);
   }
 
   /* Let section dividers span from rail to rail, not just the inner column. */

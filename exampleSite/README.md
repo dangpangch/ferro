@@ -16,6 +16,9 @@ The local `go.mod` replaces `github.com/dangpangch/ferro` with `..`, so Hugo res
 from this repository. The site imports the theme with a plain module import; the theme repository
 root contains only the theme and does not leak demo content.
 
+`npm run dev` and `npm run build:example` also refresh the repository snapshot used by the About
+page source browser (`data/siteSource.json` and `assets/site-code.json`, both ignored by git).
+
 ## Use it in your own site
 
 Copy this directory as a starting point, then replace the `replace` directive with a real module

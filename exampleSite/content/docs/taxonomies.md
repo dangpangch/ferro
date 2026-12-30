@@ -43,4 +43,4 @@ taxonomies:
   topic: topics
 ```
 
-Hugo 会为新分类法生成词条页面，但主题模板只在文章页渲染 `tags` 与 `categories`，博客筛选也只读取 `tags`。如果要让新分类法出现在界面中，需要修改 `layouts/blog/page.html` 或相应的 partial，并通过 `.GetTerms` 渲染；同时检查 `layouts/home.search.json` 是否要把该字段加入搜索索引。
+Hugo 会为新分类法生成词条页面，但主题模板只在文章页渲染 `tags` 与 `categories`，博客筛选也只读取 `tags`。如果要让新分类法出现在界面中，需要修改 `layouts/blog/page.html` 或相应的 partial，并通过 `.GetTerms` 渲染；同时检查 `layouts/_partials/search-index.json.html` 是否要把该字段加入搜索索引。
