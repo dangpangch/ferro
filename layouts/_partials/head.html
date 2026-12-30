@@ -32,7 +32,7 @@
 {{- end }}
 <link rel="preload" href="{{ "fonts/zira/ZiraSerif-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ "fonts/zira/ZiraSans-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{- if eq site.Language.Lang "zh" }}
+{{- if or (strings.HasPrefix (lower site.Language.Lang) "zh") (strings.HasPrefix (lower site.Language.Locale) "zh") }}
 <link rel="preload" href="{{ "fonts/sarasagothic/SarasaGothicSC-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- end }}
 {{- $paginated := false -}}
@@ -46,7 +46,10 @@
 {{- $pageTitle := .Title -}}
 {{- if strings.HasSuffix .RelPermalink "404.html" }}{{ $pageTitle = i18n "not_found_page_title" }}{{ end -}}
 {{- if and $paginator (gt $paginator.PageNumber 1) }}{{ $pageTitle = printf "%s (%d)" $pageTitle $paginator.PageNumber }}{{ end -}}
-{{- $homeTitle := printf (i18n "home_title") $siteAuthor $brand -}}
+{{- $homeTitle := $siteAuthor -}}
+{{- if ne $siteAuthor $brand -}}
+  {{- $homeTitle = printf (i18n "home_title") $siteAuthor $brand -}}
+{{- end -}}
 {{- $title := cond .IsHome $homeTitle (printf "%s — %s" $pageTitle site.Title) -}}
 {{- $description := .Description | default site.Params.description -}}
 {{- $ogLocale := site.Language.Locale | default "en" -}}

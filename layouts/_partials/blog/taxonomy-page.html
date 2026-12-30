@@ -10,7 +10,9 @@
     </header>
     {{ partial "blog/post-list.html" (dict "pages" .Paginator.Pages) }}
     {{ partial "blog/pagination.html" .Paginator }}
-    <p class="mt-8 text-sm"><a href="{{ "blog/" | relLangURL }}" class="text-link">← {{ i18n "all_posts" }}</a></p>
+    {{- with site.GetPage "/blog" }}
+    <p class="mt-8 text-sm"><a href="{{ .RelPermalink }}" class="text-link">← {{ i18n "all_posts" }}</a></p>
+    {{- end }}
     {{ else }}
     {{ $isCategory := eq .Data.Plural "categories" }}
     {{ $pluralLabel := cond $isCategory (i18n "taxonomy_category_plural") (i18n "taxonomy_tag_plural") }}
@@ -28,7 +30,9 @@
       </li>
       {{ end }}
     </ul>
-    <p class="mt-8 text-sm"><a href="{{ "blog/" | relLangURL }}" class="text-link">← {{ i18n "all_posts" }}</a></p>
+    {{- with site.GetPage "/blog" }}
+    <p class="mt-8 text-sm"><a href="{{ .RelPermalink }}" class="text-link">← {{ i18n "all_posts" }}</a></p>
+    {{- end }}
     {{ end }}
   </div>
 </main>

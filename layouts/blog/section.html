@@ -18,8 +18,12 @@
         </div>
         {{ end }}
         <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
-          <a href="{{ "tags/" | relLangURL }}" class="text-link">{{ i18n "all_tags" }}</a>
-          <a href="{{ "blog/index.xml" | relLangURL }}" class="text-link">RSS</a>
+          {{- with site.GetPage "/tags" }}
+          <a href="{{ .RelPermalink }}" class="text-link">{{ i18n "all_tags" }}</a>
+          {{- end }}
+          {{- with .OutputFormats.Get "rss" }}
+          <a href="{{ .RelPermalink }}" class="text-link">{{ i18n "rss" }}</a>
+          {{- end }}
         </div>
       </div>
     </section>

@@ -47,7 +47,9 @@
           {{ end }}
           {{ partial "search-button.html" (dict "variant" "menu") }}
         </nav>
+        {{- if gt (len hugo.Sites) 1 }}
         <div class="border-t p-4 pt-3">{{ partial "language-switcher.html" (dict "page" . "id" "lang-menu-mobile") }}</div>
+        {{- end }}
       </div>
     </details>
   </div>

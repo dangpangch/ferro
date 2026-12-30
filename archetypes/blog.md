@@ -4,6 +4,6 @@ date: {{ .Date }}
 draft: true
 description: ""
 tags: []
-categories: ["笔记"]
-author: "{{ .Site.Params.author }}"
+categories: []
+author: "{{ .Site.Params.author | default "" }}"
 ---

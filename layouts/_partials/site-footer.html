@@ -18,7 +18,11 @@
             {{ $label }}{{ if $external }}{{ partial "external-icon.html" . }}{{ end }}
           </a>
         {{ end }}
-        <a href="{{ "blog/index.xml" | relLangURL }}" class="text-link">RSS</a>
+        {{- with site.GetPage "/blog" }}
+        {{- with .OutputFormats.Get "rss" }}
+        <a href="{{ .RelPermalink }}" class="text-link">{{ i18n "rss" }}</a>
+        {{- end }}
+        {{- end }}
       </nav>
       {{ partial "theme-switcher.html" . }}
     </div>
