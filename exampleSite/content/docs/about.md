@@ -49,6 +49,6 @@ exampleSite/      完整 Demo 站点：内容、数据、配置与主题文档
 
 ## 源码与参考
 
-主题通过根目录的 `go.mod` 提供 Hugo Module 安装方式，也可以直接复制所需目录到自己的项目；`exampleSite/` 是完整参考实现。主题支持在关于页嵌入只读源码浏览器，需要在页 front matter 设置 `source: true` 并生成快照；示例站点没有默认启用。
+主题通过根目录的 `go.mod` 提供 Hugo Module 安装方式，也可以直接复制所需目录到自己的项目；`exampleSite/` 是完整参考实现。主题支持在关于页嵌入只读源码浏览器，需要在页 front matter 设置 `source: true` 并生成快照；本示例站点已在关于页启用，快照由 `scripts/build-example-source.mjs` 从仓库根目录生成。
 
 第三方字体与库仍遵循各自项目的许可。

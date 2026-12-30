@@ -5,6 +5,17 @@
     --site-border: var(--color-neutral-300);
   }
 
+  /* Keep the page width stable when the vertical scrollbar appears or disappears. */
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  @supports not (scrollbar-gutter: stable) {
+    html {
+      overflow-y: scroll;
+    }
+  }
+
   [data-theme="dark"] {
     color-scheme: dark;
     --site-border: var(--color-neutral-800);

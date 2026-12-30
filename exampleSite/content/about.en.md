@@ -1,6 +1,7 @@
 ---
 title: About
 description: "The Ferro theme and this demo site."
+source: true
 ---
 
 Ferro is a personal-site theme for Hugo by Dangpang. It provides a home page, blog, projects, documentation, and an about page. It tries to stay simple: content is plain Markdown, typography is built for reading, and interactions are limited to the ones that earn their place.

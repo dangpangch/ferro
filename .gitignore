@@ -18,3 +18,5 @@ docs/issues/
 AGENTS.md
 skills-lock.json
 jsconfig.json
+exampleSite/assets/site-code.json
+exampleSite/data/siteSource.json

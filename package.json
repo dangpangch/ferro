@@ -4,10 +4,11 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "node scripts/build-icons.mjs && concurrently -k -n css,hugo \"npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --watch --minify\" \"hugo server --source exampleSite --port 1317 --baseURL http://localhost:1317/ --renderToMemory\"",
+    "dev": "node scripts/build-icons.mjs && node scripts/build-example-source.mjs && concurrently -k -n css,hugo \"npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --watch --minify\" \"hugo server --source exampleSite --port 1317 --baseURL http://localhost:1317/ --renderToMemory\"",
     "dev:css": "npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --watch --minify",
     "build": "npm run build:example",
-    "build:example": "node scripts/build-icons.mjs && npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify && hugo --source exampleSite --minify",
+    "build:example": "node scripts/build-icons.mjs && node scripts/build-example-source.mjs && npx @tailwindcss/cli -i assets/css/main.css -o assets/css/main.min.css --minify && hugo --source exampleSite --minify",
+    "build:source": "node scripts/build-example-source.mjs",
     "build:icons": "node scripts/build-icons.mjs",
     "build:cjk-fonts": "node scripts/build-cjk-fonts.mjs",
     "build:zira-fonts": "node scripts/build-zira-fonts.mjs"

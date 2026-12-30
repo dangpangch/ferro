@@ -22,12 +22,12 @@
             {{ with $categories }}
             <span class="font-mono text-neutral-500 dark:text-neutral-400">{{ i18n "taxonomy_category" }}</span>
             {{ range . }}
-            <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 hover:bg-neutral-200 dark:text-neutral-400 dark:hover:bg-neutral-800">{{ .Data.Term }}</a>
+            <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 hover:bg-neutral-200 dark:border-neutral-600 dark:text-neutral-400 dark:hover:bg-neutral-800">{{ .Data.Term }}</a>
             {{ end }}
             {{ end }}
             {{ with $tags }}
             {{ range . }}
-            <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 hover:bg-neutral-200 dark:text-neutral-400 dark:hover:bg-neutral-800">#{{ .Data.Term }}</a>
+            <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 hover:bg-neutral-200 dark:border-neutral-600 dark:text-neutral-400 dark:hover:bg-neutral-800">#{{ .Data.Term }}</a>
             {{ end }}
             {{ end }}
           </div>

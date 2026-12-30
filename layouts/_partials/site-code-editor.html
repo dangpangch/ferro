@@ -3,14 +3,16 @@
 {{- $tree := $site.tree -}}
 {{- $filesJSON := resources.Get "site-code.json" | fingerprint -}}
 {{- $hljs := resources.Get "vendor/highlight.min.js" | fingerprint -}}
-{{- $readmeText := "" -}}
-{{- with (os.ReadFile "README.md") -}}{{- $readmeText = . -}}{{- else -}}{{- $readmeText = printf "# %s\n" site.Title -}}{{- end -}}
+{{- $readmeText := $site.readme | default "" -}}
+{{- if not $readmeText -}}
+  {{- with (os.ReadFile "README.md") -}}{{- $readmeText = . -}}{{- else -}}{{- $readmeText = printf "# %s\n" site.Title -}}{{- end -}}
+{{- end -}}
 {{- $highlighted := transform.Highlight $readmeText "markdown" "lineNos=false,noClasses=false" -}}
 {{- $codeLines := split (strings.TrimSuffix "\n" $readmeText) "\n" -}}
 {{- $numberList := slice -}}
 {{- range $lineIndex, $_ := $codeLines -}}{{- $numberList = $numberList | append (printf "%d" (add $lineIndex 1)) -}}{{- end -}}
 {{- $projectName := site.Params.brand | default site.Title -}}
-<div class="project-editor-frame mt-6 rounded-lg bg-black p-2 shadow-lg ring-1 ring-black">
+<div class="acrylic-frame project-editor-frame mt-6 rounded-lg p-2">
   <div class="project-editor relative flex h-[640px] flex-col overflow-hidden rounded bg-black text-white ring-1 ring-white/10 sm:h-[700px] lg:h-[720px]"
        data-project-editor
        data-theme="dark"

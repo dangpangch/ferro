@@ -69,10 +69,8 @@
 
 @media (width >= 40rem) {
   [data-blog-canvas] [data-blog-post] {
-    background-image:
-      linear-gradient(var(--site-border), var(--site-border)),
-      linear-gradient(var(--site-border), var(--site-border));
-    background-position: left top, calc(100% - 3rem) top;
+    background-image: linear-gradient(var(--site-border), var(--site-border));
+    background-position: calc(100% - 3rem) top;
     background-repeat: no-repeat;
     background-size: 1px 100%;
   }

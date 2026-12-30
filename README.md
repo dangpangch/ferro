@@ -203,10 +203,12 @@ chapters:
 
 关于页 front matter 设置 `source: true` 时，会显示站点仓库的代码浏览器。它依赖构建脚本生成的两个文件：
 
-- `data/siteSource.json`：分支、文件数与目录树
+- `data/siteSource.json`：分支、文件数、README 文本与目录树
 - `assets/site-code.json`：文件内容与语言标记
 
 仓库的 `scripts/build-site-source.mjs` 是一份可复制的示例脚本；把它放到站点根目录并在 `dev` / `build` 前运行即可刷新这两个文件。不需要该功能时不要设置 `source: true`，也不需要这两个文件。
+
+本仓库的示例站点已在关于页启用源码浏览器，快照来自仓库根目录，由 `scripts/build-example-source.mjs` 生成，并会在 `npm run dev` / `npm run build:example` 前自动运行。生成的两个文件不纳入版本控制。
 
 ## 内容约定
 
@@ -277,6 +279,7 @@ npm run build
 
 - `npm run dev:css`：只监听 CSS
 - `npm run build:example`：构建 `exampleSite/`（输出到 `exampleSite/public`）
+- `npm run build:source`：刷新示例站点关于页使用的仓库源码快照
 - `npm run build:zira-fonts`：重新生成 Zira 拉丁字体子集
 - `npm run build:cjk-fonts`：重新生成 Sarasa Gothic SC 中文子集
 
