@@ -84,7 +84,7 @@ taxonomies:
 params:
   author: "Dangpang"
   handle: "dangpangch"
-  brand: "Ferro"
+  brand: "HELLO FERRO"
   knowsAbout:
     - Hugo
     - Go
@@ -108,13 +108,13 @@ params:
   # Hero wave background for the blog and projects pages.
   patternWaves:
     enabled: true
-    animated: true        # false = static field
-    pattern: "dot"        # dot | square | plus | line
-    wave: "silk"          # silk | swell | ripple
-    speed: 0              # 0 freezes the waves; pointer highlight still works
-    scale: 1              # larger values make broader, calmer waves
-    spacing: 0            # 0 = responsive; or a CSS pixel value
-    markSize: 0           # 0 = variant default; largest mark as a fraction of spacing
+    animated: true # false = static field
+    pattern: "dot" # dot | square | plus | line
+    wave: "silk" # silk | swell | ripple
+    speed: 0 # 0 freezes the waves; pointer highlight still works
+    scale: 1 # larger values make broader, calmer waves
+    spacing: 0 # 0 = responsive; or a CSS pixel value
+    markSize: 0 # 0 = variant default; largest mark as a fraction of spacing
     depth: 1
     contrast: 1
     shine: 1
@@ -122,8 +122,8 @@ params:
     interactive: true
     cursorSize: 1
     cursorStrength: 1
-    color: ""             # empty = theme color
-    accent: ""            # empty = theme accent
+    color: "" # empty = theme color
+    accent: "" # empty = theme accent
     blog:
       depth: 1.05
       markSize: 0.6
