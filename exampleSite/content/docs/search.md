@@ -1,16 +1,18 @@
 ---
 title: "搜索"
-description: "站内搜索的索引、界面与配置。"
+description: "站内搜索的索引生成、界面与使用方式。"
 weight: 4
 ---
 
 # 搜索
 
-主题内置站内搜索，不需要外部服务。构建时 Hugo 会生成 JSON 索引，浏览器在第一次打开搜索框时读取当前语言的索引。
+主题内置站内搜索，不需要外部服务。构建时 Hugo 会生成 JSON 索引，搜索框第一次打开时，浏览器读取当前语言的索引。
 
-## 启用
+## 索引生成
 
-搜索依赖首页输出和自定义输出格式，示例配置如下：
+搜索不需要任何站点配置。主题在构建时为每个语言生成一份索引资源，文件名是 `search-<lang>.json`（例如 `search-zh.json`、`search-en.json`），地址由 `layouts/_partials/search-index-url.html` 通过 `resources.FromString` 发布。索引数据来自 `layouts/_partials/search-index.json.html`。
+
+如果站点保留较早的 `search` 自定义输出格式配置，搜索会优先使用该输出格式的地址：
 
 ```yaml
 outputs:
@@ -27,7 +29,9 @@ outputFormats:
     notAlternative: true
 ```
 
-默认语言使用根级的 `outputs`；如果某个语言单独定义了 `outputs.home`，也要把 `search` 包含进去。索引由 `layouts/home.search.json` 生成，文件名由 `baseName` 决定，示例中是 `search.json`，每个语言各有一份。
+这时索引由 `layouts/home.search.json` 输出，文件名由 `baseName` 决定（示例中是 `search.json`），每个语言各有一份。某个语言单独定义了 `outputs.home` 时，需要把 `search` 包含进去。两种方式使用同一份索引数据和模板。
+
+索引文件由构建生成，不需要提交到仓库；搜索框通过搜索对话框上的 `data-search-index` 属性获取当前语言的索引地址。
 
 ## 索引内容
 

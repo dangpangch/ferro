@@ -17,7 +17,10 @@ weight: 2
 - `markup.goldmark`：Markdown 渲染与标题属性
 - `markup.highlight`：Chroma 代码高亮
 - `pagination.pagerSize`：列表每页文章数
-- `taxonomies` 与 `outputs`：分类法和输出格式
+- `taxonomies`：分类法
+- `enableRobotsTXT`：生成 `/robots.txt`，模板由主题提供
+
+搜索索引由主题自动生成，不需要配置 `outputs` 与 `outputFormats`；较早的 `search` 输出格式配置仍受支持，见[搜索](/docs/search/)。
 
 顶部导航由 `menus.main` 控制，可以按语言分别配置。页脚链接不使用 `menus.footer`，而是读取 `params.socials`，因此只需要维护一份链接数据。
 

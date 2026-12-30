@@ -78,11 +78,8 @@ languages:
     label: English
     locale: en-us
     weight: 2
-    outputs:
-      home:
-        - html
-        - rss
-        - search
+
+enableRobotsTXT: true
 
 markup:
   goldmark:
@@ -103,20 +100,6 @@ pagination:
 taxonomies:
   tag: tags
   category: categories
-
-outputs:
-  home:
-    - html
-    - rss
-    - robots
-    - search
-
-outputFormats:
-  search:
-    mediaType: application/json
-    baseName: search
-    isPlainText: true
-    notAlternative: true
 
 params:
   author: "Your Name"
@@ -143,7 +126,7 @@ params:
     - social: github
 ```
 
-Top navigation is configured under `menus.main` for each language, with `name`, `url`, and `weight` for each entry. The search index depends on the `search` entry in `outputs.home` and on `outputFormats.search`; do not omit them. `/robots.txt` is a site-root file, so only the default language needs to generate it; other languages can omit `robots` from `languages.<lang>.outputs.home`.
+Top navigation is configured under `menus.main` for each language, with `name`, `url`, and `weight` for each entry. The theme generates the search index automatically; no `outputs` or `outputFormats` configuration is required. Sites that keep the earlier `search` output format still use its index address. `/robots.txt` is generated when `enableRobotsTXT: true` is set (the theme provides the template). Because Hugo limits theme configuration to `params`, `menu`, `mediaTypes`, and `outputFormats`, settings such as `enableRobotsTXT`, `markup`, and `pagination` still belong in the site configuration.
 
 ## Parameters
 

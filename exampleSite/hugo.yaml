@@ -1,5 +1,6 @@
 baseURL: "https://dangpangch.github.io/ferro/"
 title: "Ferro"
+enableRobotsTXT: true
 
 defaultContentLanguage: zh
 defaultContentLanguageInSubdir: false
@@ -36,11 +37,6 @@ languages:
     label: "English"
     locale: "en-us"
     weight: 2
-    outputs:
-      home:
-        - html
-        - rss
-        - search
     params:
       description: "Ferro is a personal-site theme for Hugo with bilingual content, search, and dark mode."
       tagline: "A Hugo Theme for Personal Sites"
@@ -84,20 +80,6 @@ pagination:
 taxonomies:
   tag: tags
   category: categories
-
-outputs:
-  home:
-    - html
-    - rss
-    - robots
-    - search
-
-outputFormats:
-  search:
-    mediaType: application/json
-    baseName: search
-    isPlainText: true
-    notAlternative: true
 
 params:
   author: "Dangpang"

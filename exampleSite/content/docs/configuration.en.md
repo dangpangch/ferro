@@ -17,7 +17,10 @@ Common top-level fields in `hugo.yaml`:
 - `markup.goldmark`: Markdown rendering and heading attributes
 - `markup.highlight`: Chroma code highlighting
 - `pagination.pagerSize`: number of posts per page
-- `taxonomies` and `outputs`: taxonomies and output formats
+- `taxonomies`: taxonomies
+- `enableRobotsTXT`: generates `/robots.txt`; the theme provides the template
+
+The theme generates the search index automatically; no `outputs` or `outputFormats` configuration is needed. The earlier `search` output format is still supported; see [Search](/en/docs/search/).
 
 The top navigation is controlled by `menus.main` and can be configured per language. Footer links are not configured through `menus.footer`; they are generated from `params.socials`, so there is only one link list to maintain.
 
