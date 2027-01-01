@@ -1,6 +1,8 @@
 // Original 2D-canvas halftone wave field. The visual language is inspired by
 // "Pattern Waves", but this implementation and its wave math are local to Ferro.
 
+import { readThemeCanvasColors } from "./canvas-colors.js";
+
 const TAU = Math.PI * 2;
 const TONE_LEVELS = 6;
 const PATTERNS = ["dot", "square", "plus", "line"];
@@ -202,18 +204,10 @@ export function initPatternWaves() {
   };
 
   const readColors = () => {
-    const styles = getComputedStyle(document.documentElement);
-    const dark = document.documentElement.dataset.theme === "dark";
-    const baseColor = styles
-      .getPropertyValue(dark ? "--color-neutral-500" : "--color-neutral-400")
-      .trim();
-    const emphasisColor = styles
-      .getPropertyValue(dark ? "--color-neutral-100" : "--color-neutral-900")
-      .trim();
-    const accentColor = styles.getPropertyValue("--color-blue-500").trim();
-    colors.base = config.color || baseColor || colors.base;
-    colors.emphasis = config.color || emphasisColor || colors.emphasis;
-    colors.accent = config.accent || accentColor || colors.accent;
+    const themeColors = readThemeCanvasColors();
+    colors.base = config.color || themeColors.base || colors.base;
+    colors.emphasis = config.color || themeColors.emphasis || colors.emphasis;
+    colors.accent = config.accent || themeColors.accent || colors.accent;
   };
 
   const addMark = (path, shape, x, y, radius, angle) => {

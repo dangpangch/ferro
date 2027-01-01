@@ -242,18 +242,18 @@ To add a docs page, create a Markdown file under `content/docs/` (plus its `.en.
 See [Markdown Example](/en/docs/markdown/) for more Markdown and shortcode examples.
 
 ```markdown
-{{< notice type="tip" >}}
+{{</* notice type="tip" */>}}
 Markdown is supported here.
-{{< /notice >}}
+{{</* /notice */>}}
 
-{{< details title="More" >}}
+{{</* details title="More" */>}}
 Hidden content.
-{{< /details >}}
+{{</* /details */>}}
 ```
 
 ## Colors and dark mode
 
-Color tokens live in the `@theme` block and the `[data-theme="dark"]` overrides in `assets/css/main.css`. See [Dark Theme](/en/docs/dark-theme/) for switching, the dark-mode accent, and customization.
+Color tokens live in the `@theme` block in `assets/css/theme.css`, with dark overrides in `assets/css/base.css`; `assets/css/main.css` imports them in order. See [Dark Theme](/en/docs/dark-theme/) for switching, the dark-mode accent, and customization.
 
 ## Source browser
 

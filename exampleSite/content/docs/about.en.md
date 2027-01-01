@@ -39,13 +39,21 @@ exampleSite/      Complete demo site: content, data, config, and theme docs
 
 ## Main parts
 
-- Home: `layouts/home.html`
-- Home heatmap and About: `layouts/home.html`, `assets/js/modules/heatmap.js`
-- Blog: `layouts/blog/`
-- Projects: `layouts/projects/`
-- About and source browser: `layouts/page.html`, `layouts/_partials/site-code-editor.html`
+- Home: `layouts/home.html` (composes the sections in `layouts/_partials/home/`)
+- Home heatmap and About: `layouts/_partials/home/heatmap.html`, `layouts/_partials/home/about.html`, `assets/js/modules/heatmap.js`
+- Blog: `layouts/blog/`, `layouts/_partials/blog/`
+- Projects: `layouts/projects/`, `layouts/_partials/projects/`
+- About and source browser: `layouts/page.html`, `layouts/_partials/page/code-reader.html`
 - Docs: `layouts/docs/`, `layouts/_partials/docs/`
-- Colors and Markdown typography: `assets/css/main.css`
+- Shared components: `layouts/_partials/components/`
+- Colors and Markdown typography: `assets/css/main.css`, `assets/css/theme.css`
+
+## Partial organization
+
+- The `_partials/` root contains site-wide pieces: `head.html`, `header.html`, `footer.html`, `icon.html`, `icon-sprite.html`, `image-zoom.html`, `search-dialog.html`, `label.html`, `social.html`, and `url-path.html`
+- `_partials/components/` holds shared components grouped by purpose: `navigation-menus/`, `card/`, `hero/`, `pagination/`, `backgrounds/`, `icons/`, and `search/`
+- `_partials/home/`, `_partials/blog/`, `_partials/docs/`, `_partials/projects/`, `_partials/page/`, `_partials/section/`, and `_partials/not-found/` hold page-specific region partials
+- Entry templates only compose these partials; edit the matching file under `_partials/home/` to change a home-page section
 
 ## Source and reference
 

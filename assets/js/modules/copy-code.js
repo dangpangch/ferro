@@ -10,11 +10,14 @@ export function initCopyCode() {
   const setCopyState = (button, state) => {
     window.clearTimeout(copyTimers.get(button));
     button.dataset.copyState = state;
-    button.textContent = copyLabels[state] || copyLabels.copy;
+    const stateLabel = copyLabels[state] || copyLabels.copy;
+    button.textContent = stateLabel;
+    button.setAttribute("aria-label", state === "copy" ? copyLabels.aria : stateLabel);
     copyTimers.set(
       button,
       window.setTimeout(() => {
         button.textContent = copyLabels.copy;
+        button.setAttribute("aria-label", copyLabels.aria);
         delete button.dataset.copyState;
       }, 1500),
     );

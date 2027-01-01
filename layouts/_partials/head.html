@@ -66,6 +66,8 @@
   {{- if or (eq $ogImageExt ".jpg") (eq $ogImageExt ".jpeg") -}}{{- $ogImageType = "image/jpeg" -}}
   {{- else if eq $ogImageExt ".webp" -}}{{- $ogImageType = "image/webp" -}}
   {{- else if eq $ogImageExt ".gif" -}}{{- $ogImageType = "image/gif" -}}
+  {{- else if eq $ogImageExt ".svg" -}}{{- $ogImageType = "image/svg+xml" -}}
+  {{- else if eq $ogImageExt ".avif" -}}{{- $ogImageType = "image/avif" -}}
   {{- end -}}
 {{- end -}}
 {{- $canonical := .Permalink -}}
@@ -81,7 +83,12 @@
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
 {{- end }}
-<link rel="alternate" hreflang="x-default" href="{{ (index .AllTranslations 0).Permalink }}">
+{{- $defaultTranslation := index .AllTranslations 0 -}}
+{{- $defaultLang := hugo.Sites.Default.Language.Lang -}}
+{{- range .AllTranslations -}}
+  {{- if eq .Language.Lang $defaultLang -}}{{- $defaultTranslation = . -}}{{- end -}}
+{{- end -}}
+<link rel="alternate" hreflang="x-default" href="{{ $defaultTranslation.Permalink }}">
 {{- end }}
 {{- with $feed }}
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
@@ -136,7 +143,7 @@
 {{ end }}
 {{ if and .IsPage (eq .Type "blog") }}
 <script type="application/ld+json">
-{{- $github := partial "site-social.html" "github" -}}
+{{- $github := partial "social.html" "github" -}}
 {{- $author := dict "@type" "Person" "name" (.Params.author | default $siteAuthor) -}}
 {{- with $github.url }}{{ $author = merge $author (dict "url" .) }}{{ end -}}
 {{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $description "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $author "publisher" $author "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "url" .Permalink "inLanguage" site.Language.Locale -}}

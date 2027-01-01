@@ -1,54 +1,10 @@
 {{ define "body" }}
-{{ partial "site-header.html" . }}
+{{ partial "header.html" . }}
 <main id="main-content" data-home-rail class="flex-1">
   <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature" data-home-sections>
-    <section class="relative min-h-[23rem] border-b py-16 text-center sm:min-h-[24.5rem] sm:py-24" data-pattern-hero>
-      {{ partial "pattern-waves.html" "projects" }}
-      <div class="relative z-[1]">
-        <h1 class="font-heading text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] tracking-tighter text-balance">{{ .Title }}</h1>
-        {{ with .Description }}<p class="mx-auto mt-5 max-w-[34rem] text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
-        {{ with .Content }}
-        <div data-markdown-prose class="prose prose-neutral mx-auto mt-6 max-w-[34rem] text-left dark:prose-invert prose-a:text-link">
-          {{ . }}
-        </div>
-        {{ end }}
-        {{- with partial "site-social.html" "github" }}
-        {{- with .url }}
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
-          <a href="{{ . }}" class="text-link">{{ i18n "all_repositories" }} ↗</a>
-        </div>
-        {{- end }}
-        {{- end }}
-      </div>
-    </section>
-    {{- $projects := hugo.Data.projects | default slice }}
-    {{- $groups := site.Params.projectGroups }}
-    {{- if not $groups }}
-      {{- $groups = slice }}
-      {{- range $projects }}
-        {{- if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}
-      {{- end }}
-    {{- end }}
-    {{- $shown := 0 }}
-    {{ range $groups }}
-    {{ $group := . }}
-    {{ $items := where $projects "group" $group }}
-    {{ with $items }}
-    <section class="border-b py-12">
-      <h2 class="font-heading text-2xl tracking-tight">{{ i18n (printf "project_group_%s" $group) }}</h2>
-      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {{ range . }}{{ partial "project-card.html" . }}{{ end }}
-      </div>
-    </section>
-    {{ $shown = add $shown (len .) }}
-    {{ end }}
-    {{ end }}
-    {{- if eq $shown 0 }}
-    <section class="border-b py-12">
-      <p class="text-sm text-neutral-600 dark:text-neutral-400">{{ i18n "projects_empty" }}</p>
-    </section>
-    {{- end }}
+    {{ partial "projects/hero.html" . }}
+    {{ partial "projects/groups.html" . }}
   </div>
 </main>
-{{ partial "site-footer.html" . }}
+{{ partial "footer.html" . }}
 {{ end }}

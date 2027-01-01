@@ -7,7 +7,7 @@ export function initHeroShapes() {
   const measureContext = document.createElement("canvas").getContext("2d");
   if (!hero || !measureContext) return;
 
-  const TEXT = canvas.dataset.heroShapesText || "DangPang";
+  const TEXT = canvas.dataset.heroShapesText || "";
   const FONT_WEIGHT = 700;
   const title = hero.querySelector("h1");
   const fontFamily = title

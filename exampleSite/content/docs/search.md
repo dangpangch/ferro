@@ -10,7 +10,7 @@ weight: 4
 
 ## 索引生成
 
-搜索不需要任何站点配置。主题在构建时为每个语言生成一份索引资源，文件名是 `search-<lang>.json`（例如 `search-zh.json`、`search-en.json`），地址由 `layouts/_partials/search-index-url.html` 通过 `resources.FromString` 发布。索引数据来自 `layouts/_partials/search-index.json.html`。
+搜索不需要任何站点配置。主题在构建时为每个语言生成一份索引资源，文件名是 `search-<lang>.json`（例如 `search-zh.json`、`search-en.json`），地址由 `layouts/_partials/components/search/search-index-url.html` 通过 `resources.FromString` 发布。索引数据来自 `layouts/_partials/components/search/search-index.json.html`。
 
 如果站点保留较早的 `search` 自定义输出格式配置，搜索会优先使用该输出格式的地址：
 

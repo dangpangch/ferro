@@ -113,6 +113,10 @@
           {{ partial "icon.html" (dict "name" "search" "class" "size-3.5 shrink-0 text-white/40" "stroke" 1.2) }}
           <input type="search"
                  class="min-w-0 flex-1 bg-transparent font-editor text-[11px] text-white outline-none placeholder:text-white/30 focus:outline-none"
+                 role="combobox"
+                 aria-autocomplete="list"
+                 aria-expanded="false"
+                 aria-haspopup="listbox"
                  aria-label="{{ i18n "editor_search_files" }}"
                  aria-controls="project-search-results"
                  placeholder="{{ i18n "editor_search_placeholder" }}"
@@ -120,7 +124,7 @@
                  spellcheck="false"
                  data-editor-search-input>
         </div>
-        <ul id="project-search-results" class="project-search-results" data-editor-search-results></ul>
+        <ul id="project-search-results" class="project-search-results" role="listbox" aria-label="{{ i18n "editor_search_files" }}" data-editor-search-results></ul>
       </div>
     </div>
   </div>

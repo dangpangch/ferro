@@ -48,7 +48,7 @@
           {{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4") }}
         </button>
         <div class="home-blog__cards" id="home-blog-track-{{ $rowIndex }}" data-home-blog-track role="group" aria-labelledby="home-blog-label-{{ $rowIndex }}" tabindex="0">
-          {{- range $row.posts }}{{ partial "blog/home-card.html" . }}{{ end }}
+          {{- range $row.posts }}{{ partial "home/blog-card.html" . }}{{ end }}
         </div>
         <button type="button" class="home-blog__nav home-blog__nav--next" data-home-blog-next aria-label="{{ i18n "home_blog_scroll_next" }}" aria-controls="home-blog-track-{{ $rowIndex }}" hidden disabled>
           {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}

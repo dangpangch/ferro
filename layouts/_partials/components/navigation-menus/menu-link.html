@@ -1,0 +1,11 @@
+{{- $menu := .menu -}}
+{{- $current := .current -}}
+{{- $basePath := .basePath -}}
+{{- $homeURL := .homeURL -}}
+{{- $external := strings.HasPrefix $menu.URL "http" -}}
+{{- $url := $menu.URL -}}
+{{- if not $external -}}
+  {{- $url = (strings.TrimPrefix "/" (strings.TrimPrefix $basePath $menu.URL)) | relLangURL -}}
+{{- end -}}
+{{- $active := and (not $external) (or (eq $current $url) (and (ne $url $homeURL) (strings.HasPrefix $current $url))) -}}
+{{- return (dict "url" $url "external" $external "active" $active) -}}

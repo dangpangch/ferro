@@ -10,12 +10,12 @@
     <div class="flex flex-wrap items-center gap-4">
       <nav aria-label="{{ i18n "footer_nav" }}" class="flex flex-wrap gap-4 text-xs">
         {{ range site.Params.socials }}
-          {{ $label := partial "site-label.html" . }}
+          {{ $label := partial "label.html" . }}
           {{ $external := strings.HasPrefix .url "http" }}
           {{ $href := .url }}
           {{ if not $external }}{{ $href = (partial "url-path.html" .url) | relLangURL }}{{ end }}
           <a href="{{ $href }}" class="text-link">
-            {{ $label }}{{ if $external }}{{ partial "external-icon.html" . }}{{ end }}
+            {{ $label }}{{ if $external }}{{ partial "components/icons/external-icon.html" . }}{{ end }}
           </a>
         {{ end }}
         {{- with site.GetPage "/blog" }}
@@ -24,7 +24,7 @@
         {{- end }}
         {{- end }}
       </nav>
-      {{ partial "theme-switcher.html" . }}
+      {{ partial "components/navigation-menus/theme-switcher.html" . }}
     </div>
   </div>
 </footer>

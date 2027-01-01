@@ -14,7 +14,7 @@ The default view is a rolling one-year window ending today, with a year selector
 
 - The site's `scripts/fetch-github-contributions.mjs` (the theme repository ships an example under `scripts/`) fetches GitHub data and writes `data/githubContributions.json`
 - The site's deployment workflow runs this script before the build
-- `layouts/home.html` reads `hugo.Data.githubContributions` and passes every date to the page
+- `layouts/_partials/home/heatmap.html` reads `hugo.Data.githubContributions` and passes every date to the page
 - `assets/js/modules/heatmap.js` selects GitHub mode or post mode from `data-heatmap-source` and handles the year switcher
 - `i18n/zh.yaml` and `i18n/en.yaml` provide the GitHub-mode title, summary, day labels, and year-switcher copy
 

@@ -4,6 +4,7 @@ export const searchTermsOf = (value) =>
   normalizeSearchText(value)
     .split(/[\s,，、;；:：!！?？()（）[\]{}<>《》|/\\]+/)
     .filter(Boolean);
+export const uniqueSearchTerms = (value) => [...new Set(searchTermsOf(value))];
 export const searchHighlightClass =
   "rounded-sm bg-blue-200 px-0.5 text-blue-950 dark:bg-blue-800 dark:text-blue-100";
 export const searchMatchRanges = (text, terms) => {

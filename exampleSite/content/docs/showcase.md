@@ -10,7 +10,7 @@ weight: 3
 
 ## 截图
 
-![首页：个人区、热力图、精选项目与最新文章](/images/docs/showcase-home.png)
+![首页：个人区、热力图与最新文章](/images/docs/showcase-home.png)
 
 ![文档页：章节侧栏、正文与本页目录](/images/docs/showcase-docs.png)
 

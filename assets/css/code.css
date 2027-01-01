@@ -9,6 +9,7 @@
 }
 .highlight pre {
   margin: 0;
+  border: 0;
   padding: calc(var(--spacing) * 4);
   font-family: var(--font-mono);
   font-size: 0.875rem;
@@ -48,14 +49,14 @@
 [data-theme="dark"] .highlight .ch,
 [data-theme="dark"] .highlight .cm,
 [data-theme="dark"] .highlight .c1,
-[data-theme="dark"] .highlight .cs { color: #5c6370; font-style: italic; }
+[data-theme="dark"] .highlight .cs { color: var(--color-syntax-comment); font-style: italic; }
 [data-theme="dark"] .highlight .k,
 [data-theme="dark"] .highlight .kc,
 [data-theme="dark"] .highlight .kd,
 [data-theme="dark"] .highlight .kn,
 [data-theme="dark"] .highlight .kp,
 [data-theme="dark"] .highlight .kr,
-[data-theme="dark"] .highlight .kt { color: #c678dd; }
+[data-theme="dark"] .highlight .kt { color: var(--color-syntax-purple); }
 [data-theme="dark"] .highlight .s,
 [data-theme="dark"] .highlight .sa,
 [data-theme="dark"] .highlight .sb,
@@ -69,7 +70,7 @@
 [data-theme="dark"] .highlight .sx,
 [data-theme="dark"] .highlight .sr,
 [data-theme="dark"] .highlight .s1,
-[data-theme="dark"] .highlight .ss { color: #98c379; }
+[data-theme="dark"] .highlight .ss { color: var(--color-syntax-green); }
 [data-theme="dark"] .highlight .m,
 [data-theme="dark"] .highlight .mb,
 [data-theme="dark"] .highlight .mf,
@@ -93,16 +94,16 @@
 [data-theme="dark"] .highlight .vc,
 [data-theme="dark"] .highlight .vg,
 [data-theme="dark"] .highlight .vi,
-[data-theme="dark"] .highlight .vm { color: #e06c75; }
+[data-theme="dark"] .highlight .vm { color: var(--color-syntax-red); }
 [data-theme="dark"] .highlight .nf,
-[data-theme="dark"] .highlight .fm { color: #61afef; }
-[data-theme="dark"] .highlight .nt { color: #e06c75; }
+[data-theme="dark"] .highlight .fm { color: var(--color-syntax-blue); }
+[data-theme="dark"] .highlight .nt { color: var(--color-syntax-red); }
 [data-theme="dark"] .highlight .o,
 [data-theme="dark"] .highlight .ow { color: #56b6c2; }
 [data-theme="dark"] .highlight .p,
 [data-theme="dark"] .highlight .pi { color: #abb2bf; }
-[data-theme="dark"] .highlight .gd { color: #e06c75; }
-[data-theme="dark"] .highlight .gi { color: #98c379; }
+[data-theme="dark"] .highlight .gd { color: var(--color-syntax-red); }
+[data-theme="dark"] .highlight .gi { color: var(--color-syntax-green); }
 
 /* Line numbers for Chroma code blocks */
 .highlight code {

@@ -2,7 +2,7 @@
 {{- with site.Home.OutputFormats.Get "search" -}}
   {{- $indexURL = .RelPermalink -}}
 {{- else -}}
-  {{- $indexURL = partialCached "search-index-url.html" . site.Language.Lang -}}
+  {{- $indexURL = partialCached "components/search/search-index-url.html" . site.Language.Lang -}}
 {{- end -}}
 <dialog data-search-dialog
         data-search-index="{{ $indexURL }}"

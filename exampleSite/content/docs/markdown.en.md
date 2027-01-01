@@ -49,7 +49,7 @@ The body usually starts with `# Title`. Hugo generates heading anchors, and the 
 
 [Internal link](/en/docs/configuration/)
 
-![Home page: profile, heatmap, featured projects, and latest posts](/images/docs/showcase-home.png)
+![Home page: profile, heatmap, and latest posts](/images/docs/showcase-home.png)
 
 Images support click-to-zoom; see [Images](/en/docs/images/).
 

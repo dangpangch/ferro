@@ -24,7 +24,7 @@ const theme = stored === "light" || stored === "dark"
 document.documentElement.dataset.theme = theme;
 ```
 
-It reads `localStorage` and falls back to the system preference when no choice has been saved, so there is no flash of light mode before switching to dark. The theme-switcher button lives in `layouts/_partials/theme-switcher.html`, with interaction handled in `assets/js/site.js`.
+It reads `localStorage` and falls back to the system preference when no choice has been saved, so there is no flash of light mode before switching to dark. The theme-switcher button lives in `layouts/_partials/components/navigation-menus/theme-switcher.html`, with interaction handled in `assets/js/site.js`.
 
 ## Tailwind dark variant
 

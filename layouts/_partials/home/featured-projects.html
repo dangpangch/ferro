@@ -1,0 +1,15 @@
+{{- $featured := where (hugo.Data.projects | default slice) "featured" true -}}
+{{- with $featured }}
+<div data-home-divider aria-hidden="true"></div>
+<section class="py-12">
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <h2 class="font-heading text-2xl tracking-tight">{{ i18n "featured_projects" }}</h2>
+    {{- with site.GetPage "/projects" }}
+    <a href="{{ .RelPermalink }}" class="group inline-flex items-center gap-1 text-link text-sm">{{ i18n "all_projects" }} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span></a>
+    {{- end }}
+  </div>
+  <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {{ range . }}{{ partial "components/card/project-card.html" . }}{{ end }}
+  </div>
+</section>
+{{- end }}

@@ -1,5 +1,7 @@
 // Shared plumbing for the two canvas hero backgrounds: DPR sizing, theme
 // colors, pointer hover charge and the animation loop.
+import { readThemeCanvasColors } from "./canvas-colors.js";
+
 export function initHoverCanvas({ canvas, hero, layout, drawBase, drawCharge, radius }) {
   const context = canvas.getContext("2d");
   const baseCanvas = document.createElement("canvas");
@@ -27,15 +29,10 @@ export function initHoverCanvas({ canvas, hero, layout, drawBase, drawCharge, ra
   let pointerY = 0;
 
   const readColors = () => {
-    const styles = getComputedStyle(document.documentElement);
-    const dark = document.documentElement.dataset.theme === "dark";
-    colors.base =
-      styles.getPropertyValue(dark ? "--color-neutral-500" : "--color-neutral-400").trim() ||
-      colors.base;
-    colors.emphasis =
-      styles.getPropertyValue(dark ? "--color-neutral-100" : "--color-neutral-900").trim() ||
-      colors.emphasis;
-    colors.accent = styles.getPropertyValue("--color-blue-500").trim() || colors.accent;
+    const themeColors = readThemeCanvasColors();
+    colors.base = themeColors.base || colors.base;
+    colors.emphasis = themeColors.emphasis || colors.emphasis;
+    colors.accent = themeColors.accent || colors.accent;
   };
 
   const showBase = () => {

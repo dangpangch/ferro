@@ -1,0 +1,7 @@
+{{- $links := slice -}}
+{{- with partial "social.html" "github" -}}
+  {{- with .url -}}
+    {{- $links = $links | append (dict "label" (printf "%s ↗" (i18n "all_repositories")) "url" .) -}}
+  {{- end -}}
+{{- end -}}
+{{ partial "components/hero/page-hero.html" (dict "page" . "variant" "projects" "links" $links "showLinks" (gt (len $links) 0)) }}
