@@ -1,6 +1,6 @@
 ---
 title: "你好，Ferro"
-date: 2026-01-15
+date: 2026-12-21
 description: "Ferro 演示站包含什么，以及如何浏览它。"
 tags: ["hugo", "theme"]
 categories: ["笔记"]

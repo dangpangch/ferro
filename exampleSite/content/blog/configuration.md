@@ -1,6 +1,6 @@
 ---
 title: "配置"
-date: 2026-03-23
+date: 2026-12-30
 description: "Ferro 配置速览：站点参数、导航、内容与数据文件。"
 tags: ["guide"]
 categories: ["笔记"]

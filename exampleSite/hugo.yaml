@@ -75,7 +75,7 @@ markup:
     codeFences: true
 
 pagination:
-  pagerSize: 5
+  pagerSize: 8
 
 taxonomies:
   tag: tags
@@ -83,7 +83,7 @@ taxonomies:
 
 params:
   author: "Dangpang"
-  handle: "dangpangch"
+  handle: "Ferro"
   brand: "HELLO FERRO"
   knowsAbout:
     - Hugo
@@ -104,6 +104,13 @@ params:
     - tools
   # Lucide icon used by project cards when a project does not set `icon`.
   projectDefaultIcon: "code"
+  # Home section divider background: "text" or "hatch".
+  dividerStyle: "hatch"
+
+  # Home Latest row: maximum posts and recency window in days.
+  # Set either value to 0 to remove that limit.
+  latestCount: 4
+  latestDays: 30
 
   # Hero wave background for the blog and projects pages.
   patternWaves:

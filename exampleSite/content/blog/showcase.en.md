@@ -1,6 +1,6 @@
 ---
 title: "Showcase"
-date: 2026-03-22
+date: 2026-12-30
 description: "A Markdown tour: headings, lists, tables, code, images, and quotes."
 tags: ["example"]
 categories: ["Notes"]

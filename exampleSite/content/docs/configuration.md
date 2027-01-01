@@ -42,6 +42,7 @@ weight: 2
 - `aboutNote`：首页 About 的第二段说明，可选
 - `aboutNow`：首页 About 的「现在」列表，可选
 - `heroShapesText`：首页 hero 背景形状文字，未设置时回退到 `brand` 或 `site.Title`
+- `dividerStyle`：首页区块之间分隔线的背景，可选 `text`（重复文字纹理）或 `hatch`（斜线），默认 `text`
 - 各语言的 `params.description`：站点描述与默认 meta description
 
 所有 `params` 都是可选的。未设置时 `author` 与 `brand` 回退到 `site.Title`；`avatar` 与 `ogImage` 不输出；`favicon` 回退到 `avatar`；JSON-LD 也不写入 `jobTitle` 与 `knowsAbout`。
@@ -67,6 +68,12 @@ languages:
         - "写 Go 存储引擎和小工具"
       aboutNote: "这里整理开发笔记和项目记录，也记下对工具与设计的一些想法。"
 ```
+
+## 首页文章
+
+首页文章区由「固定」和「最新」两行组成，每行内的卡片保持单行，不换行，可通过左右滚动查看其余卡片。宽屏、平板和手机分别同时显示四张、两张和一张；当文章数量超过当前可显示的数量时，左右两端会显示按钮。
+
+在文章 front matter 中设置 `pinned: true` 可进入「固定」行；「最新」行显示未固定文章，按日期从新到旧排列。默认只显示最近 30 天（约 1 个月）内发布的 4 篇文章；可用 `params.latestCount` 和 `params.latestDays` 分别调整数量和时间范围，两个条件可单独设置或同时使用。将某个值设为 `0` 可取消对应的限制。标题右侧的入口带 `1px` 边框，文案由 i18n 的 `all_blogs` 控制；某一行没有符合条件的文章时不会显示。
 
 ## 首页热力图
 

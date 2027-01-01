@@ -12,7 +12,7 @@
 
 ## 特性
 
-- 首页：个人区、GitHub 热力图（用户贡献/仓库提交，按年切换）、最新文章、精选项目、关于
+- 首页：个人区、GitHub 热力图（用户贡献/仓库提交，按年切换）、固定与最新文章、精选项目、关于
 - 博客：标签筛选与搜索、分页、文章目录、上一篇/下一篇
 - 项目：`data/projects.yaml` 驱动，支持分组与多语言描述
 - 文档：章节侧栏、本页目录、移动端抽屉、`Ctrl K` 搜索
@@ -147,6 +147,9 @@ params:
 | `aboutNow` | 无 | 首页 About 的「现在」列表，可按语言配置 |
 | `heroImage` / `heroImageAlt` | 无图片 | 首页可选侧图 |
 | `heroShapesText` | `brand` 或 `site.Title` | 首页背景形状文字 |
+| `dividerStyle` | `text` | 首页区块分隔线背景：`text`（重复文字纹理）或 `hatch`（斜线） |
+| `latestCount` | `4` | 首页「最新」行最多显示的文章数；`0` 不限制数量 |
+| `latestDays` | `30` | 首页「最新」行只显示最近多少天内发布的文章；`0` 不限制时间 |
 | `patternWaves` | 内置波场 | Blog / Projects hero 波场背景；字段与示例见[配置文档](exampleSite/content/docs/configuration.md) |
 | `socials` | `[]` | 页脚、关于列表、首页按钮引用、JSON-LD `sameAs` |
 | `heroActions` | `[]` | 首页按钮，支持 `url` 或 `social` 引用 |
@@ -212,8 +215,8 @@ chapters:
 
 ## 内容约定
 
-- **首页**：`layouts/home.html`，展示个人区、热力图、最新五篇文章、精选项目与关于
-- **博客**：`content/blog/`，front matter 支持 `title`、`date`、`description`、`tags`、`categories`、`author`、`cover`；模板在 `layouts/blog/`
+- **首页**：`layouts/home.html`，展示个人区、热力图、单行左右滚动展示的固定与最新文章、精选项目与关于
+- **博客**：`content/blog/`，front matter 支持 `title`、`date`、`description`、`tags`、`categories`、`author`、`cover`、`pinned`；`pinned: true` 的文章进入首页「固定」行；模板在 `layouts/blog/`
 - **Markdown 图片**：站内图片放到 `assets/images/`，渲染钩子会输出响应式 WebP、宽高与懒加载；博客封面仍在 `static/images/covers/`
 - **项目**：`content/projects/_index.md` 提供标题与说明，卡片来自 `data/projects.yaml`
 - **文档**：`content/docs/`，模板在 `layouts/docs/`

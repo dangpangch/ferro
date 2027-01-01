@@ -1,9 +1,10 @@
 ---
 title: "Post 1"
-date: 2023-01-15
+date: 2026-12-25
 description: "用于演示博客卡片与封面的示例文章。"
 tags: ["red"]
 categories: ["笔记"]
+pinned: true
 cover: "/images/covers/post-1.png"
 ---
 

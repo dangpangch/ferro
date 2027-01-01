@@ -1,9 +1,10 @@
 ---
 title: "Post 3"
-date: 2023-03-15
+date: 2026-12-25
 description: "用于演示更多标签与封面的示例文章。"
 tags: ["red", "green", "blue"]
 categories: ["笔记"]
+pinned: true
 cover: "/images/covers/post-3.png"
 ---
 

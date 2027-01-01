@@ -1,6 +1,6 @@
 ---
 title: "Hello, Ferro"
-date: 2026-01-15
+date: 2026-12-21
 description: "What the Ferro demo site contains, and how to find your way around it."
 tags: ["hugo", "theme"]
 categories: ["Notes"]

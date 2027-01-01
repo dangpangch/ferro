@@ -1,6 +1,6 @@
 ---
 title: "快速开始"
-date: 2026-03-24
+date: 2026-12-30
 description: "在 Hugo 站点中安装并运行 Ferro，然后决定下一步。"
 tags: ["guide", "starter"]
 categories: ["笔记"]

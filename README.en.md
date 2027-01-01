@@ -12,7 +12,7 @@ The repository root is the theme itself, with `layouts/`, `assets/`, `static/`, 
 
 ## Features
 
-- Home: profile, GitHub heatmap (user contributions or repository commits, switchable by year), latest posts, featured projects, about
+- Home: profile, GitHub heatmap (user contributions or repository commits, switchable by year), pinned and latest posts, featured projects, about
 - Blog: tag filter and search, pagination, table of contents, previous/next post links
 - Projects: driven by `data/projects.yaml`, with groups and localized descriptions
 - Docs: chapter sidebar, on-this-page TOC, mobile drawers, `Ctrl K` search
@@ -147,6 +147,9 @@ All `params` are optional. When a value is omitted, the fallback below applies:
 | `aboutNow` | none | About "Now" list, configurable per language |
 | `heroImage` / `heroImageAlt` | no image | Optional home side image |
 | `heroShapesText` | `brand` or `site.Title` | Background shape text on the home page |
+| `dividerStyle` | `text` | Home section divider background: `text` (repeated type) or `hatch` (diagonal lines) |
+| `latestCount` | `4` | Maximum posts in the home Latest row; `0` removes the count limit |
+| `latestDays` | `30` | Only show home Latest posts published within this many days; `0` removes the time limit |
 | `socials` | `[]` | Footer links, About list, home button references, JSON-LD `sameAs` |
 | `heroActions` | `[]` | Home buttons; each uses a `url` or a `social` reference |
 | `projectGroups` | derived from `data/projects.yaml` | Group order on the projects page |
@@ -211,8 +214,8 @@ The example site in this repository enables the source browser on its About page
 
 ## Content conventions
 
-- **Home**: `layouts/home.html`, showing the profile, heatmap, latest five posts, featured projects, and about
-- **Blog**: `content/blog/`, with front matter supporting `title`, `date`, `description`, `tags`, `categories`, `author`, and `cover`; templates in `layouts/blog/`
+- **Home**: `layouts/home.html`, showing the profile, heatmap, pinned and latest posts in single-row horizontal carousels, featured projects, and about
+- **Blog**: `content/blog/`, with front matter supporting `title`, `date`, `description`, `tags`, `categories`, `author`, `cover`, and `pinned`; posts with `pinned: true` appear in the home Pinned row; templates in `layouts/blog/`
 - **Markdown images**: site images live in `assets/images/`; the render hook emits responsive WebP with dimensions and lazy loading. Blog covers remain in `static/images/covers/`
 - **Projects**: `content/projects/_index.md` provides the title and description; cards come from `data/projects.yaml`
 - **Docs**: `content/docs/`, with templates in `layouts/docs/`

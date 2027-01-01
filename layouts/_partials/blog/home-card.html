@@ -1,0 +1,28 @@
+<article class="home-blog__card group h-full rounded-lg bg-white/40 ring-1 ring-inset ring-[var(--site-border)] transition-colors hover:bg-white hover:ring-neutral-400 dark:bg-neutral-800/40 dark:hover:bg-neutral-800/60 dark:hover:ring-neutral-600">
+  <a href="{{ .RelPermalink }}" class="grid h-full grid-cols-[6rem_minmax(0,1fr)] items-start gap-x-3 sm:block">
+    {{ with .Params.cover }}
+    <div class="self-start overflow-hidden rounded-sm border">
+      <img src="{{ partial "url-path.html" . | relURL }}" alt="" width="1200" height="630" loading="lazy" decoding="async" class="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+    </div>
+    {{ else }}
+    <div class="aspect-[1200/630] w-full self-start rounded-sm border bg-neutral-200/70 dark:bg-neutral-800" aria-hidden="true"></div>
+    {{ end }}
+    <div class="home-blog__card-body min-w-0">
+      <h4 class="line-clamp-2 font-heading text-lg leading-snug tracking-tight transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ .Title }}</h4>
+      <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date_format") }}</time>
+        {{ with .GetTerms "categories" }}
+        <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
+        <span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>
+        {{ end }}
+      </div>
+      {{ with .GetTerms "tags" }}
+      <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="{{ i18n "tags_label" }}">
+        {{ range . }}
+        <li class="rounded-sm border px-1.5 py-0.5 font-mono text-[10px] leading-4 text-neutral-500 dark:border-neutral-600 dark:text-neutral-400">#{{ .Data.Term }}</li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </a>
+</article>

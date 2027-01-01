@@ -1,6 +1,6 @@
 ---
 title: "Writing with Hugo"
-date: 2026-02-02
+date: 2026-12-30
 description: "Create, edit, and publish posts with Hugo's content workflow."
 tags: ["guide"]
 categories: ["Notes"]

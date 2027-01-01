@@ -1,9 +1,10 @@
 ---
 title: "Post 1"
-date: 2023-01-15
+date: 2026-12-25
 description: "A sample post for demonstrating blog cards and covers."
 tags: ["red"]
 categories: ["Notes"]
+pinned: true
 cover: "/images/covers/post-1.png"
 ---
 

@@ -7,11 +7,11 @@
 {{- $avatar := site.Params.avatar -}}
 {{- $avatarURL := "" -}}
 {{- with $avatar }}{{ $avatarURL = (partial "url-path.html" .) | relURL }}{{ end -}}
-{{- $posts := first 5 (where site.RegularPages "Section" "blog") -}}
 {{- $blog := site.GetPage "/blog" -}}
-<main id="main-content" data-home-rail class="flex-1">
+{{- $dividerStyle := site.Params.dividerStyle | default "text" -}}
+<main id="main-content" data-home-rail data-home-divider-style="{{ $dividerStyle }}" class="flex-1">
   <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature" data-home-sections>
-    <section class="relative min-h-[23rem] py-12 sm:min-h-[24.5rem] sm:py-16" data-hero>
+    <section class="relative min-h-[23rem] py-12 sm:min-h-[24.5rem] sm:py-16 lg:min-h-[30.375rem]" data-hero>
       <canvas data-hero-shapes data-hero-shapes-text="{{ site.Params.heroShapesText | default site.Params.brand | default site.Title }}" aria-hidden="true"></canvas>
       <div class="relative z-[1] {{ if $hasHeroImage }}grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]{{ else }}mx-auto max-w-[42rem] text-center{{ end }}">
       <div>
@@ -59,6 +59,8 @@
       </div>
     </section>
 
+    <div data-home-divider aria-hidden="true"></div>
+
     {{- $heatmapSource := "posts" -}}
     {{- $heatmapEntries := slice -}}
     {{- with hugo.Data.githubContributions -}}
@@ -86,7 +88,7 @@
       {{- $heatmapEmpty = i18n "heatmap_empty_contributions" -}}
       {{- $heatmapDay = i18n "heatmap_day_contributions" -}}
     {{- end -}}
-    <section class="border-t py-12" data-heatmap
+    <section class="py-12 lg:pt-6 lg:pb-4" data-heatmap
              data-heatmap-source="{{ $heatmapSource }}"
              data-heatmap-summary="{{ $heatmapSummary }}"
              data-heatmap-empty="{{ $heatmapEmpty }}"
@@ -122,94 +124,12 @@
       <script type="application/json" data-heatmap-data>{{ $heatmapEntries | jsonify | safeJS }}</script>
     </section>
 
-    {{- with $posts }}
-    <section class="border-t py-12">
-      <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 class="font-heading text-2xl tracking-tight">{{ i18n "latest_posts" }}</h2>
-        {{- with $blog }}
-        <a href="{{ .RelPermalink }}" class="group inline-flex items-center gap-1 text-link text-sm">{{ i18n "all_posts" }} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span></a>
-        {{- end }}
-      </div>
-      {{ $lead := index . 0 }}
-      {{ $side := after 1 . }}
-      <div class="mt-6 grid gap-8{{ if $side }} lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]{{ end }} lg:gap-6">
-        <article class="group">
-          <a href="{{ $lead.RelPermalink }}" class="block">
-            {{ with $lead.Params.cover }}
-            <div class="overflow-hidden rounded-sm border">
-              <img src="{{ partial "url-path.html" . | relURL }}" alt="" width="1200" height="630" loading="lazy" class="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-            </div>
-            {{ end }}
-            <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 class="font-heading text-[clamp(1.5rem,2.4vw,2rem)] leading-tight tracking-tight transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ $lead.Title }}</h3>
-              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                <time datetime="{{ $lead.Date.Format "2006-01-02" }}">{{ $lead.Date | time.Format (i18n "date_format") }}</time>
-                {{ with $lead.GetTerms "categories" }}
-                <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
-                <span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>
-                {{ end }}
-              </div>
-            </div>
-            {{ with $lead.Description }}<p class="mt-2 line-clamp-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
-            <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              {{ with $lead.GetTerms "tags" }}
-              <ul class="flex flex-wrap gap-1.5 text-[11px]" aria-label="{{ i18n "tags_label" }}">
-                {{ range . }}
-                <li class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 dark:border-neutral-600 dark:text-neutral-400">#{{ .Data.Term }}</li>
-                {{ end }}
-              </ul>
-              {{ end }}
-              <span class="ml-auto inline-flex items-center gap-1 text-sm text-link">
-                {{ i18n "post_read_more" }}
-                <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-0.5">→</span>
-              </span>
-            </div>
-          </a>
-        </article>
-
-        {{- with $side }}
-        <div class="border-t pt-6 lg:flex lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
-          <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-4 lg:w-full lg:grid-cols-2">
-            {{- range . }}
-            <article class="acrylic-frame group rounded-lg p-2">
-              <a href="{{ .RelPermalink }}" class="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-x-3 sm:block">
-                {{ with .Params.cover }}
-                <div class="self-start overflow-hidden rounded-sm border">
-                  <img src="{{ partial "url-path.html" . | relURL }}" alt="" width="1200" height="630" loading="lazy" decoding="async" class="aspect-[1200/630] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]">
-                </div>
-                {{ else }}
-                <div class="aspect-[1200/630] w-full self-start rounded-sm border bg-neutral-200/70 dark:bg-neutral-800" aria-hidden="true"></div>
-                {{ end }}
-                <div class="min-w-0 sm:mt-3">
-                  <h3 class="line-clamp-2 font-heading text-lg leading-snug tracking-tight transition-colors group-hover:text-blue-700 dark:group-hover:text-blue-300">{{ .Title }}</h3>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
-                    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date_format") }}</time>
-                    {{ with .GetTerms "categories" }}
-                    <span aria-hidden="true" class="text-neutral-300 dark:text-neutral-700">/</span>
-                    <span>{{ range $i, $term := . }}{{ if $i }} · {{ end }}{{ $term.Data.Term }}{{ end }}</span>
-                    {{ end }}
-                  </div>
-                  {{ with .GetTerms "tags" }}
-                  <ul class="mt-2 flex flex-wrap gap-1.5" aria-label="{{ i18n "tags_label" }}">
-                    {{ range . }}
-                    <li class="rounded-sm border px-1.5 py-0.5 font-mono text-[10px] leading-4 text-neutral-500 dark:border-neutral-600 dark:text-neutral-400">#{{ .Data.Term }}</li>
-                    {{ end }}
-                  </ul>
-                  {{ end }}
-                </div>
-              </a>
-            </article>
-            {{ end }}
-          </div>
-        </div>
-        {{- end }}
-      </div>
-    </section>
-    {{- end }}
+    {{ partial "blog/home-section.html" (dict "blog" $blog) }}
 
     {{- $featured := where (hugo.Data.projects | default slice) "featured" true -}}
     {{- with $featured }}
-    <section class="border-t py-12">
+    <div data-home-divider aria-hidden="true"></div>
+    <section class="py-12">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
         <h2 class="font-heading text-2xl tracking-tight">{{ i18n "featured_projects" }}</h2>
         {{- with site.GetPage "/projects" }}
@@ -222,7 +142,8 @@
     </section>
     {{- end }}
 
-    <section class="border-t py-12">
+    <div data-home-divider aria-hidden="true"></div>
+    <section class="py-12">
       <div class="flex flex-wrap items-baseline justify-between gap-3">
         <h2 class="font-heading text-2xl tracking-tight">{{ i18n "about" }}</h2>
         {{- with site.GetPage "/about" }}

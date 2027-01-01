@@ -1,9 +1,10 @@
 ---
 title: "Post 2"
-date: 2023-02-15
+date: 2026-12-25
 description: "A sample post for demonstrating multiple tags and covers."
 tags: ["red", "green"]
 categories: ["Notes"]
+pinned: true
 cover: "/images/covers/post-2.png"
 ---
 

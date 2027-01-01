@@ -42,6 +42,7 @@ The profile fields under `params` appear on the home page, in the header and foo
 - `aboutNote`: optional secondary paragraph in the home About block
 - `aboutNow`: optional list of current work shown as Now in the home About block
 - `heroShapesText`: background shape text on the home hero; falls back to `brand` or `site.Title`
+- `dividerStyle`: background of the dividers between home sections; `text` (repeated type) or `hatch` (diagonal lines), default `text`
 - `params.description` per language: site description and default meta description
 
 All `params` are optional. When omitted, `author` and `brand` fall back to `site.Title`; `avatar` and `ogImage` are not output; `favicon` falls back to `avatar`; and the JSON-LD omits `jobTitle` and `knowsAbout`.
@@ -67,6 +68,12 @@ languages:
         - "写 Go 存储引擎和小工具"
       aboutNote: "这里整理开发笔记和项目记录，也记下对工具与设计的一些想法。"
 ```
+
+## Home posts
+
+The home posts block has "Pinned" and "Latest" rows, each kept on a single line and scrolled horizontally. Desktop, tablet, and mobile widths show four, two, and one card at a time respectively; left and right buttons appear only when a row contains more cards than the current viewport can show.
+
+Set `pinned: true` in a post's front matter to place it in the Pinned row; Latest shows unpinned posts in reverse date order. By default it shows up to four posts published in the last 30 days (about one month). Adjust the count with `params.latestCount` and the time window with `params.latestDays`; either option can be used on its own or combined with the other. Set either value to `0` to remove that limit. The link at the right of the heading has a 1px border and uses the `all_blogs` i18n string; a row is omitted when it has no matching posts.
 
 ## Home heatmap
 

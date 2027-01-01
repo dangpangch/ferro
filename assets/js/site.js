@@ -11,6 +11,7 @@ import { initCopyCode } from "./modules/copy-code.js";
 import { initHeroShapes } from "./modules/hero-shapes.js";
 import { initHeatmap } from "./modules/heatmap.js";
 import { initPatternWaves } from "./modules/pattern-waves.js";
+import { initHomeBlog } from "./modules/home-blog.js";
 
 initTheme();
 initMiniHeader();
@@ -25,3 +26,4 @@ initCopyCode();
 initHeroShapes();
 initHeatmap();
 initPatternWaves();
+initHomeBlog();

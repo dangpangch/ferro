@@ -1,0 +1,61 @@
+{{- $posts := where site.RegularPages "Section" "blog" -}}
+{{- $posts = $posts.ByDate.Reverse -}}
+{{- $blog := .blog | default (site.GetPage "/blog") -}}
+{{- /* Parameter map keys are lowercased by Hugo; 0 removes either limit. */ -}}
+{{- $latestCount := 4 -}}
+{{- if isset site.Params "latestcount" -}}
+  {{- $latestCount = int site.Params.latestCount -}}
+{{- end -}}
+{{- $latestDays := 30 -}}
+{{- if isset site.Params "latestdays" -}}
+  {{- $latestDays = int site.Params.latestDays -}}
+{{- end -}}
+{{- $latestCutoff := now.AddDate 0 0 (sub 0 $latestDays) -}}
+{{- $pinned := where $posts "Params.pinned" true -}}
+{{- $latest := slice -}}
+{{- range $posts -}}
+  {{- if not .Params.pinned -}}
+    {{- if or (le $latestDays 0) (.Date.After $latestCutoff) -}}
+      {{- $latest = $latest | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if gt $latestCount 0 -}}
+  {{- $latest = first $latestCount $latest -}}
+{{- end -}}
+{{- $rows := slice -}}
+{{- with $pinned -}}
+  {{- $rows = $rows | append (dict "label" (i18n "home_blog_fixed") "posts" .) -}}
+{{- end -}}
+{{- with $latest -}}
+  {{- $rows = $rows | append (dict "label" (i18n "home_blog_latest") "posts" .) -}}
+{{- end -}}
+{{- with $rows }}
+<div data-home-divider aria-hidden="true"></div>
+<section class="home-blog">
+  <div class="home-blog__header">
+    <h2 class="font-heading text-3xl italic tracking-tight sm:text-4xl">{{ i18n "home_blog_title" }}</h2>
+    {{- with $blog }}
+    <a href="{{ .RelPermalink }}" class="group inline-flex items-center gap-1 rounded-sm border px-2 py-1 text-link text-sm transition-colors hover:border-neutral-400 dark:hover:border-neutral-600">{{ i18n "all_blogs" }} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5">→</span></a>
+    {{- end }}
+  </div>
+  <div class="home-blog__rows">
+    {{- range $rowIndex, $row := . }}
+    <div class="home-blog__row" data-home-blog>
+      <h3 class="home-blog__label" id="home-blog-label-{{ $rowIndex }}">{{ $row.label }}</h3>
+      <div class="home-blog__carousel">
+        <button type="button" class="home-blog__nav home-blog__nav--prev" data-home-blog-prev aria-label="{{ i18n "home_blog_scroll_prev" }}" aria-controls="home-blog-track-{{ $rowIndex }}" hidden disabled>
+          {{ partial "icon.html" (dict "name" "arrow-left" "class" "size-4") }}
+        </button>
+        <div class="home-blog__cards" id="home-blog-track-{{ $rowIndex }}" data-home-blog-track role="group" aria-labelledby="home-blog-label-{{ $rowIndex }}" tabindex="0">
+          {{- range $row.posts }}{{ partial "blog/home-card.html" . }}{{ end }}
+        </div>
+        <button type="button" class="home-blog__nav home-blog__nav--next" data-home-blog-next aria-label="{{ i18n "home_blog_scroll_next" }}" aria-controls="home-blog-track-{{ $rowIndex }}" hidden disabled>
+          {{ partial "icon.html" (dict "name" "arrow-right" "class" "size-4") }}
+        </button>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

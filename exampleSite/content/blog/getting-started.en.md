@@ -1,6 +1,6 @@
 ---
 title: "Getting Started"
-date: 2026-03-24
+date: 2026-12-30
 description: "Set up a Hugo site with Ferro, run it locally, and choose your next step."
 tags: ["guide", "starter"]
 categories: ["Notes"]

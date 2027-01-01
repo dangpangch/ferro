@@ -1,6 +1,6 @@
 ---
 title: "Configuration"
-date: 2026-03-23
+date: 2026-12-30
 description: "A tour of Ferro's configuration: site params, navigation, content, and data files."
 tags: ["guide"]
 categories: ["Notes"]

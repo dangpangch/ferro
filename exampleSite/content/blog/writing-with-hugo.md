@@ -1,6 +1,6 @@
 ---
 title: "使用 Hugo 写作"
-date: 2026-02-02
+date: 2026-12-30
 description: "用 Hugo 的内容工作流创建、编辑和发布文章。"
 tags: ["guide"]
 categories: ["笔记"]
