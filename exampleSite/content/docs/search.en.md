@@ -10,7 +10,7 @@ The theme includes site search with no external service. Hugo generates a JSON i
 
 ## Index generation
 
-Search requires no site configuration. At build time the theme generates one index resource per language named `search-<lang>.json` (for example `search-zh.json` and `search-en.json`); `layouts/_partials/search-index-url.html` publishes it with `resources.FromString`. The index data comes from `layouts/_partials/search-index.json.html`.
+Search requires no site configuration. At build time the theme generates one index resource per language named `search-<lang>.json` (for example `search-zh.json` and `search-en.json`); `layouts/_partials/components/search/search-index-url.html` publishes it with `resources.FromString`. The index data comes from `layouts/_partials/components/search/search-index.json.html`.
 
 If the site still defines the earlier `search` custom output format, search prefers that address instead:
 

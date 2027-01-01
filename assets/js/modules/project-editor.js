@@ -23,11 +23,16 @@ export function initProjectEditor() {
     let searchMatches = [];
     let searchOpener = null;
 
+    const panelForTab = (tab) =>
+      tab ? document.getElementById(tab.getAttribute("aria-controls")) : null;
+    const getPanelParts = (panel) => ({
+      header: panel.querySelector("[data-project-file-header]"),
+      numbers: panel.querySelector("[data-project-code-numbers]"),
+      body: panel.querySelector("[data-project-code-body]"),
+      code: panel.querySelector("[data-project-code]"),
+    });
     const getActiveTab = () => tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
-    const getActivePanel = () => {
-      const tab = getActiveTab();
-      return tab ? document.getElementById(tab.getAttribute("aria-controls")) : null;
-    };
+    const getActivePanel = () => panelForTab(getActiveTab());
 
     const closeFilesDrawer = (restoreFocus = false) => {
       if (editor.dataset.filesOpen !== "true") return;
@@ -157,10 +162,7 @@ export function initProjectEditor() {
     };
 
     const applyFileView = (panel, view) => {
-      const header = panel.querySelector("[data-project-file-header]");
-      const numbers = panel.querySelector("[data-project-code-numbers]");
-      const body = panel.querySelector("[data-project-code-body]");
-      const code = panel.querySelector("[data-project-code]");
+      const { header, numbers, body, code } = getPanelParts(panel);
       if (!header || !numbers || !body || !code) return;
       header.textContent = view.header;
       header.title = view.path || view.header;
@@ -173,11 +175,9 @@ export function initProjectEditor() {
 
     const captureInitialViews = () => {
       tabs.forEach((tab) => {
-        const panel = document.getElementById(tab.getAttribute("aria-controls"));
+        const panel = panelForTab(tab);
         if (!panel || initialViews.has(panel)) return;
-        const header = panel.querySelector("[data-project-file-header]");
-        const numbers = panel.querySelector("[data-project-code-numbers]");
-        const body = panel.querySelector("[data-project-code-body]");
+        const { header, numbers, body } = getPanelParts(panel);
         if (!header || !numbers || !body) return;
         initialViews.set(panel, {
           header: header.textContent.trim() || "README.md",
@@ -240,10 +240,7 @@ export function initProjectEditor() {
         return;
       }
 
-      const header = panel.querySelector("[data-project-file-header]");
-      const numbers = panel.querySelector("[data-project-code-numbers]");
-      const body = panel.querySelector("[data-project-code-body]");
-      const code = panel.querySelector("[data-project-code]");
+      const { header, numbers, body, code } = getPanelParts(panel);
       if (!header || !numbers || !body || !code) return;
       header.textContent = fileName;
       header.title = path;
@@ -287,12 +284,12 @@ export function initProjectEditor() {
         const selected = item === tab;
         item.setAttribute("aria-selected", String(selected));
         item.tabIndex = selected ? 0 : -1;
-        const panel = document.getElementById(item.getAttribute("aria-controls"));
+        const panel = panelForTab(item);
         if (panel) panel.hidden = !selected;
       });
-      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      const panel = panelForTab(tab);
       if (panel) {
-        const code = panel.querySelector("[data-project-code]");
+        const { code } = getPanelParts(panel);
         if (code) code.scrollTop = 0;
       }
       closeFilesDrawer();
@@ -423,6 +420,7 @@ export function initProjectEditor() {
       else searchIndex = 0;
       searchResults.replaceChildren();
       if (!searchMatches.length) {
+        searchInput.removeAttribute("aria-activedescendant");
         const empty = document.createElement("li");
         empty.className = "pe-search-empty";
         empty.textContent = searchRoot.dataset.emptyLabel || "";
@@ -435,6 +433,9 @@ export function initProjectEditor() {
         button.type = "button";
         button.className = "pe-search-result";
         button.dataset.index = String(index);
+        button.id = `project-search-result-${index}`;
+        button.setAttribute("role", "option");
+        button.setAttribute("aria-selected", String(index === searchIndex));
         if (index === searchIndex) button.dataset.active = "true";
 
         const icon = document.createElementNS(svgNamespace, "svg");
@@ -459,6 +460,10 @@ export function initProjectEditor() {
         item.append(button);
         searchResults.append(item);
       });
+      searchInput.setAttribute(
+        "aria-activedescendant",
+        `project-search-result-${searchIndex}`,
+      );
       searchResults
         .querySelector('[data-active="true"]')
         ?.scrollIntoView({ block: "nearest" });
@@ -468,17 +473,20 @@ export function initProjectEditor() {
       if (!searchRoot || searchRoot.hidden) return;
       searchRoot.hidden = true;
       searchButton?.setAttribute("aria-expanded", "false");
+      searchInput?.setAttribute("aria-expanded", "false");
+      searchInput?.removeAttribute("aria-activedescendant");
       searchResults.replaceChildren();
       if (restoreFocus) searchOpener?.focus();
       searchOpener = null;
     };
 
     const openSearch = (opener = searchButton) => {
-      if (!searchRoot || !searchInput) return;
+      if (!searchRoot || !searchInput || !searchResults) return;
       searchOpener = opener;
       closeFilesDrawer();
       searchRoot.hidden = false;
       searchButton?.setAttribute("aria-expanded", "true");
+      searchInput.setAttribute("aria-expanded", "true");
       searchInput.value = "";
       searchIndex = 0;
       renderSearch();
@@ -489,7 +497,7 @@ export function initProjectEditor() {
       if (!entry) return;
       const tab = tabs.find((item) => item.dataset.projectName === entry.project);
       if (!tab) return;
-      const panel = document.getElementById(tab.getAttribute("aria-controls"));
+      const panel = panelForTab(tab);
       activateTab(tab, true);
       closeSearch(false);
       if (panel) void openProjectFile(panel, entry.path);
@@ -596,6 +604,7 @@ export function initProjectEditor() {
     });
 
     document.addEventListener("keydown", (event) => {
+      if (!searchRoot || !searchInput || !searchResults) return;
       if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
       const key = event.key.toLowerCase();
       if (key === "k") {

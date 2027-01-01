@@ -14,7 +14,7 @@ weight: 9
 
 - 站点的 `scripts/fetch-github-contributions.mjs`（主题仓库 `scripts/` 中提供了示例脚本）抓取 GitHub 数据并写入 `data/githubContributions.json`
 - 站点的部署 workflow 在构建前执行这个脚本
-- `layouts/home.html` 读取 `hugo.Data.githubContributions` 并把全部日期数据交给页面
+- `layouts/_partials/home/heatmap.html` 读取 `hugo.Data.githubContributions` 并把全部日期数据交给页面
 - `assets/js/modules/heatmap.js` 根据 `data-heatmap-source` 选择 GitHub 模式或文章模式，并处理年份切换
 - `i18n/zh.yaml`、`i18n/en.yaml` 提供 GitHub 模式下的标题、摘要、日期提示和年份切换文案
 

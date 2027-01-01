@@ -87,7 +87,7 @@
   flex-shrink: 0;
   vertical-align: -0.05em;
   opacity: 0.5;
-  transition: transform 150ms var(--ease-out);
+  transition: transform var(--motion-fast) var(--ease-out), translate var(--motion-fast) var(--ease-out);
 }
 
 [data-dropdown-menu][hidden] {

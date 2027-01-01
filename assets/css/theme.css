@@ -13,6 +13,13 @@
   --color-neutral-900: #232323;
   --color-neutral-950: #191919;
 
+  /* Shared syntax highlighting palette */
+  --color-syntax-comment: #5c6370;
+  --color-syntax-purple: #c678dd;
+  --color-syntax-green: #98c379;
+  --color-syntax-red: #e06c75;
+  --color-syntax-blue: #61afef;
+
   --font-heading: "Zira Serif", "Sarasa Gothic SC", ui-serif, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --font-prose: "Zira Sans", "Sarasa Gothic SC", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
   --font-mono: "Zira Mono", "Sarasa Gothic SC", ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", monospace;

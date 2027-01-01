@@ -1,4 +1,9 @@
-import { normalizeSearchText, searchTermsOf, searchMatchRanges, searchHighlightClass } from "./search-utils.js";
+import {
+  normalizeSearchText,
+  uniqueSearchTerms,
+  searchMatchRanges,
+  searchHighlightClass,
+} from "./search-utils.js";
 
 export function initSearchDialog() {
   // Site search --------------------------------------------------------------
@@ -93,7 +98,7 @@ export function initSearchDialog() {
     };
 
     const queryEntries = (query) => {
-      const terms = [...new Set(searchTermsOf(query))];
+      const terms = uniqueSearchTerms(query);
       if (!terms.length) return [];
       const whole = normalizeSearchText(query).trim();
       const scored = [];
@@ -198,7 +203,7 @@ export function initSearchDialog() {
     const render = () => {
       if (!entries) return;
       const query = input.value.trim();
-      const terms = [...new Set(searchTermsOf(query))];
+      const terms = uniqueSearchTerms(query);
       if (!terms.length) {
         showMessage(labels.intro);
         return;
@@ -327,7 +332,14 @@ export function initSearchDialog() {
         input.focus();
         return;
       }
-      if (document.querySelector("[data-project-editor]")) return;
+      const projectEditor = document.querySelector("[data-project-editor]");
+      if (
+        projectEditor?.querySelector("[data-editor-search]") &&
+        projectEditor.querySelector("[data-editor-search-input]") &&
+        projectEditor.querySelector("[data-editor-search-results]")
+      ) {
+        return;
+      }
       event.preventDefault();
       open(null);
     });

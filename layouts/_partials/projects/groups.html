@@ -1,0 +1,27 @@
+{{- $projects := hugo.Data.projects | default slice }}
+{{- $groups := site.Params.projectGroups }}
+{{- if not $groups }}
+  {{- $groups = slice }}
+  {{- range $projects }}
+    {{- if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- $shown := 0 }}
+{{ range $groups }}
+{{ $group := . }}
+{{ $items := where $projects "group" $group }}
+{{ with $items }}
+<section class="border-b py-12">
+  <h2 class="font-heading text-2xl tracking-tight">{{ i18n (printf "project_group_%s" $group) }}</h2>
+  <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {{ range . }}{{ partial "components/card/project-card.html" . }}{{ end }}
+  </div>
+</section>
+{{ $shown = add $shown (len .) }}
+{{ end }}
+{{ end }}
+{{- if eq $shown 0 }}
+<section class="border-b py-12">
+  <p class="text-sm text-neutral-600 dark:text-neutral-400">{{ i18n "projects_empty" }}</p>
+</section>
+{{- end }}

@@ -1,61 +1,16 @@
 {{ define "body" }}
-{{ partial "site-header.html" . }}
+{{ partial "header.html" . }}
 <main id="main-content" data-home-rail class="flex-1">
   <div class="mx-auto w-[calc(100%-2*var(--spacing-page-gutter))] max-w-feature pt-12 pb-16">
-    {{- $hasToc := .Fragments.Headings -}}
+    {{- $hasToc := partial "components/navigation-menus/has-toc.html" (dict "headings" .Fragments.Headings) -}}
     <div class="xl:grid xl:justify-center xl:gap-10 {{ if $hasToc }}xl:grid-cols-[minmax(0,46rem)_13rem]{{ else }}xl:grid-cols-[minmax(0,46rem)]{{ end }}">
-      <article class="mx-auto min-w-0 w-full max-w-[46rem]">
-        <header>
-          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (i18n "date_format") }}</time>
-            <span class="mx-1.5">·</span>{{ .ReadingTime }} {{ i18n "reading_time_unit" }}
-            <span class="mx-1.5">·</span>{{ .Params.author | default site.Params.author }}
-          </p>
-          <h1 class="mt-2 font-heading text-4xl leading-[1.15] tracking-tighter text-balance">{{ .Title }}</h1>
-          {{ with .Description }}
-          <p class="mt-4 text-lg text-neutral-600 dark:text-neutral-400">{{ . }}</p>
-          {{ end }}
-          {{- $categories := .GetTerms "categories" -}}
-          {{- $tags := .GetTerms "tags" -}}
-          {{- if or $categories $tags }}
-          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs">
-            {{ with $categories }}
-            <span class="font-mono text-neutral-500 dark:text-neutral-400">{{ i18n "taxonomy_category" }}</span>
-            {{ range . }}
-            <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 hover:bg-neutral-200 dark:border-neutral-600 dark:text-neutral-400 dark:hover:bg-neutral-800">{{ .Data.Term }}</a>
-            {{ end }}
-            {{ end }}
-            {{ with $tags }}
-            {{ range . }}
-            <a href="{{ .RelPermalink }}" class="rounded-sm border px-1.5 py-0.5 font-mono text-neutral-600 hover:bg-neutral-200 dark:border-neutral-600 dark:text-neutral-400 dark:hover:bg-neutral-800">#{{ .Data.Term }}</a>
-            {{ end }}
-            {{ end }}
-          </div>
-          {{ end }}
-        </header>
-
-        {{ with .Params.cover }}
-        <img src="{{ partial "url-path.html" . | relURL }}" alt="" width="1200" height="630" class="mt-8 w-full rounded-sm border object-cover">
-        {{ end }}
-
-        <div data-markdown-prose class="prose prose-neutral mt-8 max-w-none wrap-break-word dark:prose-invert prose-h2:text-xl prose-h3:text-base prose-headings:font-normal prose-h2:border-b prose-h2:pb-2 prose-pre:overflow-x-auto prose-pre:rounded-sm prose-pre:border prose-pre:p-4 prose-a:text-link">
-          {{ .Content }}
-        </div>
-
-      </article>
+      {{ partial "blog/article.html" . }}
 
       {{ if $hasToc }}
-      <aside class="sticky top-0 mt-0 hidden h-dvh min-w-0 flex-col border-l xl:flex">
-        <p class="shrink-0 border-b px-4 py-3 text-sm italic text-neutral-600 dark:text-neutral-400">{{ i18n "on_this_page" }}</p>
-        <div class="min-h-0 overflow-y-auto">
-          <nav aria-label="{{ i18n "on_this_page" }}" class="p-4">
-            {{ partial "toc-list.html" . }}
-          </nav>
-        </div>
-      </aside>
+      {{ partial "blog/toc.html" . }}
       {{ end }}
     </div>
   </div>
 </main>
-{{ partial "site-footer.html" . }}
+{{ partial "footer.html" . }}
 {{ end }}

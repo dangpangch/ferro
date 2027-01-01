@@ -1,9 +1,9 @@
-import { searchTermsOf, searchHighlightClass, searchMatchRanges } from "./search-utils.js";
+import { uniqueSearchTerms, searchHighlightClass, searchMatchRanges } from "./search-utils.js";
 
 export function initSearchHighlights() {
   const query = new URLSearchParams(location.search).get("q");
   if (!query) return;
-  const terms = [...new Set(searchTermsOf(query))];
+  const terms = uniqueSearchTerms(query);
   if (!terms.length) return;
   const containers = [...document.querySelectorAll("#main-content")];
   const prose = containers.length ? [] : [...document.querySelectorAll("[data-markdown-prose]")];

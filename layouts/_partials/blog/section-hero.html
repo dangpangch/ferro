@@ -1,0 +1,8 @@
+{{- $links := slice -}}
+{{- with site.GetPage "/tags" -}}
+  {{- $links = $links | append (dict "label" (i18n "all_tags") "url" .RelPermalink) -}}
+{{- end -}}
+{{- with .OutputFormats.Get "rss" -}}
+  {{- $links = $links | append (dict "label" (i18n "rss") "url" .RelPermalink) -}}
+{{- end -}}
+{{ partial "components/hero/page-hero.html" (dict "page" . "variant" "blog" "links" $links "showLinks" true) }}

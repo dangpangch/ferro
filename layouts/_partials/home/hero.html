@@ -1,0 +1,53 @@
+{{- $heroImage := site.Params.heroImage -}}
+{{- $heroImageFile := strings.TrimPrefix "/" $heroImage -}}
+{{- $hasHeroImage := and $heroImage (fileExists (printf "static/%s" $heroImageFile)) -}}
+{{- $author := site.Params.author | default site.Title -}}
+{{- $avatar := site.Params.avatar -}}
+{{- $avatarURL := "" -}}
+{{- with $avatar }}{{ $avatarURL = (partial "url-path.html" .) | relURL }}{{ end -}}
+<section class="relative min-h-[23rem] py-12 sm:min-h-[24.5rem] sm:py-16 lg:min-h-[30.375rem]" data-hero>
+  <canvas data-hero-shapes data-hero-shapes-text="{{ site.Params.heroShapesText | default site.Params.brand | default site.Title }}" aria-hidden="true"></canvas>
+  <div class="relative z-[1] {{ if $hasHeroImage }}grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]{{ else }}mx-auto max-w-[42rem] text-center{{ end }}">
+  <div>
+    <div class="flex items-center gap-4{{ if not $hasHeroImage }} justify-center{{ end }}">
+      {{- with $avatarURL }}
+      <img src="{{ $avatarURL }}" alt="{{ site.Params.avatarAlt | default $author }}" width="64" height="64" class="size-16 rounded-full border object-cover">
+      {{- end }}
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{{ $author }}{{ with site.Params.handle }} · {{ . }}{{ end }}</p>
+        {{ with site.Params.tagline }}<p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
+      </div>
+    </div>
+    <h1 class="mt-7 font-heading text-[clamp(1.9rem,4.5vw,3.15rem)] leading-[1.15] tracking-tighter text-balance">{{ printf (i18n "hero_title") $author }}</h1>
+    <p class="mt-4 max-w-[36rem] text-lg text-neutral-600 dark:text-neutral-400{{ if not $hasHeroImage }} mx-auto{{ end }}">{{ site.Params.heroIntro | default (i18n "hero_intro") }}</p>
+    <div class="mt-7 flex flex-wrap items-center gap-3{{ if not $hasHeroImage }} justify-center{{ end }}">
+      {{- range site.Params.heroActions }}
+      {{- $social := dict }}
+      {{- with .social }}{{ $social = partial "social.html" . }}{{ end }}
+      {{- $url := .url | default $social.url }}
+      {{- if $url }}
+      {{- $label := partial "label.html" . }}
+      {{- if and (not $label) $social }}{{ $label = partial "label.html" $social }}{{ end }}
+      {{- if not $label }}{{ $label = $social.display }}{{ end }}
+      {{- if $label }}
+      {{- $external := strings.HasPrefix $url "http" }}
+      {{- $href := $url }}
+      {{- if not $external }}{{- $href = (partial "url-path.html" $url) | relLangURL }}{{- end }}
+      {{- if eq (.style | default "") "primary" }}
+      <a href="{{ $href }}" class="inline-flex min-h-9 items-center rounded-sm bg-neutral-900 px-4 text-sm text-white shadow-[inset_0_-2px_0_rgba(255,255,255,.15)] hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200">{{ $label }}</a>
+      {{- else }}
+      <a href="{{ $href }}" class="inline-flex min-h-9 items-center gap-1.5 rounded-sm border bg-white/50 px-4 text-sm inset-shadow-[0_-2px_0] inset-shadow-black/8 hover:bg-neutral-100 dark:bg-neutral-900 dark:inset-shadow-black/60 dark:hover:bg-neutral-800">{{ $label }}{{ if $external }} {{ partial "components/icons/external-icon.html" . }}{{ end }}</a>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+
+  {{ if $hasHeroImage }}
+  <aside class="border-t pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-1">
+    <img src="{{ partial "url-path.html" $heroImage | relURL }}" alt="{{ site.Params.heroImageAlt | default site.Title }}" class="mx-auto max-h-80 w-auto max-w-full rounded-sm border object-contain">
+  </aside>
+  {{ end }}
+  </div>
+</section>

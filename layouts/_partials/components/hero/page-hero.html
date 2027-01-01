@@ -1,0 +1,23 @@
+{{- $page := .page -}}
+{{- $variant := .variant -}}
+{{- $links := .links | default slice -}}
+{{- $showLinks := .showLinks | default false -}}
+<section class="relative min-h-[23rem] border-b py-16 text-center sm:min-h-[24.5rem] sm:py-24" data-pattern-hero>
+  {{ partial "components/backgrounds/pattern-waves.html" $variant }}
+  <div class="relative z-[1]">
+    <h1 class="font-heading text-[clamp(3.25rem,8vw,6rem)] leading-[0.95] tracking-tighter text-balance">{{ $page.Title }}</h1>
+    {{ with $page.Description }}<p class="mx-auto mt-5 max-w-[34rem] text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
+    {{ with $page.Content }}
+    <div data-markdown-prose class="prose prose-neutral mx-auto mt-6 max-w-[34rem] text-left dark:prose-invert prose-a:text-link">
+      {{ . }}
+    </div>
+    {{ end }}
+    {{- if $showLinks }}
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+      {{- range $links }}
+      <a href="{{ .url }}" class="text-link">{{ .label }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>

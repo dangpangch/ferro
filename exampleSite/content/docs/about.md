@@ -39,13 +39,21 @@ exampleSite/      完整 Demo 站点：内容、数据、配置与主题文档
 
 ## 主要部分
 
-- 首页：`layouts/home.html`
-- 首页热力图与 About：`layouts/home.html`、`assets/js/modules/heatmap.js`
-- 博客：`layouts/blog/`
-- 项目：`layouts/projects/`
-- 关于与源码浏览器：`layouts/page.html`、`layouts/_partials/site-code-editor.html`
+- 首页：`layouts/home.html`（组合 `layouts/_partials/home/` 下的区域）
+- 首页热力图与 About：`layouts/_partials/home/heatmap.html`、`layouts/_partials/home/about.html`、`assets/js/modules/heatmap.js`
+- 博客：`layouts/blog/`、`layouts/_partials/blog/`
+- 项目：`layouts/projects/`、`layouts/_partials/projects/`
+- 关于与源码浏览器：`layouts/page.html`、`layouts/_partials/page/code-reader.html`
 - 文档：`layouts/docs/`、`layouts/_partials/docs/`
-- 颜色与 Markdown 排版：`assets/css/main.css`
+- 共享组件：`layouts/_partials/components/`
+- 颜色与 Markdown 排版：`assets/css/main.css`、`assets/css/theme.css`
+
+## Partial 组织
+
+- `_partials/` 根目录放全站通用部分：`head.html`、`header.html`、`footer.html`、`icon.html`、`icon-sprite.html`、`image-zoom.html`、`search-dialog.html`、`label.html`、`social.html`、`url-path.html`
+- `_partials/components/` 放跨页面组件，按用途分为 `navigation-menus/`、`card/`、`hero/`、`pagination/`、`backgrounds/`、`icons/`、`search/`
+- `_partials/home/`、`_partials/blog/`、`_partials/docs/`、`_partials/projects/`、`_partials/page/`、`_partials/section/`、`_partials/not-found/` 放对应页面的区域 partial
+- 页面入口模板只负责组合这些 partial；修改首页区域时直接编辑 `_partials/home/` 下对应文件
 
 ## 源码与参考
 

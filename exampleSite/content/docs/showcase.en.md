@@ -10,7 +10,7 @@ This site is the reference showcase for the theme. It keeps the page types a per
 
 ## Screenshots
 
-![Home page: profile, heatmap, featured projects, and latest posts](/images/docs/showcase-home.png)
+![Home page: profile, heatmap, and latest posts](/images/docs/showcase-home.png)
 
 ![Docs page: chapter sidebar, article, and table of contents](/images/docs/showcase-docs.png)
 

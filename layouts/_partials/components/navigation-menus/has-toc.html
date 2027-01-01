@@ -1,0 +1,11 @@
+{{- $headings := .headings -}}
+{{- $found := false -}}
+{{- range $headings -}}
+  {{- if and .ID (ge .Level 2) -}}{{- $found = true -}}{{- end -}}
+  {{- if not $found -}}
+    {{- with .Headings -}}
+      {{- if partial "components/navigation-menus/has-toc.html" (dict "headings" .) -}}{{- $found = true -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}

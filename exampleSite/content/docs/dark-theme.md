@@ -24,7 +24,7 @@ const theme = stored === "light" || stored === "dark"
 document.documentElement.dataset.theme = theme;
 ```
 
-这段脚本读取 `localStorage`，没有保存过选择时则使用系统偏好，因此不会出现先显示浅色再跳到深色的闪烁。主题切换按钮在 `layouts/_partials/theme-switcher.html` 中，交互逻辑在 `assets/js/site.js`。
+这段脚本读取 `localStorage`，没有保存过选择时则使用系统偏好，因此不会出现先显示浅色再跳到深色的闪烁。主题切换按钮在 `layouts/_partials/components/navigation-menus/theme-switcher.html` 中，交互逻辑在 `assets/js/site.js`。
 
 ## Tailwind 的 dark 变体
 

@@ -242,18 +242,18 @@ chapters:
 更多 Markdown 与 shortcode 示例见 [Markdown 示例](/docs/markdown/)。
 
 ```markdown
-{{< notice type="tip" >}}
+{{</* notice type="tip" */>}}
 这里写正文，支持 **Markdown**。
-{{< /notice >}}
+{{</* /notice */>}}
 
-{{< details title="更多" >}}
+{{</* details title="更多" */>}}
 折叠区域的内容。
-{{< /details >}}
+{{</* /details */>}}
 ```
 
 ## 颜色与深色模式
 
-颜色 token 在 `assets/css/main.css` 的 `@theme` 与 `[data-theme="dark"]` 中定义。主题切换、深色强调色和自定义方式见[深色主题](/docs/dark-theme/)。
+颜色 token 在 `assets/css/theme.css` 的 `@theme` 中定义，深色覆盖在 `assets/css/base.css` 中，`assets/css/main.css` 负责按顺序导入它们。主题切换、深色强调色和自定义方式见[深色主题](/docs/dark-theme/)。
 
 ## 源码浏览器
 

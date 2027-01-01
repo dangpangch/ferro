@@ -1,0 +1,6 @@
+{{ if .Params.source }}
+<section id="source" class="mt-12 border-t pt-10" aria-labelledby="source-title">
+  <h2 id="source-title" class="font-heading text-2xl tracking-tight">{{ i18n "source_title" }}</h2>
+  {{ partial "page/code-reader.html" . }}
+</section>
+{{ end }}

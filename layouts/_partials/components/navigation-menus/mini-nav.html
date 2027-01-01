@@ -12,19 +12,16 @@
 
       <nav aria-label="{{ i18n "main_nav" }}" class="hidden items-center gap-4 font-mono text-[11px] uppercase tracking-wide sm:flex">
         {{ range site.Menus.main }}
-          {{ $external := strings.HasPrefix .URL "http" }}
-          {{ $menuURL := .URL }}
-          {{ if not $external }}{{ $menuURL = (strings.TrimPrefix "/" (strings.TrimPrefix $basePath .URL)) | relLangURL }}{{ end }}
-          {{ $active := and (not $external) (or (eq $current $menuURL) (and (ne $menuURL $homeURL) (strings.HasPrefix $current $menuURL))) }}
-          <a href="{{ $menuURL }}"{{ if $active }} aria-current="page"{{ end }} class="inline-flex items-center gap-1 leading-none text-neutral-600 transition-colors hover:text-neutral-900 aria-[current]:text-neutral-900 dark:text-white/60 dark:hover:text-white dark:aria-[current]:text-white">
+          {{ $item := partial "components/navigation-menus/menu-link.html" (dict "menu" . "current" $current "basePath" $basePath "homeURL" $homeURL) }}
+          <a href="{{ $item.url }}"{{ if $item.active }} aria-current="page"{{ end }} class="inline-flex items-center gap-1 leading-none text-neutral-600 transition-colors hover:text-neutral-900 aria-[current]:text-neutral-900 dark:text-white/60 dark:hover:text-white dark:aria-[current]:text-white">
             {{ .Name }}
-            {{- if $active }}<span class="size-1 rounded-full bg-blue-500" aria-hidden="true"></span>{{ end }}
-            {{- if $external }} {{ partial "external-icon.html" . }}{{ end }}
+            {{- if $item.active }}<span class="size-1 rounded-full bg-blue-500" aria-hidden="true"></span>{{ end }}
+            {{- if $item.external }} {{ partial "components/icons/external-icon.html" . }}{{ end }}
           </a>
         {{ end }}
       </nav>
 
-      {{ partial "search-button.html" (dict "variant" "icon") }}
+      {{ partial "components/navigation-menus/search-button.html" (dict "variant" "icon") }}
 
       <details class="group sm:hidden">
         <summary class="flex min-h-7 cursor-pointer list-none items-center gap-1.5 text-neutral-600 transition-colors hover:text-neutral-900 dark:text-white/70 dark:hover:text-white [&::-webkit-details-marker]:hidden" aria-label="{{ i18n "menu" }}">
@@ -33,13 +30,10 @@
         </summary>
         <nav data-disclosure-panel aria-label="{{ i18n "main_nav" }}" class="absolute left-3 top-full z-50 w-48 rounded border border-black/10 bg-white p-1 font-mono text-xs uppercase tracking-wide text-neutral-600 shadow-lg ring-1 ring-black/5 dark:border-white/10 dark:bg-black dark:text-white/70 dark:ring-white/10">
           {{ range site.Menus.main }}
-            {{ $external := strings.HasPrefix .URL "http" }}
-            {{ $menuURL := .URL }}
-            {{ if not $external }}{{ $menuURL = (strings.TrimPrefix "/" (strings.TrimPrefix $basePath .URL)) | relLangURL }}{{ end }}
-            {{ $active := and (not $external) (or (eq $current $menuURL) (and (ne $menuURL $homeURL) (strings.HasPrefix $current $menuURL))) }}
-            <a href="{{ $menuURL }}"{{ if $active }} aria-current="page"{{ end }} class="flex items-center justify-between gap-2 rounded px-2 py-1.5 leading-snug text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 aria-[current]:bg-neutral-100 aria-[current]:text-neutral-900 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:aria-[current]:bg-white/10 dark:aria-[current]:text-white">
-              <span class="inline-flex items-center gap-1">{{ .Name }}{{ if $external }} {{ partial "external-icon.html" . }}{{ end }}</span>
-              {{ if $active }}<span class="size-1 rounded-full bg-blue-500" aria-hidden="true"></span>{{ end }}
+            {{ $item := partial "components/navigation-menus/menu-link.html" (dict "menu" . "current" $current "basePath" $basePath "homeURL" $homeURL) }}
+            <a href="{{ $item.url }}"{{ if $item.active }} aria-current="page"{{ end }} class="flex items-center justify-between gap-2 rounded px-2 py-1.5 leading-snug text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 aria-[current]:bg-neutral-100 aria-[current]:text-neutral-900 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:aria-[current]:bg-white/10 dark:aria-[current]:text-white">
+              <span class="inline-flex items-center gap-1">{{ .Name }}{{ if $item.external }} {{ partial "components/icons/external-icon.html" . }}{{ end }}</span>
+              {{ if $item.active }}<span class="size-1 rounded-full bg-blue-500" aria-hidden="true"></span>{{ end }}
             </a>
           {{ end }}
         </nav>

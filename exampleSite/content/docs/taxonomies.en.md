@@ -43,4 +43,4 @@ taxonomies:
   topic: topics
 ```
 
-Hugo will generate term pages for the new taxonomy, but the theme's templates only render `tags` and `categories` on article pages, and the blog filter only reads `tags`. To show the new taxonomy in the interface, render it with `.GetTerms` in `layouts/blog/page.html` or the relevant partial, and check whether `layouts/_partials/search-index.json.html` should include the field in the search index.
+Hugo will generate term pages for the new taxonomy, but the theme's templates only render `tags` and `categories` on article pages, and the blog filter only reads `tags`. To show the new taxonomy in the interface, render it with `.GetTerms` in `layouts/blog/page.html` or the relevant partial, and check whether `layouts/_partials/components/search/search-index.json.html` should include the field in the search index.
